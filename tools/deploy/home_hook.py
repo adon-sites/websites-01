@@ -92,6 +92,7 @@ def latest_posts(out: Path, domain, post_prefix, n=6):
 def main():
     site = Path(sys.argv[1]).resolve()
     sj = json.loads((site / 'site.json').read_text(encoding='utf-8')); domain = sj['domain']
+    if sj.get('home_v2'): print(f'[{domain}] home: 버전2 홈(site.json home_v2) → 건너뜀'); return   # 홈을 버전2 틀로 직접 만든 사이트는 이 보강을 하지 않는다
     cfg = json.loads((HERE / 'enrich_sites.json').read_text(encoding='utf-8')); me = cfg.get(domain)
     if not me or me.get('group') == 'marketing': print(f'[{domain}] home: 대상 아님'); return
     out = site / sj['dist']; p = out / 'index.html'

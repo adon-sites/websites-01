@@ -17,6 +17,7 @@ def main():
     site = Path(sys.argv[1]).resolve()
     sj = json.loads((site / 'site.json').read_text(encoding='utf-8'))
     domain = sj['domain']
+    if sj.get('home_v2'): print(f'[{domain}] map: 버전2 홈(site.json home_v2) → 건너뜀'); return   # 버전2 홈은 지도를 직접 넣는다
     if sj.get('group') not in ('hospital', 'info', 'wp'):
         print(f'[{domain}] map: 대상 아님'); return
     f = site / sj['dist'] / 'index.html'

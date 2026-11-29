@@ -33,7 +33,9 @@ def main():
     if 'homepage-carousel' not in s and len(re.findall(r'<img\b', s)) < 6: print(f'[{domain}] quick: 대표 카드 6장을 못 찾음 → 건너뜀'); return
     i = s.rfind('</body>')
     if i < 0: print(f'[{domain}] quick: </body> 없음 → 건너뜀'); return
-    f.write_text(s[:i] + SNIP + s[i:], encoding='utf-8'); print(f'[{domain}] quick: 퀵메뉴 스크롤 표시 적용')
+    # 버전2 홈(site.json home_v2): 카드가 화면에 다 들어와도 보이지 않게, 카드 6장이 화면 위로 지나간 뒤에 나타난다(더안청담의원과 같은 동작)
+    snip = SNIP.replace('b<=window.innerHeight', 'b<=80') if sj.get('home_v2') else SNIP
+    f.write_text(s[:i] + snip + s[i:], encoding='utf-8'); print(f'[{domain}] quick: 퀵메뉴 스크롤 표시 적용' + (' (카드를 지난 뒤)' if sj.get('home_v2') else ''))
 
 
 if __name__ == '__main__':
