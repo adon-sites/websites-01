@@ -18,7 +18,7 @@
 <meta property="og:description" content="울산 삼산동 나의계절의원 소개. 대표원장 김동훈의 원장 전담 1:1 맞춤 진료, 상담 방식, 병원 공간과 진료 분야를 안내합니다.">
 <meta property="og:url" content="https://myseasonclinic-ulsaninfo.co.kr/about/">
 <meta property="og:image" content="https://myseasonclinic-ulsaninfo.co.kr/images/clinic-intro-1000.webp">
-<meta property="og:image:alt" content="나의계절의원 김동훈 대표원장">
+<meta property="og:image:alt" content="나의계절의원 울산피부과 병원 안내 이미지">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="나의계절의원 울산 소개 | 대표원장 김동훈 · 원장 전담 1:1 진료">
@@ -31,15 +31,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/site.css?v=7ce91e68">
+<link rel="stylesheet" href="/assets/site.css?v=2e8cd2bd">
 
+<style id="cardpost">
+.hubp{background:var(--bg);padding:12px 0 48px}
+.hubp-in{max-width:1200px;margin:0 auto;background:var(--paper);padding:28px 40px 40px}
+.hubp-fig{margin:0 0 34px}.hubp-fig img{width:100%;height:auto;display:block}
+.hubp h1{font-size:clamp(1.6rem,3.2vw,2.625rem);font-weight:400;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.hubp-meta{font-size:.85rem;color:var(--muted);margin:0 0 26px}.hubp-meta a{color:var(--brand);text-decoration:underline}
+.hubp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hubp-card{display:block;background:#f6f6f6;padding:20px;color:var(--ink);text-decoration:none}.hubp-card:hover{text-decoration:none}
+.hubp-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.hubp-card .b{padding:15px 0 0}.hubp-card h4{font-size:1.5rem;font-weight:400;margin:0 0 10px;line-height:1.35}
+.hubp-card time{display:block;font-size:.82rem;color:var(--muted)}.hubp-card p{font-size:.82rem;color:var(--ink-2);margin:8px 0 12px}
+.hubp-card .more{display:inline-block;font-size:.8rem;background:var(--brand-deep);color:#fff;padding:5px 12px;border-radius:999px}
+.home-map{margin-top:28px;border:1px solid var(--line)}.home-map iframe{display:block;width:100%;height:743px;border:0}
+.home-tags{margin:22px 0 0;display:flex;gap:10px;flex-wrap:wrap}.home-tags span{font-size:.92rem;color:var(--brand);font-weight:700}
+.cp{margin-top:34px;font-size:1.0625rem;line-height:1.85;color:var(--ink)}
+.cp-sub{font-size:.86rem;font-weight:700;color:var(--brand);letter-spacing:.02em;margin:0 0 10px}
+.cp p{margin:0 0 14px}
+.cp-toc{margin:26px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cp-toc strong{display:block;margin:0 0 8px;color:var(--brand-deep)}
+.cp-toc ol{margin:0;padding-left:1.3em}.cp-toc li{margin:5px 0}.cp-toc a{color:var(--ink);text-decoration:none}.cp-toc a:hover{color:var(--brand);text-decoration:underline}
+.cp section{margin-top:36px;scroll-margin-top:90px}
+.cp section h2{font-size:1.5rem;line-height:1.5;margin:0 0 12px;color:var(--brand-deep);display:flex;gap:10px;align-items:baseline}
+.cp section h2 span{font-size:.95rem;font-weight:800;color:var(--brand);flex:none}
+.cp-check{list-style:none;margin:6px 0 0;padding:14px 18px;background:var(--brand-soft,#f3eef6);border-radius:10px}
+.cp-check li{margin:4px 0;padding-left:1.5em;position:relative}.cp-check li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+.cp-end{padding:20px 22px;border-left:5px solid var(--brand);background:var(--bg);border-radius:0 12px 12px 0}
+.cp-end h2{display:block!important}
+.cp-btns{display:flex;gap:10px;margin:26px 0 0}.cp-btns a{flex:1;text-align:center;padding:13px 10px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--brand)}
+.cp-btns a.tel{background:var(--brand);color:#fff}.cp-btns a.kko{background:#fff;color:var(--brand)}
+.cp-info{margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;line-height:1.75}
+.cp-info a{color:var(--brand);text-decoration:underline}
+.cp .disclaimer{margin-top:18px}
+.cp-old{margin-top:8px}
+.cp-gallery{margin-top:40px}.cp-gallery h2{font-size:1.5rem;margin:0 0 10px;color:var(--brand-deep)}.cp-tiles{max-width:860px;margin:18px auto 0;font-size:0;line-height:0}.cp-tiles img{display:block;width:100%;height:auto;margin:0;border:0}
+@media(max-width:960px){.hubp-card{padding:12px}.hubp-card h4{font-size:1.05rem}.home-map iframe{height:520px}.cp section h2{font-size:1.25rem}}
+@media(max-width:640px){.hubp-in{padding:14px}.hubp-fig{margin-bottom:22px}.hubp-grid{grid-template-columns:repeat(2,1fr);gap:12px}.hubp-card{padding:8px}.hubp-card h4{font-size:.95rem}.home-map iframe{height:420px}.cp-btns{flex-direction:column}}
+</style>
 </head>
 <body>
 <a class="skip" href="#site-content">본문 바로가기</a>
 
 <header class="site-header"><div class="wrap">
   <a class="brand" href="/" aria-label="울산피부과 홈">
-    <span>울산피부과</span>
+    <img class="wide" src="/images/logo-ms-480.webp" width="480" height="450" alt="나의계절의원" decoding="async"><span style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2">울산피부과</span>
   </a>
   <nav class="nav" id="site-nav" aria-label="주요 메뉴" style="display:flex;width:auto;margin-left:auto;padding-bottom:0">
     <a href="#">울산 피부과</a>
@@ -47,12 +84,92 @@
 </div></header>
 
 <main id="site-content">
+<article class="hubp">
+  <div class="hubp-in">
+    <figure class="hubp-fig"><img src="/images/cardv3-1-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 병원 안내 이미지" class="wide" loading="eager" decoding="async" fetchpriority="high"></figure>
+    <h1>울산피부과 나의계절의원</h1>
+    <p class="hubp-meta"><time datetime="2026-11-30">2026년 11월 30일</time> · <a href="/">울산피부과</a></p>
+    <div class="hubp-grid">
+      <a class="hubp-card" href="/about/">
+        <img src="/images/cardv3-1-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 병원 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>울산피부과 나의계절의원</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/ulsan-ultherapy/">
+        <img src="/images/cardv3-2-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 울쎄라 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>울산피부과, 울쎄라</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/ulsan-lifting-filler/">
+        <img src="/images/cardv3-3-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 리프팅필러 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>울산피부과, 리프팅필러</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/ulsan-lip-filler/">
+        <img src="/images/cardv3-4-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 입술필러 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>나의계절의원, 입술필러</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/ulsan-juvelook/">
+        <img src="/images/cardv3-5-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 쥬베룩 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>울산피부과, 쥬베룩</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/ulsan-pigment-laser/">
+        <img src="/images/cardv3-6-860.jpg" width="860" height="860" alt="나의계절의원 울산피부과 기미레이저 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>울산피부과, 기미레이저</h4>
+          <time datetime="2026-11-30">2026년 11월 30일</time>
+          <p>울산피부과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+    </div>
+    <div class="home-map"><iframe src="https://www.google.com/maps?q=%EB%82%98%EC%9D%98%EA%B3%84%EC%A0%88%EC%9D%98%EC%9B%90+%EC%9A%B8%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%82%A8%EA%B5%AC+%EC%82%BC%EC%82%B0%EC%A4%91%EB%A1%9C+56&amp;z=17&amp;hl=ko&amp;output=embed" title="나의계절의원 구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="cp">
+      <p class="cp-sub">울산피부과 · 나의계절의원 안내</p>
+      <p>저희 나의계절의원은 울산 남구 삼산동, 현대백화점에서 걸어서 1분 거리의 건물 2층에 있는 의원입니다. 처음 오시는 분들이 가장 많이 물으시는 내용을 병원 안내 중심으로 정리했습니다.</p><p>진료 방식과 위치, 진료시간, 상담 순서를 차례로 읽어 보시면 방문 전에 준비하실 것이 분명해집니다.</p>
+      <nav class="cp-toc" aria-label="이 글에서 보실 내용"><strong>이 글에서 보실 내용</strong><ol><li><a href="#c1">나의계절의원은 어떤 곳인가요?</a></li><li><a href="#c2">어디에 있고 어떻게 찾아오나요?</a></li><li><a href="#c3">진료시간은 어떻게 되나요?</a></li><li><a href="#c4">상담은 어떤 순서로 진행되나요?</a></li><li><a href="#c5">어떤 진료를 하나요?</a></li><li><a href="#c6">방문 전에 무엇을 준비하면 좋을까요?</a></li></ol></nav>
+      <section id="c1"><h2><span>01</span>나의계절의원은 어떤 곳인가요?</h2><p>저희는 리프팅과 필러, 스킨부스터, 기미·색소 같은 피부 치료를 중심으로 진료하는 의원입니다. 획일화된 아름다움보다 한 분 한 분에게 맞는 자연스러운 변화를 목표로 상담합니다.</p><p>상담실장 없이 대표원장이 1:1로 진료 상담을 직접 진행하고, 시술과 경과 확인까지 이어서 맡습니다. 장비나 제품 이름을 먼저 고르기보다 고민의 원인이 처짐인지, 볼륨인지, 피부결이나 색소인지부터 살펴 가능한 방법과 한계를 함께 설명해 드립니다.</p><p>처음 상담에서 바로 시술을 정하지 않으셔도 괜찮습니다. 설명을 듣고 충분히 생각하신 뒤에 결정하셔도 됩니다.</p></section>
+      <section id="c2"><h2><span>02</span>어디에 있고 어떻게 찾아오나요?</h2><p>저희는 울산광역시 남구 삼산중로 56, 2층(삼산동)에 있습니다. 울산 현대백화점에서 걸어서 1분 거리이고, 삼산중로 변 건물 2층으로 올라오시면 됩니다.</p><p>대중교통을 이용하시면 삼산동 현대백화점·롯데백화점 인근 정류장에서 내리시면 가깝습니다. 주차 위치와 이용 조건은 공개 자료로 확인되지 않아, 차로 오실 때는 예약하시면서 함께 여쭤봐 주십시오. 처음 오시는 길이 헷갈리시면 052-276-5500으로 전화 주시면 안내해 드립니다.</p><p>건물 앞에서 위치가 헷갈리시면 전화 주시면 바로 안내해 드립니다.</p></section>
+      <section id="c3"><h2><span>03</span>진료시간은 어떻게 되나요?</h2><p>월요일과 금요일은 오전 10시부터 저녁 8시까지, 화요일과 수요일은 저녁 7시까지 진료합니다. 토요일은 오후 4시까지 점심시간 없이 진료합니다.</p><p>평일 점심시간은 1시 30분부터 2시 30분까지이고, 목요일과 일요일, 공휴일은 휴진합니다. 임시 휴진이나 접수 마감 시간은 네이버 플레이스나 대표전화로 방문 전에 확인해 주십시오. 시술 종류에 따라 예약할 수 있는 시간대가 다를 수 있어, 미리 예약하고 오시면 기다리는 시간이 줄어듭니다.</p><p>퇴근 뒤에 오시는 분은 월요일과 금요일 저녁 시간을 이용하시면 됩니다.</p></section>
+      <section id="c4"><h2><span>04</span>상담은 어떤 순서로 진행되나요?</h2><p>먼저 정면과 측면, 표정을 지을 때의 변화와 함께 피부 두께, 탄력, 볼륨, 색소 상태를 살핍니다. 필요하면 정밀 피부 진단 시스템으로 색소와 피부 상태를 촬영해 화면으로 보여 드리며 설명합니다.</p><p>그다음 고민의 원인에 맞는 방법과 그 한계, 다른 선택지를 함께 말씀드립니다. 시술을 정하시면 당일 느낌과 이후 변화를 나누어 언제 다시 볼지 평가 시점을 정하고, 이상 반응이 생겼을 때 연락하실 기준과 방법도 안내해 드립니다.</p><p>촬영 결과는 다음 방문 때 같은 방법으로 다시 비교하는 기준이 됩니다.</p></section>
+      <section id="c5"><h2><span>05</span>어떤 진료를 하나요?</h2><p>리프팅은 울쎄라피 프라임과 인모드, 실리프팅을 중심으로 하고, 나의계절 시그니처 리프팅필러와 부위별 필러, 보톡스를 함께 진료합니다. 스킨부스터는 쥬베룩과 리쥬란 등을 다룹니다.</p><p>기미와 색소, 홍조, 여드름, 모공 같은 피부 치료도 하고 있습니다. 특정 장비나 제품의 현재 사용 여부와 적용 부위는 시점에 따라 달라질 수 있으므로 예약하실 때 확인해 주십시오. 여러 고민이 함께 있다면 상담에서 순서를 정해 나누어 진행할 수 있습니다.</p><p>시술마다 회복 기간과 주의사항이 다르니 일정에 맞춰 순서를 정하시면 좋습니다.</p></section>
+      <section id="c6"><h2><span>06</span>방문 전에 무엇을 준비하면 좋을까요?</h2><p>이전에 받으신 시술의 제품·장비 이름과 날짜, 복용 중인 약 목록을 정리해 오시면 상담이 빨라집니다.</p><p>예약하실 때 원하시는 시술을 미리 말씀해 주시면 상담 시간을 넉넉히 잡아 드립니다.</p><p>마취나 진정이 필요한 시술은 당일 식사와 운전, 보호자 동행 여부를 상담 때 따로 안내해 드립니다. 사전 예약을 권하며, 당일 접수 가능 여부는 전화로 확인해 주십시오.</p><ul class="cp-check"><li>이전 필러·실리프팅·레이저 시술 이력</li><li>시술 예정 부위의 상처·염증·피부질환</li><li>임신·수유 여부와 복용 약</li></ul></section>
+      <section class="cp-end"><h2>처음 방문하실 때</h2><p>저희는 고민의 원인을 먼저 나누어 보는 것을 상담의 첫 단계로 삼습니다. 대표원장이 직접 듣고 설명해 드리니, 궁금하신 점을 편하게 적어 오십시오.</p></section>
 
-<section class="section">
+      <div class="cp-btns"><a class="tel" href="tel:0522765500">전화 상담 052-276-5500</a><a class="kko" href="https://pf.kakao.com/_bljqX" target="_blank" rel="noopener">카카오톡 상담</a></div>
+      <div class="cp-info"><strong>나의계절의원</strong><br>울산광역시 남구 삼산중로 56, 2층 (삼산동, 현대백화점 도보 1분)<br>대표전화 052-276-5500 · <a href="/contact/">진료시간·오시는 길</a></div>
+      <p class="disclaimer">본 글은 상담 준비를 위한 일반 정보입니다. 시술의 적용 여부와 변화의 정도, 유지 기간은 피부 상태에 따라 다르며 진료에서 확인해야 합니다. 시술에 따라 붓기, 멍, 통증, 결절, 색소침착, 감염, 혈관 관련 합병증 등이 생길 수 있습니다.</p>
+    </div>
+    <p class="home-tags"><span>#울산피부과</span><span>#삼산동나의계절의원</span></p>
+  </div>
+</article>
+<div class="cp-old"><section class="section">
   <div class="wrap about-hero">
     <div>
       <p class="eyebrow">MY SEASON CLINIC · ULSAN</p>
-      <h1>나의계절의원 울산, 원장이 직접 듣고 설명하는 진료</h1>
+      <h2>나의계절의원 울산, 원장이 직접 듣고 설명하는 진료</h2>
       <p class="lead">획일화된 아름다움보다 개개인에 맞는 자연스러운 변화를 추구한다는 것이 나의계절의원이 공식 소개에서 밝힌 진료 방향입니다.</p>
       <p>나의계절의원은 울산 남구 삼산동, 현대백화점 도보 1분 거리의 건물 2층에 있는 피부과·성형외과 진료 의원입니다. 공식 홈페이지는 ‘상담실장 없이 대표원장이 1:1로 진료 상담을 진행한다’고 안내합니다.</p><p>이 사이트는 리프팅, 필러, 스킨부스터, 색소 치료를 알아보는 분이 상담 전에 확인할 내용을 정리한 안내 페이지입니다. 실제 시술 가능 여부와 세부 진료 항목은 병원에 직접 확인해 주세요.</p>
     </div>
@@ -111,8 +228,7 @@
       <a class="cta" href="/contact/"><small>진료시간·오시는 길</small><strong>방문 안내 확인</strong></a>
     </div>
   </div>
-</section>
-
+</section></div>
 </main>
 
 <footer class="site-footer"><div class="wrap">
