@@ -37,25 +37,25 @@
 <style id="cardpost">
 .hubp{background:var(--bg);padding:12px 0 48px}
 .hubp-in{max-width:1200px;margin:0 auto;background:var(--paper);padding:28px 40px 40px}
-.hubp-fig{max-width:676px;margin:0 auto 22px}.hubp-fig img{width:100%;height:auto;display:block}
-.hubp h1{font-size:1.5rem;font-weight:500;margin:0 0 8px;color:var(--ink)}
-.hubp-meta{font-size:.78rem;color:var(--muted);margin:0 0 22px}.hubp-meta a{color:var(--brand);text-decoration:underline}
-.hubp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.hubp-card{display:block;background:var(--bg);color:var(--ink);text-decoration:none}.hubp-card:hover{text-decoration:none}
+.hubp-fig{margin:0 0 34px}.hubp-fig img{width:100%;height:auto;display:block}
+.hubp h1{font-size:clamp(1.6rem,3.2vw,2.625rem);font-weight:400;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.hubp-meta{font-size:.85rem;color:var(--muted);margin:0 0 26px}.hubp-meta a{color:var(--brand);text-decoration:underline}
+.hubp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hubp-card{display:block;background:#f6f6f6;padding:20px;color:var(--ink);text-decoration:none}.hubp-card:hover{text-decoration:none}
 .hubp-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
-.hubp-card .b{padding:12px 12px 16px}.hubp-card h4{font-size:.9rem;font-weight:500;margin:0 0 8px;line-height:1.45}
-.hubp-card time{display:block;font-size:.7rem;color:var(--muted)}.hubp-card p{font-size:.72rem;color:var(--ink-2);margin:8px 0 12px}
-.hubp-card .more{display:inline-block;font-size:.72rem;background:var(--brand-deep);color:#fff;padding:5px 12px;border-radius:999px}
-.home-map{margin-top:22px;border:1px solid var(--line)}.home-map iframe{display:block;width:100%;height:420px;border:0}
+.hubp-card .b{padding:15px 0 0}.hubp-card h4{font-size:1.5rem;font-weight:400;margin:0 0 10px;line-height:1.35}
+.hubp-card time{display:block;font-size:.82rem;color:var(--muted)}.hubp-card p{font-size:.82rem;color:var(--ink-2);margin:8px 0 12px}
+.hubp-card .more{display:inline-block;font-size:.8rem;background:var(--brand-deep);color:#fff;padding:5px 12px;border-radius:999px}
+.home-map{margin-top:28px;border:1px solid var(--line)}.home-map iframe{display:block;width:100%;height:743px;border:0}
 .home-tags{margin:22px 0 0;display:flex;gap:10px;flex-wrap:wrap}.home-tags span{font-size:.92rem;color:var(--brand);font-weight:700}
-.cp{margin-top:30px;font-size:1.02rem;line-height:1.9;color:var(--ink)}
+.cp{margin-top:34px;font-size:1.0625rem;line-height:1.85;color:var(--ink)}
 .cp-sub{font-size:.86rem;font-weight:700;color:var(--brand);letter-spacing:.02em;margin:0 0 10px}
 .cp p{margin:0 0 14px}
 .cp-toc{margin:26px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .cp-toc strong{display:block;margin:0 0 8px;color:var(--brand-deep)}
 .cp-toc ol{margin:0;padding-left:1.3em}.cp-toc li{margin:5px 0}.cp-toc a{color:var(--ink);text-decoration:none}.cp-toc a:hover{color:var(--brand);text-decoration:underline}
 .cp section{margin-top:36px;scroll-margin-top:90px}
-.cp section h2{font-size:1.22rem;line-height:1.5;margin:0 0 12px;color:var(--brand-deep);display:flex;gap:10px;align-items:baseline}
+.cp section h2{font-size:1.5rem;line-height:1.5;margin:0 0 12px;color:var(--brand-deep);display:flex;gap:10px;align-items:baseline}
 .cp section h2 span{font-size:.95rem;font-weight:800;color:var(--brand);flex:none}
 .cp-check{list-style:none;margin:6px 0 0;padding:14px 18px;background:var(--brand-soft,#f3eef6);border-radius:10px}
 .cp-check li{margin:4px 0;padding-left:1.5em;position:relative}.cp-check li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
@@ -67,8 +67,8 @@
 .cp-info a{color:var(--brand);text-decoration:underline}
 .cp .disclaimer{margin-top:18px}
 .cp-old{margin-top:8px}
-@media(min-width:960px){.hubp-grid{grid-template-columns:repeat(6,1fr)}}
-@media(max-width:640px){.hubp-in{padding:14px}.hubp-grid{grid-template-columns:repeat(2,1fr)}.home-map iframe{height:320px}.cp-btns{flex-direction:column}}
+@media(max-width:960px){.hubp-card{padding:12px}.hubp-card h4{font-size:1.05rem}.home-map iframe{height:520px}.cp section h2{font-size:1.25rem}}
+@media(max-width:640px){.hubp-in{padding:14px}.hubp-fig{margin-bottom:22px}.hubp-grid{grid-template-columns:repeat(2,1fr);gap:12px}.hubp-card{padding:8px}.hubp-card h4{font-size:.95rem}.home-map iframe{height:420px}.cp-btns{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -92,7 +92,7 @@
     <p class="hubp-meta"><time datetime="2026-11-29">2026년 11월 29일</time> · <a href="/">광주안과</a></p>
     <div class="hubp-grid">
       <a class="hubp-card" href="/about/">
-        <img src="/images/cardv3-1-860.jpg" width="860" height="860" alt="광주신세계안과 광주안과 병원 안내 이미지" loading="lazy" decoding="async">
+        <img src="/images/cardv4-1-860.jpg" width="860" height="860" alt="광주신세계안과 광주안과 병원 안내 이미지" loading="lazy" decoding="async">
         <div class="b">
           <h4>광주안과 신세계안과의원</h4>
           <time datetime="2026-11-29">2026년 11월 29일</time>
