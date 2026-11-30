@@ -82,9 +82,14 @@ if ce.exists():
         if not p.exists(): continue
         s = p.read_text(encoding='utf-8')
         for st in X.get('drop', []): s = _drop(s, st)
+        for a, b in X.get('replace', []): s = s.replace(a, b)
         if X.get('css'):
             s = re.sub(r'<style id="renew-card-extra">.*?</style>', '', s, flags=re.S)
             s = s.replace('</head>', '<style id="renew-card-extra">' + X['css'] + '</style></head>', 1)
+        ak = X.get('ask', {}).get(u)
+        if ak and 'class="cp-ask"' not in s and '<section class="cp-end">' in s:
+            box = f'<section class="cp-ask"><h2>{_h.escape(ak[0])}</h2><ul>' + ''.join(f'<li>{_h.escape(x)}</li>' for x in ak[1]) + '</ul></section>'
+            s = s.replace('<section class="cp-end">', box + '<section class="cp-end">', 1)
         qa = X.get('faq', {}).get(u, [])
         if qa and 'data-renew-faq' not in s:
             det = ''.join(f'<details data-renew-faq><summary>{_h.escape(q)}<span aria-hidden="true">+</span></summary><p>{_h.escape(a)}</p></details>' for q, a in qa)

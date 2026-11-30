@@ -1,10 +1,78 @@
 {
+ "replace": [
+  [
+   "궁금한 점은 편하게 문의하세요.",
+   "궁금하신 점은 편하게 문의주세요."
+  ]
+ ],
+ "ask": {
+  "/about": [
+   "상담 때 여쭤 보시면 좋습니다",
+   [
+    "제 치료는 어느 진료 분야에서 보게 되는지",
+    "먼저 해야 할 치료와 미뤄도 되는 치료가 무엇인지",
+    "몇 번 오셔야 하고 야간·주말 진료로 맞출 수 있는지",
+    "검사 사진을 함께 보며 설명을 들을 수 있는지",
+    "치료가 끝난 뒤 점검은 언제 오면 되는지"
+   ]
+  ],
+  "/treatments/implants": [
+   "상담 때 여쭤 보시면 좋습니다",
+   [
+    "상담한 의료진이 수술까지 직접 하는지",
+    "뼈이식이 필요한지, 필요하면 기간이 얼마나 늘어나는지",
+    "심는 개수와 위치를 왜 그렇게 정했는지",
+    "보철물을 연결하기 전까지 임시 치아를 쓰는지",
+    "보철물 연결 뒤 점검은 어떤 간격으로 오는지"
+   ]
+  ],
+  "/treatments/orthodontics": [
+   "오시기 전에 적어 오시면 좋습니다",
+   [
+    "가장 신경 쓰이는 치아와 그 이유",
+    "예전에 교정을 받은 적이 있는지, 언제였는지",
+    "턱에서 소리가 나거나 아팠던 적이 있는지",
+    "이를 악물거나 가는 습관이 있는지",
+    "오시기 편한 요일과 시간대"
+   ]
+  ],
+  "/treatments/wisdom-teeth": [
+   "발치 전후로 챙기실 것",
+   [
+    "복용 중인 약, 특히 혈액을 묽게 하는 약은 미리 알려 주실 것",
+    "발치 전날 과음은 피하실 것",
+    "발치 당일은 가볍게 식사를 하고 오실 것",
+    "발치 뒤 며칠은 중요한 일정을 줄여 두실 것",
+    "피가 멈추지 않거나 붓기가 점점 심해지면 바로 연락하실 것"
+   ]
+  ],
+  "/treatments/whitening": [
+   "상담 때 여쭤 보시면 좋습니다",
+   [
+    "제 치아 색이 미백으로 밝아질 수 있는 경우인지",
+    "몇 번 오셔야 하는지",
+    "시린 증상이 생기면 어떻게 하는지",
+    "집에서 하는 미백을 함께 해야 하는지",
+    "밝아진 색을 오래 유지하려면 무엇을 조심하는지"
+   ]
+  ],
+  "/treatments/prevention": [
+   "오시기 전에 적어 오시면 좋습니다",
+   [
+    "양치할 때 피가 나거나 붓는 곳",
+    "찬물이나 단 것에 시린 치아",
+    "마지막으로 스케일링이나 검진을 받은 때",
+    "지금 쓰는 칫솔과 치실·치간칫솔",
+    "당뇨나 임신처럼 잇몸에 영향을 줄 수 있는 몸 상태"
+   ]
+  ]
+ },
  "drop": [
   "<nav aria-label=\"주요 메뉴\">",
   "<section class=\"related-posts\">"
  ],
  "faq_title": "자주 묻는 질문",
- "css": ".detail-layout{grid-template-columns:minmax(0,860px)!important;justify-content:center!important}.detail-aside{display:none!important}.detail-main>section.contact-box+p{text-align:center}",
+ "css": ".cp-ask{margin:34px 0 26px}.cp-ask h2{display:block!important;font-size:1.35rem;margin:0 0 14px}.cp-ask ul{list-style:none;margin:0;padding:10px 24px;background:#fff;border:1px solid var(--line,#dce3eb);border-top:3px solid var(--brand);border-radius:10px}.cp-ask li{position:relative;padding:13px 0 13px 1.7em;border-bottom:1px dashed var(--line,#dce3eb);color:var(--ink)}.cp-ask li:last-child{border-bottom:0}.cp-ask li:before{content:\"✓\";position:absolute;left:0;color:var(--brand);font-weight:800}.detail-layout{grid-template-columns:minmax(0,860px)!important;justify-content:center!important}.detail-aside{display:none!important}.detail-main>section.contact-box+p{text-align:center}",
  "faq": {
   "/about": [
    [
