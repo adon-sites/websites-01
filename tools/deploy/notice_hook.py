@@ -3,8 +3,10 @@
   ① 바닥글 바로 위: 안내 상자(예: 치과 "본 페이지는 일반적인 치과 정보 안내이며 …")
   ② 바닥글 맨 아래: 무단 복제 금지 문구 + 해시태그 한 줄
 을 넣는다. 사용자 지시(2026-11-30 23:07): "청주치과 포함 모든 치과는 이 내용 넣자"(참고: 광화문선치과 바닥).
+  대상 쪽(2026-12-01 00:37 사용자 "전체가 아니라 각 업체마다 홈이랑 홈카드 6장만"): 홈 + 홈 ItemList 6개 주소의 쪽만. 글·목록 등 나머지는 건드리지 않는다.
 usage: notice_hook.py <sites/<도메인> 경로>   멱등(표식 id="site-notice"). 글 본문·주소·목록은 건드리지 않는다."""
-import json, sys
+import json, re, sys
+from urllib.parse import urlparse, unquote
 from pathlib import Path
 from html import escape as E
 
@@ -25,7 +27,22 @@ def main():
     foot = ('<div class="site-notice-foot">' + (f'<p>{E(cfg["copyright"])}</p>' if cfg.get('copyright') else '')
             + (f'<p>{" ".join("#" + E(t.lstrip("#")) for t in cfg.get("tags", []))}</p>' if cfg.get('tags') else '') + '</div>')
     out = site / sj.get('dist', 'public'); n = skip = 0
-    for f in out.rglob('*.html'):
+    home = out / 'index.html'
+    if not home.exists(): print(f'[{domain}] notice: 홈 없음'); return
+    files = [home]
+    for m in re.finditer(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', home.read_text(encoding='utf-8'), re.S):
+        try: data = json.loads(m.group(1))
+        except Exception: continue
+        for nd in (data.get('@graph', [data]) if isinstance(data, dict) else data):
+            if isinstance(nd, dict) and nd.get('@type') == 'ItemList':
+                for it in nd.get('itemListElement', []):
+                    x = it.get('item') if isinstance(it.get('item'), dict) else it
+                    u = x.get('url') or it.get('url') or (it.get('item') if isinstance(it.get('item'), str) else '')
+                    pth = unquote(urlparse(u or '').path).strip('/')
+                    if not pth: continue
+                    for c in (out / pth / 'index.html', out / (pth + '.html'), out / pth):
+                        if c.is_file(): files.append(c); break
+    for f in dict.fromkeys(files):
         s = f.read_text(encoding='utf-8', errors='ignore')
         if MARK in s or 'site-notice-foot' in s: skip += 1; continue
         a = s.find('<footer'); b = s.rfind('</footer>')
