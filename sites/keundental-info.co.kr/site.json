@@ -32,5 +32,6 @@
   "pick_tool": "tools/pick_source.py",
   "content_posts": "public/journal/<slug>/index.html (템플릿 복제)",
   "notes": "서울큰치과, 양천구치과·강서구치과. 접두어: yangcheon-fear, yangcheon-sedation, gangseo-dental, yangcheon-implant, gangseo-prosthetic, gangseo-implant, yangcheon-ortho, yangcheon-wisdom, yangcheon-laminate | 2026-11-17 단일 키워드 전환(Mode A): 양천구치과. 홈 title·브랜드·카드·허브 제목·alt·토픽 라벨·백링크를 \"양천구치과 <주제>\" 로 교체, 접두어·URL 불변. 모든 새 글 제목은 \"양천구치과\"으로 시작(sources-01 GUIDE 참조).",
-  "repo_old_commit": "90ca950"
+  "repo_old_commit": "90ca950",
+  "home_v2": true
 }
