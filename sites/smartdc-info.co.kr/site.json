@@ -32,5 +32,6 @@
   "pick_tool": "tools/pick_source.py",
   "content_posts": "public/journal/<slug>/index.html (템플릿 복제)",
   "notes": "스마트치과, 구미치과·구미임플란트. 접두어: gumi-implant, gumi-ortho, gumi-wisdom, gumi-cavity, gumi-endo, gumi-gum, gumi-crown, gumi-denture, gumi-scaling | 2026-11-18 단일 키워드 전환(Mode A): 구미치과 하나만. 새 글 제목은 구미치과로 시작. 허브 keyword \"구미치과 임플란트\" 등 9개 전부 구미치과 접두. URL·글 본문 불변.",
-  "repo_old_commit": "05d8df9"
+  "repo_old_commit": "05d8df9",
+  "home_v2": true
 }
