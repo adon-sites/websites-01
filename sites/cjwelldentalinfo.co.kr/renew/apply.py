@@ -44,6 +44,11 @@ for u, blk in C['pages'].items():
     s = s.replace('</head>', C['head'] + '</head>', 1)
     i = s.index('<body'); body = re.sub(r'<h1(\b[^>]*)>', r'<h2\1>', s[i:]).replace('</h1>', '</h2>'); s = s[:i] + body
     a = s.index('<main'); a = s.index('>', a) + 1; s = s[:a] + '\n' + blk + '\n' + s[a:]
+    # hubp 제목과 같은 글자의 옛 제목(h1→h2 로 내린 것)은 지운다(페이지 안 중복 하나만)
+    mt = re.search(r'<h1[^>]*>(.*?)</h1>', blk, re.S)
+    if mt:
+        e = a + len(blk) + 2; tx = re.sub(r'<[^>]+>', '', mt.group(1)).strip()
+        s = s[:e] + re.sub(r'<h2\b[^>]*>\s*' + re.escape(tx) + r'\s*</h2>', '', s[e:], count=1)
     def kwt(m): v = m.group(2); return m.group(0) if v.startswith(kw) else m.group(1) + f'{kw}, ' + v + m.group(3)
     s = re.sub(r'(<title>)([^<]*)(</title>)', kwt, s, count=1)
     s = re.sub(r'(<meta property="og:title" content=")([^"]*)(")', kwt, s, count=1)
@@ -58,4 +63,41 @@ if vm.exists():
         s = p.read_text(encoding='utf-8')
         if 'id="contact-map"' not in s and V['after'] in s:
             s = s.replace(V['after'], V['after'] + V['html'], 1); p.write_text(s, encoding='utf-8')
+# 카드 페이지 추가 수정(renew/card_extra.json): drop = 지울 태그 시작(같은 태그 닫힘까지), faq = 쪽별 추가 질문(기존 .faq 에 덧붙이거나 hubp 끝 앞에 새로)
+ce = R/'card_extra.json'
+if ce.exists():
+    X = json.loads(ce.read_text(encoding='utf-8')); import html as _h
+    def _drop(s, start):
+        tag = re.match(r'<(\w+)', start).group(1)
+        while start in s:
+            i = s.index(start); j = i; d = 0
+            for m in re.finditer(r'<(/?)' + tag + r'\b', s[i:]):
+                d += -1 if m.group(1) else 1
+                if d == 0: j = i + m.start(); break
+            k = s.index('>', j) + 1; s = s[:i] + s[k:]
+        return s
+    for u in C['pages']:
+        p = out/unquote(u).strip('/')/'index.html'
+        if not p.exists(): p = out/(unquote(u).strip('/')+'.html')
+        if not p.exists(): continue
+        s = p.read_text(encoding='utf-8')
+        for st in X.get('drop', []): s = _drop(s, st)
+        if X.get('css'):
+            s = re.sub(r'<style id="renew-card-extra">.*?</style>', '', s, flags=re.S)
+            s = s.replace('</head>', '<style id="renew-card-extra">' + X['css'] + '</style></head>', 1)
+        qa = X.get('faq', {}).get(u, [])
+        if qa and 'data-renew-faq' not in s:
+            det = ''.join(f'<details data-renew-faq><summary>{_h.escape(q)}<span aria-hidden="true">+</span></summary><p>{_h.escape(a)}</p></details>' for q, a in qa)
+            if '<section class="faq">' in s:
+                i = s.index('<section class="faq">'); j = s.index('</section>', i); s = s[:j] + det + s[j:]
+            else:
+                new = f'<section class="faq" style="max-width:860px;margin:40px auto 0;padding:0 20px"><h2>{X.get("faq_title","자주 묻는 질문")}</h2>{det}</section>'
+                s = s.replace('<section class="cp-end">', new + '<section class="cp-end">', 1)
+            i = s.index('<section class="faq"'); j = s.index('</section>', i); blk = s[i:j]
+            pairs = [(re.sub(r'<[^>]+>', '', a).strip(), re.sub(r'<[^>]+>', '', b).strip()) for a, b in re.findall(r'<summary>(.*?)</summary>\s*<p>(.*?)</p>', re.sub(r'<span aria-hidden="true">.*?</span>', '', blk), re.S)]
+            for m in list(LD.finditer(s)):
+                if 'FAQPage' in m.group(1): s = s.replace(m.group(0), '', 1)
+            ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': _h.unescape(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _h.unescape(a)}} for q, a in pairs]}
+            s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
+        p.write_text(s, encoding='utf-8')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
