@@ -9,7 +9,7 @@
   "worker": "static-host-01",
   "sources": "sources-01/myseasonclinicinfo.co.kr",
   "migrated_at": "2026-10-28",
-  "build": "python3 build.py",
+  "build": "python3 build.py && python3 renew/apply.py",
   "dist": "dist",
   "static_dir": "static",
   "static_files": 33,
@@ -22,5 +22,6 @@
   "check_tool": "tools/check_md.py",
   "pick_tool": "tools/pick_source.py",
   "content_posts": "content/posts/<slug>.md",
-  "repo_old_commit": "b189e2c"
+  "repo_old_commit": "b189e2c",
+  "home_v2": true
 }
