@@ -9,7 +9,7 @@
   "worker": "static-host-01",
   "sources": "sources-01/cjwelldentalinfo.co.kr",
   "migrated_at": "2026-10-28",
-  "build": "python3 scripts/build.py",
+  "build": "python3 scripts/build.py && python3 renew/apply.py",
   "dist": "dist",
   "static_dir": "static",
   "static_files": 34,
@@ -22,5 +22,6 @@
   "check_tool": "tools/check_md.py",
   "pick_tool": "tools/pick_source.py",
   "content_posts": "content/posts/<slug>.md",
-  "repo_old_commit": "bda8df9"
+  "repo_old_commit": "bda8df9",
+  "home_v2": true
 }
