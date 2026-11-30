@@ -59,6 +59,7 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'cards_hook.py'), str(site)])
     # 글 페이지 태그 정리(H1 한 번만 · 수정일/sitemap lastmod) — 빌드 출력에만 적용, 본문·홈은 그대로. 실패해도 배포는 계속
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'seo_hook.py'), str(site)])
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'notice_hook.py'), str(site)])   # 치과 등: 바닥글 위 안내 상자·바닥 문구(site_notice.json 에 적힌 곳만)
 (site / '.post_kw.json').unlink(missing_ok=True)
 for p in site.rglob('__pycache__'): shutil.rmtree(p, ignore_errors=True)
 print(f'OUT={out}')
