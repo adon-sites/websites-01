@@ -32,25 +32,63 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/site.css?v=8283c0dc">
+<link rel="stylesheet" href="/assets/site.css?v=a7c3d0dc">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://seoul-life-info.com/#website","url":"https://seoul-life-info.com/","name":"시흥치과ㅣ서울라이프치과 | 서울라이프치과","inLanguage":"ko-KR","publisher":{"@id":"https://seoul-life-info.com/#clinic"}},{"@type":"Dentist","@id":"https://seoul-life-info.com/#clinic","name":"서울라이프치과","alternateName":"서울라이프치과의원","url":"https://seoul-life-info.com/","telephone":"+82-31-316-2879","image":"https://seoul-life-info.com/images/card-3-860.jpg","address":{"@type":"PostalAddress","streetAddress":"은계번영길 9 골드웨이 5층","addressLocality":"시흥시","addressRegion":"경기도","addressCountry":"KR"},"medicalSpecialty":["Dentistry"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Thursday","Friday"],"opens":"10:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Wednesday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"10:00","closes":"14:00"}],"sameAs":["https://seoul-life.co.kr/","https://naver.me/GXAakODY"]},{"@type":"MedicalWebPage","name":"시흥치과 라미네이트 상담 전 확인사항 | 삭제량, 적용 대상, 관리","url":"https://seoul-life-info.com/treatments/siheung-laminate/","about":{"@type":"MedicalProcedure","name":"라미네이트"},"isPartOf":{"@id":"https://seoul-life-info.com/#website"},"image":"https://seoul-life-info.com/images/card-3-860.jpg","primaryImageOfPage":{"@type":"ImageObject","url":"https://seoul-life-info.com/images/card-3-860.jpg","width":860,"height":860,"caption":"서울라이프치과 시흥치과 라미네이트 상담 안내 이미지"}}]}</script>
 
-</head>
+<style id="cardpost">
+.hubp{background:var(--bg);padding:12px 0 48px}
+.hubp-in{max-width:1200px;margin:0 auto;background:var(--paper);padding:28px 40px 40px}
+.hubp-fig{margin:0 0 34px}.hubp-fig img{width:100%;height:auto;display:block}
+.hubp h1{font-size:clamp(1.6rem,3.2vw,2.625rem);font-weight:400;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+.hubp-meta{font-size:.85rem;color:var(--muted);margin:0 0 26px}.hubp-meta a{color:var(--brand);text-decoration:underline}
+.hubp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hubp-card{display:block;background:#f6f6f6;padding:20px;color:var(--ink);text-decoration:none}.hubp-card:hover{text-decoration:none}
+.hubp-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
+.hubp-card .b{padding:15px 0 0}.hubp-card h4{font-size:1.5rem;font-weight:400;margin:0 0 10px;line-height:1.35}
+.hubp-card time{display:block;font-size:.82rem;color:var(--muted)}.hubp-card p{font-size:.82rem;color:var(--ink-2);margin:8px 0 12px}
+.hubp-card .more{display:inline-block;font-size:.8rem;background:var(--brand-deep);color:#fff;padding:5px 12px;border-radius:999px}
+.home-map{margin-top:28px;border:1px solid var(--line)}.home-map iframe{display:block;width:100%;height:743px;border:0}
+.home-tags{margin:22px 0 0;display:flex;gap:10px;flex-wrap:wrap}.home-tags span{font-size:.92rem;color:var(--brand);font-weight:700}
+.cp{margin-top:34px;font-size:1.0625rem;line-height:1.85;color:var(--ink)}
+.cp-sub{font-size:.86rem;font-weight:700;color:var(--brand);letter-spacing:.02em;margin:0 0 10px}
+.cp p{margin:0 0 14px}
+.cp-toc{margin:26px 0 8px;padding:18px 22px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cp-toc strong{display:block;margin:0 0 8px;color:var(--brand-deep)}
+.cp-toc ol{margin:0;padding-left:1.3em}.cp-toc li{margin:5px 0}.cp-toc a{color:var(--ink);text-decoration:none}.cp-toc a:hover{color:var(--brand);text-decoration:underline}
+.cp section{margin-top:36px;scroll-margin-top:90px}
+.cp section h2{font-size:1.5rem;line-height:1.5;margin:0 0 12px;color:var(--brand-deep);display:flex;gap:10px;align-items:baseline}
+.cp section h2 span{font-size:.95rem;font-weight:800;color:var(--brand);flex:none}
+.cp-check{list-style:none;margin:6px 0 0;padding:14px 18px;background:var(--brand-soft,#f3eef6);border-radius:10px}
+.cp-check li{margin:4px 0;padding-left:1.5em;position:relative}.cp-check li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+.cp-end{padding:20px 22px;border-left:5px solid var(--brand);background:var(--bg);border-radius:0 12px 12px 0}
+.cp-end h2{display:block!important}
+.cp-btns{display:flex;gap:10px;margin:26px 0 0}.cp-btns a{flex:1;text-align:center;padding:13px 10px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--brand)}
+.cp-btns a.tel{background:var(--brand);color:#fff}.cp-btns a.kko{background:#fff;color:var(--brand)}
+.cp-info{margin:18px 0 0;padding:14px 18px;border:1px solid var(--line);border-radius:10px;font-size:.92rem;line-height:1.75}
+.cp-info a{color:var(--brand);text-decoration:underline}
+.cp .disclaimer{margin-top:18px}
+.cp-old{margin-top:8px}
+.cp-gallery{margin-top:40px}.cp-gallery h2{font-size:1.5rem;margin:0 0 10px;color:var(--brand-deep)}.cp-tiles{max-width:860px;margin:18px auto 0;font-size:0;line-height:0}.cp-tiles img{display:block;width:100%;height:auto;margin:0;border:0}
+@media(max-width:960px){.hubp-card{padding:12px}.hubp-card h4{font-size:1.05rem}.home-map iframe{height:520px}.cp section h2{font-size:1.25rem}}
+@media(max-width:640px){.hubp-in{padding:14px}.hubp-fig{margin-bottom:22px}.hubp-grid{grid-template-columns:repeat(2,1fr);gap:12px}.hubp-card{padding:8px}.hubp-card h4{font-size:.95rem}.home-map iframe{height:420px}.cp-btns{flex-direction:column}}
+</style>
+<style id="cv2-css">
+.cv2-fig{margin:26px 0}.cv2-fig img{width:100%;height:auto;display:block;border-radius:12px}
+.cv2-fig.photo img{max-width:640px;margin:0 auto}.cv2-fig.photo.sm img{max-width:460px}
+.cv2-fig figcaption{font-size:.85rem;color:#5b6b78;text-align:center;margin-top:8px}
+.cv2-faq{margin-top:34px}.cv2-faq h3{font-size:1.06rem;margin:20px 0 6px}.cv2-faq p{margin:0 0 4px}
+.cv2-rel{margin-top:30px}.cv2-rel ul{margin:10px 0 0;padding-left:20px}.cv2-rel li{margin:6px 0}
+</style>
+<style id="cp-ask-css">.cp-ask{margin:34px 0 26px}.cp-ask h2{display:block!important;font-size:1.35rem;margin:0 0 14px;text-align:center}.cp-ask ul{list-style:none;margin:0;padding:10px 24px;background:#fff;border:1px solid var(--line,#dce3eb);border-top:3px solid var(--brand);border-radius:10px;text-align:left}.cp-ask li{position:relative;padding:13px 0 13px 1.7em;border-bottom:1px dashed var(--line,#dce3eb);color:var(--ink)}.cp-ask li:last-child{border-bottom:0}.cp-ask li:before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}</style></head>
 <body>
 <a class="skip" href="#site-content">본문 바로가기</a>
 
 
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="시흥치과 홈">
-    <span>시흥치과</span>
-  </a>  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">메뉴</button>
-  <nav class="nav" id="site-nav" aria-label="주요 메뉴">
-    <a href="/" >홈</a>
-    <a href="/#treatments">진료 안내</a>
-    <a href="/blog/" >건강정보</a>
-    <a href="/about/" >병원 소개</a>
-    <a href="/contact/" >진료시간·오시는 길</a>
-  </nav>
+    <img class="wide" src="/images/logo-h-480.webp" width="480" height="114" alt="서울라이프치과" decoding="async"><span style="display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.2">시흥치과</span>
+  </a>  
+  
 </div></header>
 
 
@@ -63,64 +101,85 @@
 </nav>
 <main id="site-content">
 
-<article class="section">
-  <div class="wrap narrow">
-    <p class="breadcrumb"><a href="/">시흥치과ㅣ서울라이프치과</a> › <a href="/#treatments">진료 안내</a> › 라미네이트</p>
-    <p class="eyebrow">시흥치과 라미네이트</p>
-    <h1>시흥치과 라미네이트 상담 전 확인사항</h1>
-    <p class="lead">라미네이트는 치아 앞면에 얇은 세라믹 판을 부착해 치아의 모양과 색, 벌어진 틈을 개선하는 심미치료입니다. 치아를 얼마나 다듬어야 하는지는 치아의 배열과 돌출 정도, 원하는 모양에 따라 달라지므로 진단 단계에서 삭제량과 적용 가능 여부를 먼저 확인합니다.</p>
-    <figure class="mt-2" style="margin:0 0 20px"><img class="wide" src="/images/card-3-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 라미네이트 상담 안내 이미지" loading="eager" decoding="async" fetchpriority="high"></figure>
-
-    <div class="toc"><strong>이 페이지에서 살펴볼 내용</strong>
-      <ol>
-<li><a href="#section-0">라미네이트가 맞는 경우와 아닌 경우</a></li><li><a href="#section-1">치아 삭제량과 무삭제 라미네이트</a></li><li><a href="#section-2">부착 과정과 이후 관리</a></li>        <li><a href="#guide-questions">자주 묻는 질문</a></li>
-        <li><a href="#core-reading">질문별로 먼저 읽을 글</a></li>
-        <li><a href="#risks">위험과 주의사항</a></li>
-        <li><a href="#clinic-visit">서울라이프치과 상담·방문 안내</a></li>
-      </ol>
+<article class="hubp">
+  <div class="hubp-in">
+    <figure class="hubp-fig"><img src="/images/card-3-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 라미네이트 상담 안내 이미지" class="wide" loading="eager" decoding="async" fetchpriority="high"></figure>
+    <h1>시흥치과, 라미네이트</h1>
+    <p class="hubp-meta">작성 <time datetime="2026-12-01">2026년 12월 01일</time> · 수정 <time datetime="2026-12-01">2026년 12월 1일</time> · <a href="/">시흥치과</a></p>
+    <div class="hubp-grid">
+      <a class="hubp-card" href="/treatments/siheung-dental/">
+        <img src="/images/card-1-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 병원 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과 서울라이프치과</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/siheung-implant/">
+        <img src="/images/card-2-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 전체임플란트 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과, 전체임플란트</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/siheung-laminate/">
+        <img src="/images/card-3-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 라미네이트 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과, 라미네이트</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/siheung-ortho/">
+        <img src="/images/card-4-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 치아교정 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과, 치아교정</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/siheung-cavity/">
+        <img src="/images/card-5-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 충치치료 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과, 충치치료</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
+      <a class="hubp-card" href="/treatments/siheung-endo/">
+        <img src="/images/card-6-860.jpg" width="860" height="860" alt="서울라이프치과 시흥치과 신경치료 상담 안내 이미지" loading="lazy" decoding="async">
+        <div class="b">
+          <h4>시흥치과, 신경치료</h4>
+          <time datetime="2026-12-01">2026년 12월 01일</time>
+          <p>시흥치과</p>
+          <span class="more">더 읽기</span>
+        </div>
+      </a>
     </div>
+    <div class="home-map"><iframe src="https://www.google.com/maps?q=%EC%84%9C%EC%9A%B8%EB%9D%BC%EC%9D%B4%ED%94%84%EC%B9%98%EA%B3%BC+%EA%B2%BD%EA%B8%B0+%EC%8B%9C%ED%9D%A5%EC%8B%9C+%EC%9D%80%EA%B3%84%EB%B2%88%EC%98%81%EA%B8%B8+9&amp;z=17&amp;hl=ko&amp;output=embed" title="서울라이프치과 구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="cp">
+      <p class="cp-sub">시흥치과 · 서울라이프치과 라미네이트 정보</p>
+      <p><strong>라미네이트는 치아 앞면에 얇은 세라믹을 붙여 모양과 색을 다듬는 심미치료로, 서울라이프치과는 치아 배열과 맞물림, 잇몸 상태를 먼저 보고 교정이나 미백이 먼저인지, 다듬는 양을 얼마나 할지 정합니다.</strong></p><p>원내 디지털 기공 시설에서 보철물을 제작합니다. 붙인 뒤에는 앞니로 딱딱한 것을 끊어 먹지 않도록 조심해 주십시오.</p>
+      <nav class="cp-toc" aria-label="이 글에서 보실 내용"><strong>이 글에서 보실 내용</strong><ol><li><a href="#c1">라미네이트는 어떤 경우에 검토하나요?</a></li><li><a href="#c2">치아를 얼마나 다듬나요?</a></li><li><a href="#c3">상담에서는 무엇을 확인하나요?</a></li><li><a href="#c4">치료는 어떤 순서로 진행되나요?</a></li><li><a href="#c5">붙인 뒤에는 어떻게 관리하나요?</a></li><li><a href="#c6">상담 때 무엇을 물어보면 좋을까요?</a></li></ol></nav>
+      <section id="c1"><h2><span>01</span>라미네이트는 어떤 경우에 검토하나요?</h2><p>앞니 사이가 벌어졌거나, 모양이 고르지 않거나, 미백으로 색이 잘 바뀌지 않는 경우에 검토합니다.</p><p>치아가 많이 틀어져 있으면 교정이 먼저 맞을 수 있습니다. 어떤 방법이 맞는지는 치아 배열과 맞물림을 보고 정합니다.</p></section>
+      <section id="c2"><h2><span>02</span>치아를 얼마나 다듬나요?</h2><p>치아 상태에 따라 다듬지 않거나 아주 조금만 다듬는 방법을 검토하기도 하고, 법랑질 범위 안에서 얇게 다듬기도 합니다.</p><p>다듬는 양이 적을수록 치아를 아낄 수 있지만 모든 경우에 맞는 것은 아닙니다. 제 치아에 어떤 방법이 맞는지 상담에서 확인해 주십시오.</p></section>
+      <section id="c3"><h2><span>03</span>상담에서는 무엇을 확인하나요?</h2><p>충치와 잇몸 상태, 이를 가는 습관, 위아래 치아가 맞물리는 관계를 봅니다. 잇몸에 염증이 있으면 먼저 치료합니다.</p><p>원하시는 모양과 색을 여쭙고, 얼굴과 입술 선에 어울리는지 함께 봅니다. 몇 개를 할지도 이때 정합니다.</p><figure class="cv2-fig"><img src="/images/guide-lam-check.jpg" width="1200" height="675" alt="시흥치과 라미네이트 전에 확인할 것 안내 그림" loading="lazy" decoding="async"><figcaption>라미네이트 전에 확인할 것</figcaption></figure></section>
+      <section id="c4"><h2><span>04</span>치료는 어떤 순서로 진행되나요?</h2><p>상담과 검사, 치아 준비, 본뜨기 또는 구강 스캔, 제작, 접착 순서로 진행합니다. 원내 디지털 기공 시설에서 보철물 제작을 진행합니다.</p><figure class="cv2-fig photo"><img src="/images/photo-lounge.jpg" width="1200" height="800" alt="서울라이프치과 시흥치과 대기실 사진" loading="lazy" decoding="async"><figcaption>대기실</figcaption></figure><p>제작하는 동안 필요하면 임시 치아를 붙여 드립니다. 접착 뒤 맞물림을 다시 확인합니다.</p></section>
+      <section id="c5"><h2><span>05</span>붙인 뒤에는 어떻게 관리하나요?</h2><p>딱딱한 음식을 앞니로 끊어 먹거나 손톱을 물어뜯는 습관은 피해 주십시오. 이를 가는 습관이 있으면 보호 장치를 검토합니다.</p><p>라미네이트 경계 부위도 충치가 생길 수 있어 칫솔질과 정기검진이 필요합니다. 들뜨거나 깨지면 바로 연락 주십시오.</p></section>
+      <section id="c6"><h2><span>06</span>상담 때 무엇을 물어보면 좋을까요?</h2><p>제 치아에 라미네이트가 맞는지, 교정이나 미백이 먼저인지, 치아를 얼마나 다듬는지 물어보시면 됩니다.</p><p>몇 개를 해야 자연스러운지, 치료 기간과 관리 방법, 보증 조건도 함께 확인해 두십시오.</p></section>
+      <section class="cv2-faq" id="faq"><h2>라미네이트에서 자주 묻는 질문</h2><h3>Q. 라미네이트는 얼마나 쓰나요?</h3><p>관리와 습관에 따라 달라집니다. 이를 갈거나 딱딱한 음식을 앞니로 끊는 습관이 있으면 깨지거나 들뜰 수 있어 정기검진으로 상태를 확인합니다.</p><h3>Q. 치아를 갈지 않고도 할 수 있나요?</h3><p>치아 상태에 따라 다듬지 않거나 아주 조금만 다듬는 방법을 검토할 수 있지만 모든 경우에 맞지는 않습니다. 진찰 뒤 맞는 방법을 설명해 드립니다.</p><h3>Q. 미백과 함께 해야 하나요?</h3><p>주변 치아 색과 맞추기 위해 미백을 먼저 하는 경우가 있습니다. 라미네이트는 붙인 뒤 색이 바뀌지 않아 순서를 미리 정합니다.</p><h3>Q. 몇 개를 해야 자연스러운가요?</h3><p>웃을 때 보이는 치아 범위와 원하시는 변화에 따라 다릅니다. 얼굴과 입술 선에 맞춰 개수를 함께 정합니다.</p></section><section class="cv2-rel"><h2>관련 자료</h2><ul><li><a href="/journal/siheung-laminate-01/">시흥치과 라미네이트, 미백·올세라믹 크라운과 어떻게 다른가요</a></li><li><a href="/treatments/siheung-ortho/">시흥치과 치아교정</a></li><li><a href="/treatments/siheung-cavity/">시흥치과 충치치료</a></li><li><a href="/contact/">진료시간·오시는 길</a></li></ul></section><section class="cp-ask"><h2>상담 때 여쭤 보시면 좋습니다</h2><ul><li>제 치아에 라미네이트가 맞는지</li><li>교정이나 미백이 먼저인지</li><li>치아를 얼마나 다듬는지</li><li>몇 개를 해야 자연스러운지</li><li>관리 방법과 보증 조건</li></ul></section><section class="cp-end"><h2>라미네이트를 생각하고 계신다면</h2><p>치아 배열과 맞물림, 잇몸 상태를 먼저 보고 맞는 방법과 개수를 함께 정합니다. 궁금하신 점은 편하게 문의주세요.</p></section>
 
-    <h2 id="section-0">라미네이트가 맞는 경우와 아닌 경우</h2>
-<p>앞니 사이가 벌어졌거나 치아 끝이 깨진 경우, 모양이 작거나 고르지 않은 경우, 미백으로 개선되지 않는 변색이 있을 때 검토합니다. 치아 배열이 크게 틀어졌다면 교정이 먼저 필요할 수 있습니다.</p><p>이를 가는 습관이 있거나 앞니로 단단한 것을 자주 깨무는 경우에는 파절 위험이 커집니다. 충치나 잇몸 염증이 있으면 먼저 치료한 뒤 진행합니다.</p>    <h2 id="section-1">치아 삭제량과 무삭제 라미네이트</h2>
-<p>일반적으로 라미네이트는 치아 앞면의 법랑질을 얇게 다듬은 뒤 부착합니다. 치아가 안쪽으로 들어가 있거나 크기가 작은 경우에는 삭제 없이 또는 최소한으로 진행할 수 있습니다.</p><p>저희 병원은 무삭제 라미네이트를 진료 항목으로 두고 있으며, 모든 치아에 적용되는 것은 아닙니다. 치아가 돌출되어 있으면 삭제 없이 붙였을 때 두꺼워 보일 수 있어 진단 후 방법을 정합니다.</p>    <h2 id="section-2">부착 과정과 이후 관리</h2>
-<p>진단과 모양 계획, 치아 준비와 본뜨기, 제작, 부착 순으로 진행합니다. 제작 기간과 내원 횟수는 치아 개수와 제작 방식에 따라 달라지므로 상담에서 안내해 드립니다.</p><p>부착 후에는 앞니로 딱딱한 음식을 깨무는 습관을 피하고, 치실과 정기검진으로 경계 부위를 관리합니다. 이갈이가 있으면 보호 장치가 필요한지 함께 확인합니다.</p>
-
-    <h2 id="guide-questions">자주 묻는 질문</h2>
-    <div class="faq">
-<details><summary>라미네이트를 하면 치아가 시린가요?</summary><p>치아를 다듬은 경우 일시적으로 시릴 수 있으며 대부분 시간이 지나며 줄어듭니다. 증상이 계속되면 진료에서 확인이 필요합니다.</p></details><details><summary>무삭제 라미네이트는 누구나 가능한가요?</summary><p>치아의 배열과 돌출 정도, 원하는 모양에 따라 가능 여부가 달라집니다. 진단 후 삭제가 필요한지 말씀드립니다.</p></details><details><summary>치아미백과는 어떻게 다른가요?</summary><p>미백은 치아 색만 밝히는 치료이고, 라미네이트는 모양과 틈, 색을 함께 개선합니다. 색만 고민이라면 미백을 먼저 검토할 수 있습니다.</p></details>    </div>
-
-    <h2 id="core-reading" class="mt-3">시흥치과 라미네이트, 질문별로 먼저 읽을 글</h2>
-    <p>라미네이트 적용 대상과 삭제량, 올세라믹 크라운·미백과의 차이, 부착 후 관리에 관한 글을 모았습니다.</p>
-    <ol class="reading">
-<li><div><a href="/journal/siheung-laminate-01/">시흥치과 라미네이트, 미백·올세라믹 크라운과 어떻게 다른가요</a><small>세 가지 심미치료 비교</small></div></li>    </ol>
-    <p><a href="/blog/topic/siheung-laminate/">시흥치과 라미네이트 공개 글을 발행순으로 보기 →</a></p>
-
-    <div class="risk" id="risks"><h2>위험과 주의사항</h2><p>라미네이트는 치아를 다듬은 경우 되돌릴 수 없으며, 시림이나 잇몸 자극, 경계 부위 변색과 충치, 세라믹의 파절·탈락이 생길 수 있습니다. 이갈이나 단단한 음식을 깨무는 습관은 파절 위험을 높입니다. 부착 후 통증이나 흔들림이 느껴지면 병원으로 연락해 주시기 바랍니다.</p><p class="mt-2" style="margin-top:8px">국내 사용 제품·장비와 허가사항, 개인별 적용 여부는 진료 시 확인하세요. 해외 자료는 일반적인 안전정보 참고용입니다.</p></div>
-
-    <h2>상담 전 메모해 주세요</h2>
-    <ul><li>개선하고 싶은 치아와 원하는 모양·색</li><li>이갈이·이 악물기 습관, 앞니 사용 습관</li><li>이전에 받은 앞니 치료(레진·크라운·교정)</li></ul>
-
-    <h2 class="mt-3">함께 읽는 치아 건강 이야기</h2>
-    <p><strong>시흥치과 라미네이트 공개 글 전체 목록 (1편)</strong></p>
-    <ul class="all-posts"><li><a href="/journal/siheung-laminate-01/">시흥치과 라미네이트, 미백·올세라믹 크라운과 어떻게 다른가요</a></li></ul>
-
-    <section class="box mt-3" id="clinic-visit">
-      <h2>서울라이프치과 상담 안내</h2>
-      <p>경기도 시흥시 은계번영길 9 골드웨이 5층. 은계번영길 골드웨이 건물 5층. 현재 취급 제품·장비와 상담 가능 여부는 방문 전에 확인해 주세요.</p>
-      <p>원하는 치아 모양을 설명하기 어려우시면 참고 사진을 가져오셔도 좋습니다.</p>
-      <div class="ctas">
-        <a class="cta primary" href="tel:0313162879"><small>전화 상담</small><strong>031-316-2879</strong></a>
-        <a class="cta" href="/contact/"><small>진료시간·오시는 길</small><strong>방문 안내 확인</strong></a>
-        <a class="cta" href="https://naver.me/GXAakODY" rel="noopener" target="_blank"><small>네이버 플레이스</small><strong>위치·예약 정보 ↗</strong></a>
-      </div>
-      <div class="chips mt-2">
-<a href="/treatments/siheung-dental/">시흥치과</a><a href="/treatments/siheung-implant/">시흥치과 전체임플란트</a><a href="/treatments/siheung-ortho/">시흥치과 치아교정</a><a href="/treatments/siheung-cavity/">시흥치과 충치치료</a><a href="/treatments/siheung-endo/">시흥치과 신경치료</a>      </div>
-      <p class="fine mt-2" style="font-size:.88rem;color:var(--muted)">일반적인 상담 준비 정보이며 개인별 진단이나 치료 권고를 대신하지 않습니다. 치료 결과와 부작용에는 개인차가 있습니다.</p>
-    </section>
-
-    <h2 class="mt-3">상담 안내의 참고 자료</h2>
-    <ul class="srcs">
-<li><a href="https://seoul-life.co.kr/" rel="noopener" target="_blank">서울라이프치과의원 공식 홈페이지</a><br><span class="date">2026-11-24 확인. 진료 과목과 3D 네비게이션 임플란트에 관한 병원 공식 안내입니다.</span></li><li><a href="https://www.kda.or.kr/" rel="noopener" target="_blank">대한치과의사협회 · 구강건강 정보</a><br><span class="date">2026-11-24 확인. 치과 치료의 일반적인 과정과 주의사항을 참고했습니다.</span></li>    </ul>
+      <div class="cp-btns"><a class="tel" href="tel:0313162879">전화 상담 031-316-2879</a><a class="kko" href="https://pf.kakao.com/_mhdhG" target="_blank" rel="noopener">카카오톡 상담</a></div>
+      <div class="cp-info"><strong>서울라이프치과</strong><br>경기 시흥시 은계번영길 9 골드웨이 5층 (은계지구)<br>대표전화 031-316-2879 · <a href="/contact/">진료시간·오시는 길</a></div>
+      <p class="disclaimer">본 글은 상담 준비를 위한 일반 정보입니다. 치료의 적용 여부와 기간, 결과는 구강 상태에 따라 다르며 진료에서 확인해야 합니다. 치료에 따라 통증, 붓기, 출혈, 시림, 감염, 감각 이상 등이 생길 수 있습니다.</p>
+    </div>
+    <p class="home-tags"><span>#시흥치과</span><span>#은계서울라이프치과</span></p>
   </div>
 </article>
 
