@@ -63,4 +63,10 @@ if vm.exists():
         s = p.read_text(encoding='utf-8')
         if 'id="contact-map"' not in s and V['after'] in s:
             s = s.replace(V['after'], V['after'] + V['html'], 1); p.write_text(s, encoding='utf-8')
+cvs = R/'cv2'/'cv2.json'   # 콘텐츠 가이드 형식(CONTENT_V2): 빌드 결과에 첫 문단·그림·질문·관련 자료를 넣는다
+if cvs.exists():
+    import subprocess
+    r = subprocess.run([sys.executable, str(R/'cv2'/'apply_cv2.py'), str(out), str(cvs)], capture_output=True, text=True)
+    print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
+    if r.returncode: sys.exit('cv2 적용 실패')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
