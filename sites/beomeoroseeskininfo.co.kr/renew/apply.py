@@ -69,4 +69,12 @@ if cvs.exists():
     r = subprocess.run([sys.executable, str(R/'cv2'/'apply_cv2.py'), str(out), str(cvs)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
     if r.returncode: sys.exit('cv2 적용 실패')
+ask = R/'cv2'/'ask.json'   # 카드 끝 체크 상자(runbook 30)
+if ask.exists():
+    import subprocess
+    r = subprocess.run([sys.executable, str(R/'cv2'/'static_ask.py'), str(out), str(ask)], capture_output=True, text=True)
+    print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
+    if r.returncode: sys.exit('체크 상자 실패')
+    r = subprocess.run([sys.executable, str(R/'cv2'/'card_nav.py'), str(out), ','.join(json.loads(ask.read_text(encoding='utf-8')))], capture_output=True, text=True)   # 카드 쪽 맨 위 메뉴 줄 빼기(runbook 26)
+    print(r.stdout.strip())
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
