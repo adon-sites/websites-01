@@ -77,4 +77,11 @@ if ask.exists():
     if r.returncode: sys.exit('체크 상자 실패')
     r = subprocess.run([sys.executable, str(R/'cv2'/'card_nav.py'), str(out), ','.join(json.loads(ask.read_text(encoding='utf-8')))], capture_output=True, text=True)   # 카드 쪽 맨 위 메뉴 줄 빼기(runbook 26)
     print(r.stdout.strip())
+cv4 = R/'cardv4'   # 새 홈 카드(카드 v4, 사용자 12-01 21:25)
+if (cv4/'apply.py').exists():
+    import subprocess, glob
+    spec = [x for x in glob.glob(str(cv4/'*.json'))][0]
+    r = subprocess.run([sys.executable, str(cv4/'apply.py'), str(out), spec, str(cv4)], capture_output=True, text=True)
+    print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
+    if r.returncode: sys.exit('카드 v4 실패')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
