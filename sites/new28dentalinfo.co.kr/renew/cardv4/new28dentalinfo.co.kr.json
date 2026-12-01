@@ -1,0 +1,54 @@
+{
+ "logo": "/home/claude/so/generators/_cardv4/logos/new28_white.png",
+ "brand": "#1c3468",
+ "deep": "#0c1a38",
+ "accent": "#ffffff",
+ "cards": [
+  {
+   "photo": "/home/claude/so/generators/_cardv4/official/new28-director-wide.jpg",
+   "badge": "구강악안면외과 · 보존과",
+   "head": "새로운치과의원",
+   "name": "cardv4-1",
+   "pos": "50% 50%",
+   "logo_pos": "tr"
+  },
+  {
+   "photo": "/home/claude/so/generators/new28dentalinfo.co.kr/cardv4/official/reception.jpg",
+   "badge": "3D CT · 구강스캐너",
+   "head": "임플란트",
+   "name": "cardv4-2",
+   "logo_pos": "tr"
+  },
+  {
+   "photo": "/home/claude/so/generators/new28dentalinfo.co.kr/cardv4/official/treatment3.jpg",
+   "badge": "구강악안면외과 전문의",
+   "head": "사랑니 · 발치",
+   "name": "cardv4-3",
+   "logo_pos": "tr"
+  },
+  {
+   "photo": "/home/claude/so/generators/new28dentalinfo.co.kr/cardv4/official/treatment2.jpg",
+   "badge": "치과보존과 전문의",
+   "head": "충치 · 신경치료",
+   "name": "cardv4-4",
+   "logo_pos": "tr"
+  },
+  {
+   "photo": "/home/claude/so/generators/new28dentalinfo.co.kr/cardv4/official/consult.jpg",
+   "badge": "분야를 나누어 진료",
+   "head": "3인 의료진",
+   "name": "cardv4-5",
+   "logo_pos": "tr"
+  },
+  {
+   "photo": "/home/claude/so/generators/new28dentalinfo.co.kr/cardv4/official/waiting.jpg",
+   "badge": "월요일 저녁 8시까지",
+   "head": "진료시간 안내",
+   "name": "cardv4-6",
+   "logo_pos": "tr"
+  }
+ ],
+ "logo_box": true,
+ "logo_h": 104,
+ "logo_bg": "#1c3468"
+}
