@@ -1,0 +1,50 @@
+{
+ "logo": null,
+ "logo_box": true,
+ "brand": "#1c4b77",
+ "deep": "#0d2440",
+ "accent": "#ffffff",
+ "cards": [
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/cheongju-well-representative.jpg",
+   "pos": "50% 40%",
+   "badge": "분과별 전문의 협진",
+   "head": "청주웰치과",
+   "nologo": true,
+   "name": "cardv4-1"
+  },
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/implants.jpg",
+   "badge": "3D CT로 계획",
+   "head": "임플란트",
+   "name": "cardv4-2"
+  },
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/consultation.jpg",
+   "badge": "치과교정과 전문의",
+   "head": "치아교정",
+   "name": "cardv4-3"
+  },
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/prevention.jpg",
+   "badge": "구강악안면외과 전문의",
+   "head": "사랑니발치",
+   "name": "cardv4-4"
+  },
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/lobby.jpg",
+   "badge": "변색 원인부터 확인",
+   "head": "치아미백",
+   "name": "cardv4-5"
+  },
+  {
+   "photo": "/home/claude/scratch/cvg_cjwelldentalinfo.co.kr/site/dist/images/clinic.jpg",
+   "pos": "50% 40%",
+   "badge": "정기검진 · 스케일링",
+   "head": "예방·잇몸관리",
+   "name": "cardv4-6"
+  }
+ ],
+ "logo_h": 64,
+ "_note": "로고 없음(사용자 12-01 21:29 \"청주치과 래온도 빼버리자\")"
+}

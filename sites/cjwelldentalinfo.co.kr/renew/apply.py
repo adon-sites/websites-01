@@ -111,4 +111,11 @@ if cvs.exists():
     r = subprocess.run([sys.executable, str(R/'cv2'/'apply_cv2.py'), str(out), str(cvs)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
     if r.returncode: sys.exit('cv2 적용 실패')
+cv4 = R/'cardv4'   # 새 홈 카드(카드 v4, 사용자 12-01 21:25)
+if (cv4/'apply.py').exists():
+    import subprocess, glob
+    spec = [x for x in glob.glob(str(cv4/'*.json'))][0]
+    r = subprocess.run([sys.executable, str(cv4/'apply.py'), str(out), spec, str(cv4)], capture_output=True, text=True)
+    print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
+    if r.returncode: sys.exit('카드 v4 실패')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
