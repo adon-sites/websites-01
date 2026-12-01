@@ -158,6 +158,14 @@ ROBOTS = 'index, follow, max-image-preview:large' if LIVE else 'noindex, nofollo
 ICONS = '<link rel="icon" href="/favicon.svg?v=well-symbol-1" type="image/svg+xml" sizes="any"/><link rel="icon" href="/images/cheongju-well-favicon-32.png" type="image/png" sizes="32x32"/><link rel="icon" href="/images/cheongju-well-favicon-192.png" type="image/png" sizes="192x192"/>'
 VERIFICATION_META = f'<meta name="naver-site-verification" content="{E(C["naverSiteVerification"])}"/>' if C.get('naverSiteVerification') else ''
 
+def OG_IMG_SIZE(image, path):   # 홈 링크 미리보기용 이미지 크기 값(og:image:width·height) — 사용자 2026-12-01 23:25, 홈만
+    if path != '/': return []
+    f = R / 'static' / image.lstrip('/')
+    if not f.exists(): return []
+    from PIL import Image as _I
+    w, h = _I.open(f).size
+    return [f'<meta property="og:image:width" content="{w}"/>', f'<meta property="og:image:height" content="{h}"/>']
+
 def head_meta(title, description, path, image, alt, og_type='website', published=None, robots=None):
     url = absolute(path)
     img = absolute(image)
@@ -167,7 +175,7 @@ def head_meta(title, description, path, image, alt, og_type='website', published
              f'<meta property="og:url" content="{E(url)}"/>', f'<meta property="og:site_name" content="{SITE_NAME}"/>',
              f'<meta property="og:type" content="{og_type}"/>', '<meta property="og:locale" content="ko_KR"/>']
     if published: parts.append(f'<meta property="article:published_time" content="{published}"/>')
-    parts += [f'<meta property="og:image" content="{E(img)}"/>', f'<meta property="og:image:alt" content="{E(alt)}"/>',
+    parts += [f'<meta property="og:image" content="{E(img)}"/>'] + OG_IMG_SIZE(image, path) + [f'<meta property="og:image:alt" content="{E(alt)}"/>',
               '<meta name="twitter:card" content="summary_large_image"/>', f'<meta name="twitter:title" content="{E(title)}"/>',
               f'<meta name="twitter:description" content="{E(description)}"/>', f'<meta name="twitter:image" content="{E(img)}"/>', f'<meta name="twitter:image:alt" content="{E(alt)}"/>',
               ICONS, f'<link rel="canonical" href="{E(url)}"/>', VERIFICATION_META]
