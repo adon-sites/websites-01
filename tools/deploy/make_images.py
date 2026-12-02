@@ -242,12 +242,32 @@ def main():
         qmat = QA.assign([(s_, PC.topic_of(domain, meta[s_][1], meta[s_][2], meta[s_][0]), [t_ for t_, _x, _y in QA.choose(docs[s_]['sections'])]) for _d, s_ in v3], qm) if v3 and qm else {}
     except Exception as e:
         print(f'::warning::qa_cards 준비 실패({domain}): {e}'); qset = set()
+    # 사진 묶음 방식(photo_pool, 2026-12-02~): pool2.from 이후 글은 7장 전부 실사 사진 + 글자. 실패하면 기존 방식으로 간다.
+    p2 = {}; P2 = None
+    try:
+        import photo_pool as P2, layout_v5 as L5b
+        p2 = P2.assign(domain, [(s_, v[0], v[1], v[2]) for s_, v in meta.items()])
+        p2 = {s_: ks for s_, ks in p2.items() if all(ks)}
+    except Exception as e:
+        print(f'::warning::photo_pool 준비 실패({domain}): {e}'); p2 = {}
     qlog = {}
     for f in files:
         p = Path(f); s = p.read_text(encoding='utf-8')
         slug = p.parent.name if p.name == 'index.html' else p.stem
         if V5_MARK in s:   # 새 글 구조: 대표 1 + 소제목 앞 5
             title = parse(s)[0]
+            if slug in p2:
+                try:
+                    doc2 = L5b.parse_v5((dist.parent / 'content' / 'posts' / f'{slug}.md').read_text(encoding='utf-8'))
+                    for n, (k_, (tag, ttl, sub)) in enumerate(zip(p2[slug], P2.texts(doc2, kw_new)), 1):
+                        if n == 7 and f'{slug}-7.webp' not in s: continue
+                        emit(outdir / f'{slug}-{n}.webp', P2.card, k_, tag, ttl, sub)
+                    t0 = meta[slug][2] or title; alt = (t0 if t0.startswith(kw_new) else f'{kw_new} {t0}') + ' 대표 이미지'
+                    s2 = re.sub(r'(<figure class="post-img post-cover"><img src="/images/enrich/' + re.escape(slug) + r'-1\.webp" alt=")[^"]*(")', lambda m: m.group(1) + html.escape(alt, quote=True) + m.group(2), s, count=1)
+                    if s2 != s: p.write_text(s2, encoding='utf-8')
+                    nphoto += 1; v5 += 1; qlog.setdefault(slug, []).append('pool2'); continue
+                except Exception as e:
+                    print(f'::warning::photo_pool 실패({domain}/{slug}): {e}')
             if slug in photo:
                 t0 = meta[slug][2] or title
                 if slug in qset:

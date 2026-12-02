@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 from xml.sax.saxutils import escape as xesc, unescape as xunesc
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 MARK = '<!-- post-layout:v5 -->'
 IMG_BASE = '/images/enrich/'
 FAQ_HEADING = '자주 묻는 질문'
@@ -130,6 +131,10 @@ def render(doc, slug, title):
             elif b[0] == 'h3': out.append(f'<h3>{E(b[1])}</h3>')
             else: out.append(table_html(b[1], b[2], b[3]))
     if doc['faq']:
+        try:
+            import photo_pool as _P2
+            if _P2.is_new(doc['meta'].get('date', '')): out.append(fig(slug, 7, f'{title} {FAQ_HEADING}'))   # 사진 묶음 방식 글(2026-12-02~): 자주 묻는 질문 앞 이미지
+        except Exception: pass
         out.append(f'<section class="faq" id="faq"><h2>{FAQ_HEADING}</h2>' + ''.join(
             f'<div class="faq-item"><h3>{E(q)}</h3>' + ''.join(f'<p>{E(a)}</p>' for a in ans) + '</div>' for q, ans in doc['faq']) + '</section>')
     if doc['tags']: out.append('<p class="tags post-tags">' + ' '.join('#' + E(t) for t in doc['tags']) + '</p>')
