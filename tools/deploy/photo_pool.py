@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 DIR = HERE / 'photos2'
-CODE = 'pool2-3'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
+CODE = 'pool2-4'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
 W, H = 1200, 675
 N_IMG = 7
 WORK = ['01', '02', '03', '04', '05', '06', '07', '08']
@@ -124,21 +124,21 @@ def card_fit(photo_id, tag, title, sub, fit):
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
     fade = Image.new('L', (W, H), 0); d = ImageDraw.Draw(fade)
     if fit == 'b':   # 아래 띠: 흰 바탕을 진하게 깔고 제목을 크게(가독성 우선, 2026-12-02 사용자 "글씨만 잘 보이면 됨")
-        fs = M.font(M.FONT_R, 27); s_ = sub or ''
+        fs = M.font(M.FONT_R, 31); s_ = sub or ''
         while s_ and d.textlength(s_, font=fs) > W - 190: s_ = s_[:-2] + '…'
-        size = 50
+        size = 58
         while True:
             ft = M.font(M.FONT_B, size); ls = _wrap(d, title, ft, W - 128)
-            if len(ls) <= 1 or size <= 40: break
+            if len(ls) <= 1 or size <= 48: break
             size -= 2
         ls = ls[:2]; lh = int(size * 1.28)
-        band = 16 + 38 + 10 + lh * len(ls) + (8 + 36 if s_ else 0) + 16; y0 = H - band
+        band = 16 + 38 + 10 + lh * len(ls) + (8 + 42 if s_ else 0) + 16; y0 = H - band
         for y in range(max(0, y0 - 50), H): d.line([0, y, W, y], fill=200 if y >= y0 else int(200 * (y - (y0 - 50)) / 50))   # 흰 바탕 약 78%, 낮은 띠(2026-12-02 사용자)
         im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
-        y = y0 + 16; fp = M.font(M.FONT_B, 21)
+        y = y0 + 16; fp = M.font(M.FONT_B, 23)
         d.rounded_rectangle([64, y, 64 + d.textlength(tag, font=fp) + 36, y + 38], radius=19, fill='#1f4a70'); d.text((82, y + 19), tag, font=fp, fill='#ffffff', anchor='lm'); y += 38 + 10
         for l in ls: d.text((64, y), l, font=ft, fill='#1c2430', stroke_width=2, stroke_fill='#ffffff'); y += lh
-        if s_: y += 8; d.rectangle([64, y + 14, 104, y + 19], fill='#f0b429'); d.text((118, y), s_, font=fs, fill='#232a35', stroke_width=1, stroke_fill='#ffffff')
+        if s_: y += 8; d.rectangle([64, y + 17, 104, y + 22], fill='#f0b429'); d.text((118, y), s_, font=fs, fill='#232a35', stroke_width=1, stroke_fill='#ffffff')
         return im
     tw = int(fit); edge = 64 + tw - 20
     for x in range(W): d.line([x, 0, x, H], fill=240 if x < edge else max(0, int(240 * (1 - (x - edge) / 150))))
