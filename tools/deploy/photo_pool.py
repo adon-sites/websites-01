@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 DIR = HERE / 'photos2'
-CODE = 'pool2-4'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
+CODE = 'pool2-5'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
 W, H = 1200, 675
 N_IMG = 7
 WORK = ['01', '02', '03', '04', '05', '06', '07', '08']
@@ -133,12 +133,12 @@ def card_fit(photo_id, tag, title, sub, fit):
             size -= 2
         ls = ls[:2]; lh = int(size * 1.28)
         band = 16 + 38 + 10 + lh * len(ls) + (8 + 42 if s_ else 0) + 16; y0 = H - band
-        for y in range(max(0, y0 - 50), H): d.line([0, y, W, y], fill=200 if y >= y0 else int(200 * (y - (y0 - 50)) / 50))   # 흰 바탕 약 78%, 낮은 띠(2026-12-02 사용자)
+        for y in range(max(0, y0 - 50), H): d.line([0, y, W, y], fill=158 if y >= y0 else int(158 * (y - (y0 - 50)) / 50))   # 흰 바탕 약 62%, 낮은 띠(2026-12-02 사용자)
         im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
         y = y0 + 16; fp = M.font(M.FONT_B, 23)
         d.rounded_rectangle([64, y, 64 + d.textlength(tag, font=fp) + 36, y + 38], radius=19, fill='#1f4a70'); d.text((82, y + 19), tag, font=fp, fill='#ffffff', anchor='lm'); y += 38 + 10
-        for l in ls: d.text((64, y), l, font=ft, fill='#1c2430', stroke_width=2, stroke_fill='#ffffff'); y += lh
-        if s_: y += 8; d.rectangle([64, y + 17, 104, y + 22], fill='#f0b429'); d.text((118, y), s_, font=fs, fill='#232a35', stroke_width=1, stroke_fill='#ffffff')
+        for l in ls: d.text((64, y), l, font=ft, fill='#141b26', stroke_width=3, stroke_fill='#ffffff'); y += lh
+        if s_: y += 8; d.rectangle([64, y + 17, 104, y + 22], fill='#f0b429'); d.text((118, y), s_, font=fs, fill='#1b222d', stroke_width=2, stroke_fill='#ffffff')
         return im
     tw = int(fit); edge = 64 + tw - 20
     for x in range(W): d.line([x, 0, x, H], fill=240 if x < edge else max(0, int(240 * (1 - (x - edge) / 150))))
