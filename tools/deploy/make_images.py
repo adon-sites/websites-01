@@ -256,23 +256,28 @@ def main():
         slug = p.parent.name if p.name == 'index.html' else p.stem
         if V5_MARK in s:   # 새 글 구조: 대표 1 + 소제목 앞 5
             title = parse(s)[0]
+            cover_done = False
             if slug in p2:
                 try:
-                    doc2 = L5b.parse_v5((dist.parent / 'content' / 'posts' / f'{slug}.md').read_text(encoding='utf-8'))
-                    for n, (k_, (tag, ttl, sub)) in enumerate(zip(p2[slug], P2.texts(doc2, kw_new)), 1):
+                    doc2 = L5b.parse_v5((dist.parent / 'content' / 'posts' / f'{slug}.md').read_text(encoding='utf-8')); rows2 = P2.texts(doc2, kw_new)
+                    two = len(p2[slug]) == 2   # 사진 2장 글: 대표(-1)·자주 묻는 질문(-7)만 사진, 소제목 5장은 아래 글자 카드
+                    for k_, n in zip(p2[slug], (1, 7) if two else range(1, 8)):
                         if n == 7 and f'{slug}-7.webp' not in s: continue
-                        ft_ = P2.fit_of(k_)
+                        tag, ttl, sub = rows2[n - 1]; ft_ = P2.fit_of(k_)
                         if ft_ is None: emit(outdir / f'{slug}-{n}.webp', P2.card, k_, tag, ttl, sub)
                         else: emit(outdir / f'{slug}-{n}.webp', P2.card_fit, k_, tag, ttl, sub, ft_)
                     t0 = meta[slug][2] or title; alt = (t0 if t0.startswith(kw_new) else f'{kw_new} {t0}') + ' 대표 이미지'
                     s2 = re.sub(r'(<figure class="post-img post-cover"><img src="/images/enrich/' + re.escape(slug) + r'-1\.webp" alt=")[^"]*(")', lambda m: m.group(1) + html.escape(alt, quote=True) + m.group(2), s, count=1)
-                    if s2 != s: p.write_text(s2, encoding='utf-8')
-                    nphoto += 1; v5 += 1; qlog.setdefault(slug, []).append('pool2'); continue
+                    if s2 != s: p.write_text(s2, encoding='utf-8'); s = s2
+                    nphoto += 1; qlog.setdefault(slug, []).append('pool2')
+                    if not two: v5 += 1; continue
+                    cover_done = True
                 except Exception as e:
                     print(f'::warning::photo_pool 실패({domain}/{slug}): {e}')
-            if f'{slug}-7.webp' in s:   # 사진 방식이 아닌데 7번 자리가 있으면(사진이 모자란 글) 그 자리를 뺀다
+            if not cover_done and f'{slug}-7.webp' in s:   # 사진 방식이 아닌데 7번 자리가 있으면(사진이 모자란 글) 그 자리를 뺀다
                 s = re.sub(r'<figure class="post-img"><img src="/images/enrich/' + re.escape(slug) + r'-7\.webp"[^>]*></figure>', '', s); p.write_text(s, encoding='utf-8')
-            if slug in photo:
+            if cover_done: pass
+            elif slug in photo:
                 t0 = meta[slug][2] or title
                 if slug in qset:
                     summ = (QA.sentences(docs[slug]['intro']) or [''])[0]

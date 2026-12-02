@@ -27,6 +27,14 @@ def cfg_from():
     try: return (json.loads((HERE / 'photo_sets.json').read_text(encoding='utf-8')).get('pool2') or {}).get('from') or ''
     except Exception: return ''
 
+def n_photos(date):
+    """그 글에 쓰는 사진 장수: two_from 이후 글은 2장(대표·자주 묻는 질문), 그 앞(from~two_from)은 7장."""
+    v = os.environ.get('POOL2_TWO_FROM')
+    if v is None:
+        try: v = (json.loads((HERE / 'photo_sets.json').read_text(encoding='utf-8')).get('pool2') or {}).get('two_from') or ''
+        except Exception: v = ''
+    return 2 if (v and date >= v) else N_IMG
+
 def is_new(date):
     f = cfg_from(); return bool(f and date and date >= f)
 
@@ -60,8 +68,9 @@ def assign(domain, posts):
         else: deps = []
         slots = []   # 슬롯마다 주제 후보 순서
         wi = di = 0
-        for i in range(N_IMG):
-            if deps and i in (0, 2, 4): slots.append([deps[di % len(deps)]] + work); di += 1
+        nph = n_photos(date)
+        for i in range(nph):
+            if deps and i in ((0,) if nph == 2 else (0, 2, 4)): slots.append([deps[di % len(deps)]] + work); di += 1
             else: slots.append([work[(wi + j) % len(work)] for j in range(len(work))]); wi += 1
         used = []
         for ts in slots:
@@ -72,7 +81,7 @@ def assign(domain, posts):
                 if cand: k = min(cand, key=h); break
             used.append(k)
         if all(used): out[slug] = used; recent.update(used)
-        else: out[slug] = [None] * N_IMG   # 안 쓴 사진이 모자람 → 이 글은 기존 방식(사진을 아끼려고 일부만 쓰지 않는다)
+        else: out[slug] = [None] * nph   # 안 쓴 사진이 모자람 → 이 글은 기존 방식(사진을 아끼려고 일부만 쓰지 않는다)
     return out
 
 def _first_sentence(text):
