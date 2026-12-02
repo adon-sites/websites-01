@@ -69,7 +69,9 @@ for sch in cfg.get('schedules', []):
             if md.stem in have: continue
             m = re.search(r'^date:\s*(\S+)', md.read_text(encoding='utf-8')[:800], re.M)
             extra.append((m.group(1).strip('"\'') if m else '9999', md.stem))
-        q['posts'][dom] = mylist + [s for _, s in sorted(extra)]
+        new_slugs = [s for _, s in sorted(extra)]
+        # new_now(2026-12-03 01:51 사용자 "매 글 하단 묶음에도 넣어"): 새 글은 차례를 기다리지 않고 발행 때 바로 넣는다(하루 per_day 는 기존 글에만 쓴다)
+        q['posts'][dom] = mylist if sch.get('new_now') else mylist + new_slugs
     L = [len(q['posts'].get(d, [])) for d in doms]; me = doms.index(dom); mine = 0; left = n; r = 0; top = max(L) if L else 0
     while left > 0 and r < top:
         for j in range(len(doms)):
@@ -80,4 +82,8 @@ for sch in cfg.get('schedules', []):
     c = {'added': 0, 'kept': 0, 'missing': 0, 'nosec': 0}
     for slug in q['posts'].get(dom, [])[:mine]:
         c[put(slug, sch['keyword'], sch['url'])] += 1
+    if sch.get('include_new') and sch.get('new_now'):
+        cn = {'added': 0, 'kept': 0, 'missing': 0, 'nosec': 0}
+        for slug in new_slugs: cn[put(slug, sch['keyword'], sch['url'])] += 1
+        print(f'[{dom}] 예약 백링크({sch["keyword"]}) 새 글 바로 넣기 {len(new_slugs)}편: 넣음 {cn["added"]} · 이미 있음 {cn["kept"]} · 글 없음 {cn["missing"]} · 목록 없음 {cn["nosec"]}')
     print(f'[{dom}] 예약 백링크({sch["keyword"]}, 하루 {sch["per_day"]}편, {today} 까지 전체 {min(n, sum(L))}편 중 이 사이트 {mine}편): 넣음 {c["added"]} · 이미 있음 {c["kept"]} · 글 없음 {c["missing"]} · 목록 없음 {c["nosec"]}')
