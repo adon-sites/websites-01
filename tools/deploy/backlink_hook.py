@@ -7,8 +7,14 @@ usage: backlink_hook.py <sites/도메인>
     이미 그 url 이 있으면 그대로 둔다.
   - 목록에 없는 글·새로 발행되는 글·목록 밖 사이트는 손대지 않는다. 글 수정일(dateModified)은 올리지 않는다.
   - 실패해도 배포는 계속한다(build_site.py 가 반환값을 보지 않는다).
+예약 백링크(2026-12-02 사용자 지시 "기존 글에 하루 80편씩 순차적으로"): extra_backlinks.json 의
+  "schedules":[{"keyword","url","start":"YYYY-MM-DD","per_day":80,"queue_file":"backlink_queue_….json","enabled":true}]
+  - queue_file = {"domains":[…],"posts":{"<도메인>":[오래된 글부터 slug…]}} (고정 목록, 만든 뒤 발행된 새 글은 없음)
+  - 한국 날짜 기준 start 부터 하루 per_day 편씩, 사이트를 돌아가며 한 편씩 앞에서부터 늘린다. 오늘까지의 몫에 든 글에 위와 같은 자리에 링크를 넣는다.
+  - enabled=false 면 예약분은 넣지 않는다(빌드 출력에만 적용하므로 다음 배포에서 링크가 빠진다). until(YYYY-MM-DD)이 있으면 그날 몫에서 멈춘다.
 """
-import json, re, sys, html
+import json, os, re, sys, html
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 site = Path(sys.argv[1]).resolve()
@@ -22,16 +28,46 @@ SEC = re.compile(r'(<section class="hospital-links publication-backlinks[^"]*"[^
 # 예전 형식 글(관련 사이트 안내 목록이 없는 글): '병원 홈페이지 안내' 목록(class="hospital-links" 단독) 끝에 넣는다
 SEC_OLD = re.compile(r'(<section class="hospital-links"[^>]*>.*?)(</ul>\s*</section>)', re.S)
 added = kept = missing = nosec = 0
-for link in cfg.get('links', []):
-    kw, url = link['keyword'], link['url']
+
+
+def put(slug, kw, url):
+    """글 한 편에 링크를 넣는다. 반환: added | kept | missing | nosec"""
     li = f'<li><a href="{html.escape(url, quote=True)}">{html.escape(kw)}</a></li>'
+    p = out / 'blog' / slug / 'index.html'
+    if not p.is_file(): return 'missing'
+    t = p.read_text(encoding='utf-8')
+    m = SEC.search(t) or SEC_OLD.search(t)
+    if not m: return 'nosec'
+    if f'href="{url}"' in m.group(1) or f'href="{url.rstrip("/")}"' in m.group(1): return 'kept'
+    p.write_text(t[:m.end(1)] + li + t[m.end(1):], encoding='utf-8'); return 'added'
+
+
+for link in cfg.get('links', []):
     for slug in link.get('posts', {}).get(dom, []):
-        p = out / 'blog' / slug / 'index.html'
-        if not p.is_file(): missing += 1; continue
-        t = p.read_text(encoding='utf-8')
-        m = SEC.search(t) or SEC_OLD.search(t)
-        if not m: nosec += 1; continue
-        if f'href="{url}"' in m.group(1) or f'href="{url.rstrip("/")}"' in m.group(1): kept += 1; continue
-        p.write_text(t[:m.end(1)] + li + t[m.end(1):], encoding='utf-8'); added += 1
+        r = put(slug, link['keyword'], link['url'])
+        added += r == 'added'; kept += r == 'kept'; missing += r == 'missing'; nosec += r == 'nosec'
 if added or kept or missing or nosec:
     print(f'[{dom}] 추가 백링크: 넣음 {added} · 이미 있음 {kept} · 글 없음 {missing} · 목록 없음 {nosec}')
+
+# 예약 백링크: 기존 글 대기 목록에서 하루 per_day 편씩(사이트를 돌아가며 한 편씩) 앞에서부터 늘린다
+for sch in cfg.get('schedules', []):
+    if not sch.get('enabled', True): continue
+    qp = Path(__file__).resolve().parent / sch['queue_file']
+    if not qp.is_file(): print(f'[{dom}] 예약 백링크: 대기 목록 파일 없음 {sch["queue_file"]}'); continue
+    q = json.loads(qp.read_text(encoding='utf-8'))
+    doms = q['domains']
+    if dom not in doms: continue
+    today = date.fromisoformat(os.environ['BACKLINK_TODAY']) if os.environ.get('BACKLINK_TODAY') else datetime.now(timezone(timedelta(hours=9))).date()
+    if sch.get('until') and today > date.fromisoformat(sch['until']): today = date.fromisoformat(sch['until'])
+    n = max(0, (today - date.fromisoformat(sch['start'])).days + 1) * int(sch['per_day'])
+    L = [len(q['posts'].get(d, [])) for d in doms]; me = doms.index(dom); mine = 0; left = n; r = 0; top = max(L) if L else 0
+    while left > 0 and r < top:
+        for j in range(len(doms)):
+            if L[j] > r:
+                if left <= 0: break
+                left -= 1; mine += j == me
+        r += 1
+    c = {'added': 0, 'kept': 0, 'missing': 0, 'nosec': 0}
+    for slug in q['posts'].get(dom, [])[:mine]:
+        c[put(slug, sch['keyword'], sch['url'])] += 1
+    print(f'[{dom}] 예약 백링크({sch["keyword"]}, 하루 {sch["per_day"]}편, {today} 까지 전체 {min(n, sum(L))}편 중 이 사이트 {mine}편): 넣음 {c["added"]} · 이미 있음 {c["kept"]} · 글 없음 {c["missing"]} · 목록 없음 {c["nosec"]}')

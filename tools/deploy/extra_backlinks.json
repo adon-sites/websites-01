@@ -1,5 +1,5 @@
 {
- "_doc": "지정한 기존 글에만 링크 1개를 더한다(backlink_hook.py). 지금 형식 글은 '관련 사이트 안내' 목록 끝, 예전 형식 글은 '병원 홈페이지 안내' 목록 끝. 새 글·목록 밖 글에는 넣지 않는다. 목록은 고정이다.",
+ "_doc": "지정한 기존 글에만 링크 1개를 더한다(backlink_hook.py). 지금 형식 글은 '관련 사이트 안내' 목록 끝, 예전 형식 글은 '병원 홈페이지 안내' 목록 끝. 새 글·목록 밖 글에는 넣지 않는다. links = 고정 목록. schedules = 대기 목록(queue_file)에서 하루 per_day 편씩 순서대로 늘려 가는 예약분(2026-12-02 추가).",
  "links": [
   {
    "keyword": "청담동피부과",
@@ -184,6 +184,17 @@
      "vision-loss-search-refractive-vs-cataract-flows"
     ]
    }
+  }
+ ],
+ "schedules": [
+  {
+   "keyword": "청담동피부과",
+   "url": "https://cheongdamskin-info.com/",
+   "start": "2026-12-02",
+   "per_day": 80,
+   "queue_file": "backlink_queue_cheongdamskin.json",
+   "enabled": true,
+   "note": "2026-12-02 14:36 사용자 지시: 청담동피부과 더안청담의원 백링크를 새 글이 아니라 마케팅 27곳에 쌓인 기존 글에 순차적으로 하루 80편씩. 대기 목록 31,077편(사이트별 오래된 글부터, 11-28 에 넣은 130편 제외). 멈추려면 enabled=false(다음 배포에서 예약분 링크가 빠짐), 지금까지 넣은 것은 두고 더 늘리지만 않으려면 until=마지막 날짜."
   }
  ]
 }
