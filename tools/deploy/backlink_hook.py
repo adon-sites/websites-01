@@ -11,6 +11,7 @@ usage: backlink_hook.py <sites/도메인>
   "schedules":[{"keyword","url","start":"YYYY-MM-DD","per_day":80,"queue_file":"backlink_queue_….json","enabled":true}]
   - queue_file = {"domains":[…],"posts":{"<도메인>":[오래된 글부터 slug…]}} (고정 목록, 만든 뒤 발행된 새 글은 없음)
   - 한국 날짜 기준 start 부터 하루 per_day 편씩, 사이트를 돌아가며 한 편씩 앞에서부터 늘린다. 오늘까지의 몫에 든 글에 위와 같은 자리에 링크를 넣는다.
+  - include_new=true 면 대기 목록에 없는 새 글(발행된 순)도 그 사이트 줄 맨 뒤에 붙는다(2026-12-02 14:56 사용자).
   - enabled=false 면 예약분은 넣지 않는다(빌드 출력에만 적용하므로 다음 배포에서 링크가 빠진다). until(YYYY-MM-DD)이 있으면 그날 몫에서 멈춘다.
 """
 import json, os, re, sys, html
@@ -60,6 +61,15 @@ for sch in cfg.get('schedules', []):
     today = date.fromisoformat(os.environ['BACKLINK_TODAY']) if os.environ.get('BACKLINK_TODAY') else datetime.now(timezone(timedelta(hours=9))).date()
     if sch.get('until') and today > date.fromisoformat(sch['until']): today = date.fromisoformat(sch['until'])
     n = max(0, (today - date.fromisoformat(sch['start'])).days + 1) * int(sch['per_day'])
+    if sch.get('include_new'):   # 2026-12-02 14:56 사용자 "새글까지도 포함": 대기 목록을 만든 뒤 발행된 글도 이 사이트 줄 맨 뒤(발행순)에 붙인다
+        mylist = list(q['posts'].get(dom, []))
+        have = set(mylist) | {s for l in cfg.get('links', []) for s in l.get('posts', {}).get(dom, [])}
+        extra = []
+        for md in (site / 'content' / 'posts').glob('*.md'):
+            if md.stem in have: continue
+            m = re.search(r'^date:\s*(\S+)', md.read_text(encoding='utf-8')[:800], re.M)
+            extra.append((m.group(1).strip('"\'') if m else '9999', md.stem))
+        q['posts'][dom] = mylist + [s for _, s in sorted(extra)]
     L = [len(q['posts'].get(d, [])) for d in doms]; me = doms.index(dom); mine = 0; left = n; r = 0; top = max(L) if L else 0
     while left > 0 and r < top:
         for j in range(len(doms)):
