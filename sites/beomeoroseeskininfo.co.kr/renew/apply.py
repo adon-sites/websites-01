@@ -84,4 +84,22 @@ if (cv4/'apply.py').exists():
     r = subprocess.run([sys.executable, str(cv4/'apply.py'), str(out), spec, str(cv4)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
     if r.returncode: sys.exit('카드 v4 실패')
+# 홈 카드 6장(홈 ItemList 의 주소)이 가리키는 쪽의 meta robots 를 홈과 같은 값으로 맞춘다(2026-12-02 사용자 지시). 다른 쪽·글은 그대로.
+ROB = '<meta name="robots" content="index,follow,max-image-preview:large">'
+from urllib.parse import urlparse
+rn = 0
+for m in LD.finditer(hp.read_text(encoding='utf-8')):
+    if '"ItemList"' not in m.group(1): continue
+    for it in json.loads(m.group(1)).get('itemListElement', []):
+        x = it.get('item'); u = it.get('url') or (x.get('url') if isinstance(x, dict) else x) or ''
+        rel = unquote(urlparse(u).path).strip('/')
+        if not rel: continue
+        p = out/rel/'index.html'
+        if not p.exists(): p = out/(rel + '.html')
+        if not p.exists(): print('renew: 카드 쪽 없음', u); continue
+        s = p.read_text(encoding='utf-8'); i = s.find('</head>')
+        s2 = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>', ROB, s[:i], count=1, flags=re.I) + s[i:]
+        if s2 != s: p.write_text(s2, encoding='utf-8'); rn += 1
+    break
+print(f'[{sj["domain"]}] renew: 카드 쪽 robots 맞춤 {rn}쪽')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')

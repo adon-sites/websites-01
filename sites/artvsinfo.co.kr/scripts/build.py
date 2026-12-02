@@ -273,6 +273,8 @@ def post_page(a):
     doc_title = a['short_title'] if a.get('short_title') else a['title'] + ' | ' + SITE_NAME
     meta = head_meta(doc_title, a['title'], a['description'], '/journal/' + a['slug'], pic, 'article', a['publishedAt'] if a['_at'] else None)
     pre = [(pic['src'], None)] if featured_picture(a['slug']) else []
+    # 홈 카드 6장이 가리키는 글에만 meta robots 를 넣는다(홈과 같은 값, 2026-12-02 사용자 지시). 다른 글은 그대로 둔다.
+    if pre: meta = meta.replace('<meta property="og:title"', '<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:title"', 1)
     return page('', meta, body, preloads=pre)
 
 # ---------- 블로그 목록 (journal-view.ts + blog/page.tsx) ----------
