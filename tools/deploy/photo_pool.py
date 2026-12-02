@@ -40,10 +40,17 @@ def topic(domain, cat, title, date):
 def assign(domain, posts):
     """posts: [(slug, date, category, title)] → {slug: [사진 id 7개]} (pool2.from 이후 글만, 날짜순)."""
     import photo_cards as PC
-    pool = json.loads((DIR / 'pool.json').read_text(encoding='utf-8'))['pool']
+    pj = json.loads((DIR / 'pool.json').read_text(encoding='utf-8')); base = pj['pool']; batches = sorted(pj.get('batches') or [], key=lambda b_: b_['at'])
+    def pool_at(date):   # 글 날짜보다 앞선 추가분까지만 — 사진을 더 넣어도 앞 글의 사진은 그대로
+        out_ = {t: list(v) for t, v in base.items()}
+        for b_ in batches:
+            if b_['at'] <= date:
+                for t, v in b_['add'].items(): out_.setdefault(t, []).extend(v)
+        return out_
     todo = sorted((p for p in posts if is_new(p[1])), key=lambda p: (p[1], p[0]))
     recent = deque(maxlen=N_IMG * 10); out = {}
     for slug, date, cat, title in todo:
+        pool = pool_at(date)
         dep = topic(domain, cat, title, date)
         h = lambda k: hashlib.md5((slug + k).encode()).hexdigest()
         wt = PC.work_topics(cat); work = wt + sorted((t for t in WORK if t not in wt), key=h)
@@ -102,6 +109,57 @@ def _wrap(d, text, f, mw):
             cur = w
     if cur: out.append(cur)
     return out
+
+def fit_of(photo_id):
+    """pool.json fit[사진] — 왼쪽 빈 공간이 좁은 사진의 글자 폭(숫자) 또는 'b'(아래 띠). 없으면 None(기본 440px)."""
+    global _FIT
+    if _FIT is None: _FIT = json.loads((DIR / 'pool.json').read_text(encoding='utf-8')).get('fit') or {}
+    return _FIT.get(photo_id)
+_FIT = None
+
+def card_fit(photo_id, tag, title, sub, fit):
+    """글자 위치를 사진에 맞춘 판: fit=숫자 → 왼쪽 글자 폭을 그만큼으로 줄임, fit='b' → 사진 아래 띠에 글자."""
+    import make_images as M
+    im = Image.open(DIR / f'{photo_id}.jpg').convert('RGB')
+    if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
+    fade = Image.new('L', (W, H), 0); d = ImageDraw.Draw(fade)
+    if fit == 'b':
+        y0 = H - 270
+        for y in range(y0, H): d.line([0, y, W, y], fill=min(238, int(238 * (y - y0) / 90)))
+        im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
+        fp = M.font(M.FONT_B, 22); d.rounded_rectangle([64, H - 178, 64 + d.textlength(tag, font=fp) + 36, H - 136], radius=21, fill='#1f4a70'); d.text((82, H - 157), tag, font=fp, fill='#ffffff', anchor='lm')
+        size = 42
+        while True:
+            ft = M.font(M.FONT_B, size)
+            if d.textlength(title, font=ft) <= W - 128 or size <= 28: break
+            size -= 2
+        t = title
+        while d.textlength(t, font=ft) > W - 128: t = t[:-2] + '…'
+        d.text((64, H - 124), t, font=ft, fill='#1c2430')
+        fs = M.font(M.FONT_R, 24); s_ = sub or ''
+        while s_ and d.textlength(s_, font=fs) > W - 128: s_ = s_[:-2] + '…'
+        if s_: d.rectangle([64, H - 58, 104, H - 54], fill='#f0b429'); d.text((116, H - 72), s_, font=fs, fill='#3d4654')
+        return im
+    tw = int(fit); edge = 64 + tw - 20
+    for x in range(W): d.line([x, 0, x, H], fill=240 if x < edge else max(0, int(240 * (1 - (x - edge) / 150))))
+    im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
+    size = 52
+    while True:
+        ft = M.font(M.FONT_B, size); ls = _wrap(d, title, ft, tw)
+        if len(ls) <= 4 or size <= 30: break
+        size -= 2
+    if len(ls) > 5: ls = ls[:5]; ls[-1] = ls[-1][:-1] + '…'
+    fs = M.font(M.FONT_R, 22); sl = _wrap(d, sub, fs, tw) if sub else []
+    if len(sl) > 3: sl = sl[:3]; sl[2] = sl[2][:-1].rstrip() + '…'
+    lh = int(size * 1.3); tot = 42 + 30 + lh * len(ls) + (18 + 6 + 20 + 31 * len(sl) if sl else 0); y = (H - tot) // 2
+    fp = M.font(M.FONT_B, 21)
+    while d.textlength(tag, font=fp) > tw - 36 and fp.size > 14: fp = M.font(M.FONT_B, fp.size - 1)
+    d.rounded_rectangle([64, y, 64 + d.textlength(tag, font=fp) + 36, y + 42], radius=21, fill='#1f4a70'); d.text((82, y + 21), tag, font=fp, fill='#ffffff', anchor='lm'); y += 42 + 30
+    for l in ls: d.text((64, y), l, font=ft, fill='#1c2430'); y += lh
+    if sl:
+        y += 18; d.rectangle([64, y, 124, y + 6], fill='#f0b429'); y += 6 + 20
+        for l in sl: d.text((64, y), l, font=fs, fill='#3d4654'); y += 31
+    return im
 
 _FADE = None
 def card(photo_id, tag, title, sub):

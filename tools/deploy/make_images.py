@@ -261,7 +261,9 @@ def main():
                     doc2 = L5b.parse_v5((dist.parent / 'content' / 'posts' / f'{slug}.md').read_text(encoding='utf-8'))
                     for n, (k_, (tag, ttl, sub)) in enumerate(zip(p2[slug], P2.texts(doc2, kw_new)), 1):
                         if n == 7 and f'{slug}-7.webp' not in s: continue
-                        emit(outdir / f'{slug}-{n}.webp', P2.card, k_, tag, ttl, sub)
+                        ft_ = P2.fit_of(k_)
+                        if ft_ is None: emit(outdir / f'{slug}-{n}.webp', P2.card, k_, tag, ttl, sub)
+                        else: emit(outdir / f'{slug}-{n}.webp', P2.card_fit, k_, tag, ttl, sub, ft_)
                     t0 = meta[slug][2] or title; alt = (t0 if t0.startswith(kw_new) else f'{kw_new} {t0}') + ' 대표 이미지'
                     s2 = re.sub(r'(<figure class="post-img post-cover"><img src="/images/enrich/' + re.escape(slug) + r'-1\.webp" alt=")[^"]*(")', lambda m: m.group(1) + html.escape(alt, quote=True) + m.group(2), s, count=1)
                     if s2 != s: p.write_text(s2, encoding='utf-8')
