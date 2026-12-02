@@ -270,6 +270,8 @@ def main():
                     nphoto += 1; v5 += 1; qlog.setdefault(slug, []).append('pool2'); continue
                 except Exception as e:
                     print(f'::warning::photo_pool 실패({domain}/{slug}): {e}')
+            if f'{slug}-7.webp' in s:   # 사진 방식이 아닌데 7번 자리가 있으면(사진이 모자란 글) 그 자리를 뺀다
+                s = re.sub(r'<figure class="post-img"><img src="/images/enrich/' + re.escape(slug) + r'-7\.webp"[^>]*></figure>', '', s); p.write_text(s, encoding='utf-8')
             if slug in photo:
                 t0 = meta[slug][2] or title
                 if slug in qset:

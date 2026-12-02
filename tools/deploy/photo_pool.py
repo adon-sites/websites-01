@@ -4,7 +4,7 @@
 이미지: -1 대표 · -2…-6 소제목 5개 앞 · -7 자주 묻는 질문 앞. 사진은 photos2/(pool.json), 글자는 왼쪽 64~504px.
 문구: 이름표(분류) + 제목(소제목) + 요약 한 줄. md frontmatter 에 img_subs(요약 7개, ' | ' 구분)·img_tags(이름표 7개)가 있으면 그것을 쓰고, 없으면 그 절의 첫 문장에서 만든다.
 사진 고르기: 글 주제(진료과·건강)가 있으면 대표·2번·4번 소제목은 그 주제 사진, 나머지는 마케팅 업무 사진. 주제가 없으면 전부 업무 사진.
-            한 글 안에서 같은 사진 없음, 같은 사이트의 최근 10편에 쓴 사진 제외. 날짜순으로 정하므로 새 글이 늘어도 앞 글의 사진은 바뀌지 않는다."""
+            한 글 안에서 같은 사진 없음, 같은 사이트에서는 한 번 쓴 사진을 다시 쓰지 않음(모자라면 그 글은 기존 방식). 날짜순으로 정하므로 새 글이 늘어도 앞 글의 사진은 바뀌지 않는다."""
 import hashlib, json, os, re
 from collections import deque
 from pathlib import Path
@@ -48,7 +48,7 @@ def assign(domain, posts):
                 for t, v in b_['add'].items(): out_.setdefault(t, []).extend(v)
         return out_
     todo = sorted((p for p in posts if is_new(p[1])), key=lambda p: (p[1], p[0]))
-    recent = deque(maxlen=N_IMG * 10); out = {}
+    recent = set(); out = {}   # 같은 사이트에서는 한 번 쓴 사진을 다시 쓰지 않는다(2026-12-02 사용자 "중복으로 쓰면 안 쓰는 것만 못해"). 모자라면 그 글은 사진 방식을 쓰지 않는다.
     for slug, date, cat, title in todo:
         pool = pool_at(date)
         dep = topic(domain, cat, title, date)
@@ -66,13 +66,13 @@ def assign(domain, posts):
         used = []
         for ts in slots:
             k = None
-            for ex in (set(recent) | set(used), set(used)):
-                for t in ts:
-                    cand = [x for x in pool.get(t, []) if x not in ex]
-                    if cand: k = min(cand, key=h); break
-                if k: break
+            ex = recent | set(used)
+            for t in ts:
+                cand = [x for x in pool.get(t, []) if x not in ex]
+                if cand: k = min(cand, key=h); break
             used.append(k)
-        out[slug] = used; recent.extend(used)
+        if all(used): out[slug] = used; recent.update(used)
+        else: out[slug] = [None] * N_IMG   # 안 쓴 사진이 모자람 → 이 글은 기존 방식(사진을 아끼려고 일부만 쓰지 않는다)
     return out
 
 def _first_sentence(text):
