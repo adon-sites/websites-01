@@ -11,7 +11,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent
 DIR = HERE / 'photos2'
-CODE = 'pool2-1'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
+CODE = 'pool2-2'   # 그림이 달라지는 수정을 할 때만 바꾼다(이미지 캐시 키)
 W, H = 1200, 675
 N_IMG = 7
 WORK = ['01', '02', '03', '04', '05', '06', '07', '08']
@@ -123,22 +123,22 @@ def card_fit(photo_id, tag, title, sub, fit):
     im = Image.open(DIR / f'{photo_id}.jpg').convert('RGB')
     if im.size != (W, H): im = im.resize((W, H), Image.LANCZOS)
     fade = Image.new('L', (W, H), 0); d = ImageDraw.Draw(fade)
-    if fit == 'b':
-        y0 = H - 270
-        for y in range(y0, H): d.line([0, y, W, y], fill=min(238, int(238 * (y - y0) / 90)))
-        im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
-        fp = M.font(M.FONT_B, 22); d.rounded_rectangle([64, H - 178, 64 + d.textlength(tag, font=fp) + 36, H - 136], radius=21, fill='#1f4a70'); d.text((82, H - 157), tag, font=fp, fill='#ffffff', anchor='lm')
-        size = 42
+    if fit == 'b':   # 아래 띠: 흰 바탕을 진하게 깔고 제목을 크게(가독성 우선, 2026-12-02 사용자 "글씨만 잘 보이면 됨")
+        fs = M.font(M.FONT_R, 27); s_ = sub or ''
+        while s_ and d.textlength(s_, font=fs) > W - 190: s_ = s_[:-2] + '…'
+        size = 50
         while True:
-            ft = M.font(M.FONT_B, size)
-            if d.textlength(title, font=ft) <= W - 128 or size <= 28: break
+            ft = M.font(M.FONT_B, size); ls = _wrap(d, title, ft, W - 128)
+            if len(ls) <= 1 or size <= 40: break
             size -= 2
-        t = title
-        while d.textlength(t, font=ft) > W - 128: t = t[:-2] + '…'
-        d.text((64, H - 124), t, font=ft, fill='#1c2430')
-        fs = M.font(M.FONT_R, 24); s_ = sub or ''
-        while s_ and d.textlength(s_, font=fs) > W - 128: s_ = s_[:-2] + '…'
-        if s_: d.rectangle([64, H - 58, 104, H - 54], fill='#f0b429'); d.text((116, H - 72), s_, font=fs, fill='#3d4654')
+        ls = ls[:2]; lh = int(size * 1.28)
+        band = 30 + 44 + 16 + lh * len(ls) + (14 + 36 if s_ else 0) + 30; y0 = H - band
+        for y in range(max(0, y0 - 70), H): d.line([0, y, W, y], fill=246 if y >= y0 else int(246 * (y - (y0 - 70)) / 70))
+        im.paste(Image.new('RGB', (W, H), '#ffffff'), (0, 0), fade); d = ImageDraw.Draw(im)
+        y = y0 + 30; fp = M.font(M.FONT_B, 23)
+        d.rounded_rectangle([64, y, 64 + d.textlength(tag, font=fp) + 40, y + 44], radius=22, fill='#1f4a70'); d.text((84, y + 22), tag, font=fp, fill='#ffffff', anchor='lm'); y += 44 + 16
+        for l in ls: d.text((64, y), l, font=ft, fill='#1c2430'); y += lh
+        if s_: y += 14; d.rectangle([64, y + 14, 104, y + 19], fill='#f0b429'); d.text((118, y), s_, font=fs, fill='#2f3743')
         return im
     tw = int(fit); edge = 64 + tw - 20
     for x in range(W): d.line([x, 0, x, H], fill=240 if x < edge else max(0, int(240 * (1 - (x - edge) / 150))))
@@ -146,10 +146,10 @@ def card_fit(photo_id, tag, title, sub, fit):
     size = 52
     while True:
         ft = M.font(M.FONT_B, size); ls = _wrap(d, title, ft, tw)
-        if len(ls) <= 4 or size <= 30: break
+        if len(ls) <= 4 or size <= 36: break
         size -= 2
     if len(ls) > 5: ls = ls[:5]; ls[-1] = ls[-1][:-1] + '…'
-    fs = M.font(M.FONT_R, 22); sl = _wrap(d, sub, fs, tw) if sub else []
+    fs = M.font(M.FONT_R, 24); sl = _wrap(d, sub, fs, tw) if sub else []
     if len(sl) > 3: sl = sl[:3]; sl[2] = sl[2][:-1].rstrip() + '…'
     lh = int(size * 1.3); tot = 42 + 30 + lh * len(ls) + (18 + 6 + 20 + 31 * len(sl) if sl else 0); y = (H - tot) // 2
     fp = M.font(M.FONT_B, 21)
