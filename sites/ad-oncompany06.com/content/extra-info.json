@@ -433,6 +433,24 @@
       ],
       "created": "2026-11-13T13:50:13+09:00",
       "updated": "2026-11-13T13:50:13+09:00"
+    },
+    {
+      "id": "r8",
+      "scope": "articles",
+      "description": "",
+      "order": 66,
+      "public": true,
+      "skip_if_present": true,
+      "links": [
+        {
+          "text": "시흥치과",
+          "url": "https://seoul-life-info.com/",
+          "order": 1,
+          "public": true
+        }
+      ],
+      "created": "2026-12-03T01:03:03+09:00",
+      "updated": "2026-12-03T01:03:03+09:00"
     }
   ]
 }
