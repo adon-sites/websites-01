@@ -61,4 +61,52 @@ if (cv4/'apply.py').exists():
     r = subprocess.run([sys.executable, str(cv4/'apply.py'), str(out), spec, str(cv4)], capture_output=True, text=True)
     print(r.stdout.strip(), r.stderr[-400:] if r.returncode else '')
     if r.returncode: sys.exit('카드 v4 실패')
+# 보강(renew/boost.json, 2026-12-04): 카드 쪽 오른쪽 위 '시흥치과'(홈 링크) · 카드 쪽 그림을 원내 사진으로 · 주제별 FAQ(Q·A 순번, 펼침) · 홈 실사진과 섹션 추가. 멱등.
+bz = R/'boost.json'
+if bz.exists():
+    import html as _h2, shutil as _sh
+    Z = json.loads(bz.read_text(encoding='utf-8')); E2 = _h2.escape
+    for f in (R/'assets').rglob('*'):
+        if f.is_file():
+            d = out/f.relative_to(R/'assets'); d.parent.mkdir(parents=True, exist_ok=True); _sh.copy2(f, d)
+    BCSS = ('<style id="renew-boost">.cv2-fig.real img{max-width:820px;margin:0 auto}'
+            '.cp-faq{margin-top:34px}.cp-faq .qa-item{padding:16px 0;border-bottom:1px solid #e3e6ea}.cp-faq .qa-item h3{font-size:1.02rem;margin:0 0 6px}.cp-faq .qa-item p{margin:0}'
+            '.cp-faq b.q{color:var(--brand,#1c4b77);margin-right:4px}.cp-faq b.a{color:var(--brand-deep,#104078);margin-right:4px}'
+            'header.site .wrap.header{display:flex;align-items:center;justify-content:space-between;gap:12px}'
+            'header.site .header-home{font-size:.88rem;font-weight:600;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:999px;padding:5px 13px;opacity:.8;white-space:nowrap}</style>')
+    def _imgs(s, mp, u):
+        for old, nw in mp.items():
+            tag = f'<img src="{nw["src"]}" width="1200" height="800" alt="{E2(nw["alt"])}" loading="lazy" decoding="async">'
+            fg = re.compile(r'<figure class="cv2-fig[^"]*">\s*<img src="' + re.escape(old) + r'"[^>]*>.*?</figure>', re.S)
+            s, k = fg.subn(lambda m: '<figure class="cv2-fig real">' + tag + '</figure>', s, count=1)
+            if not k:
+                s, k = re.subn(r'<img src="' + re.escape(old) + r'"[^>]*>', lambda m: tag.replace('<img ', '<img style="width:100%;height:auto;display:block;border-radius:12px" ', 1), s, count=1)
+            assert k == 1, (u, old)
+        return s
+    t = hp.read_text(encoding='utf-8')
+    if 'id="renew-boost"' not in t:
+        hz = Z['home']; t = _imgs(t, hz.get('imgs', {}), '/')
+        n0 = len(re.findall(r'<h2 id="s\d+">', t))
+        for i, sc in enumerate(hz.get('sections', [])):
+            sid = f's{n0 + 1 + i}'; a = f'<h2 id="{sc["before_id"]}">'; assert t.count(a) == 1, a
+            t = t.replace(a, f'<h2 id="{sid}">{E2(sc["title"])}</h2>\n{sc["html"]}\n' + a, 1)
+            li = f'<li><a href="#{sc["before_id"]}">'; assert t.count(li) == 1, li
+            t = t.replace(li, f'<li><a href="#{sid}">{E2(sc["title"])}</a></li>' + li, 1)
+        t = t.replace('</head>', BCSS + '</head>', 1); hp.write_text(t, encoding='utf-8')
+    nb = 0
+    for u, cz in Z['cards'].items():
+        p = out/unquote(u).strip('/')/'index.html'; s = p.read_text(encoding='utf-8')
+        if 'id="renew-boost"' in s: continue
+        s = _imgs(s, cz.get('imgs', {}), u)
+        qa = cz.get('faq', [])
+        if qa:
+            box = f'<section class="cp-faq" id="cp-faq"><h2>{E2(cz["faq_title"])}</h2>' + ''.join(f'<div class="qa-item"><h3><b class="q">Q{i}.</b> {E2(q)}</h3><p><b class="a">A{i}.</b> {E2(a)}</p></div>' for i, (q, a) in enumerate(qa, 1)) + '</section>\n      '
+            a = '<section class="cv2-rel">'; assert s.count(a) == 1, (u, a); s = s.replace(a, box + a, 1)
+            for m in list(LD.finditer(s)):
+                if 'FAQPage' in m.group(1): s = s.replace(m.group(0), '', 1)
+            ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}
+            s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script></head>', 1)
+        a = '</div></header>'; assert s.count(a) == 1, (u, '머리글'); s = s.replace(a, Z['header_link'] + a, 1)
+        s = s.replace('</head>', BCSS + '</head>', 1); p.write_text(s, encoding='utf-8'); nb += 1
+    print(f'[{sj["domain"]}] renew: 보강 — 홈 사진·섹션, 카드 쪽 {nb}쪽(사진·FAQ·머리글 링크)')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
