@@ -24,4 +24,16 @@ t = t.replace('</head>', f'<link rel="stylesheet" href="{H["css"]}">' + H['faq_l
 t = re.sub(r'<script id="v2-home-toc">.*?</script>\s*', '', t, flags=re.S).replace('</body>', H['toc_js'] + '</body>', 1)
 assert t.count('<h1') == 1, f'h1 {t.count("<h1")}개'
 hp.write_text(t, encoding='utf-8')
-print(f'[{sj["domain"]}] renew: 홈 본문 다시 입힘')
+# 카드 페이지 6곳에 구글 지도(사용자 2026-12-04 "홈카드 6장 안에 전부 구글지도"): '내 치아 상태에 맞는 상담' 상자 바로 앞. 멱등.
+MAP = ('<section class="card-map" id="card-map" style="margin:44px 0 36px"><h2>새론이치과의원 오시는 길</h2>'
+       '<p>경남 김해시 내외중앙로 68, 3층 (우리은행 옆) · 치과 옆 대호주차장</p>'
+       '<div style="border:1px solid #d3e3ec;border-radius:10px;overflow:hidden;margin-top:14px">'
+       '<iframe src="https://www.google.com/maps?q=%EC%83%88%EB%A1%A0%EC%9D%B4%EC%B9%98%EA%B3%BC%EC%9D%98%EC%9B%90+%EA%B2%BD%EB%82%A8+%EA%B9%80%ED%95%B4%EC%8B%9C+%EB%82%B4%EC%99%B8%EC%A4%91%EC%95%99%EB%A1%9C+68&amp;z=17&amp;hl=ko&amp;output=embed" '
+       'title="새론이치과의원 구글 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen style="display:block;width:100%;height:min(520px,70vw);border:0"></iframe></div></section>')
+AT = '<div class="callout"><h2>내 치아 상태에 맞는 상담</h2>'; nm = 0
+for slug in ['clinic', 'implant', 'cavity', 'aesthetic', 'wisdom-tooth', 'hours']:
+    p = out/slug/'index.html'; s = p.read_text(encoding='utf-8')
+    if 'id="card-map"' in s: continue
+    assert s.count(AT) == 1, f'{slug}: 지도 자리 {s.count(AT)}곳'
+    p.write_text(s.replace(AT, MAP + AT, 1), encoding='utf-8'); nm += 1
+print(f'[{sj["domain"]}] renew: 홈 본문 다시 입힘 · 카드 페이지 지도 {nm}쪽')
