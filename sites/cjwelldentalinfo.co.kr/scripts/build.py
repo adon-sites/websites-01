@@ -24,6 +24,7 @@ POSTS = json.loads((R / 'content/posts.json').read_text(encoding='utf-8'))
 
 O = C['origin'].rstrip('/')
 SITE_NAME = C['siteName']            # '청주치과'
+SITE_LABEL = SITE_NAME + ' | 청주웰치과'   # 검색 결과 윗줄 사이트 이름(og:site_name·WebSite 이름): 키워드 | 병원명 (2026-12-03 사용자)
 LIVE = bool(C.get('indexingEnabled'))
 KST = datetime.timezone(datetime.timedelta(hours=9))
 T_BY_SLUG = {t['slug']: t for t in TREATMENTS}
@@ -125,7 +126,7 @@ KAKAO_ICON = _icon('kakaotalk.svg'); INSTAGRAM_ICON = _icon('instagram.svg')
 CARDS = [{'name': ABOUT_TITLE, 'url': '/about', 'image': '/images/clinic.jpg', 'alt': '청주웰치과 병원 소개 안내 이미지', 'description': '분과별 의료진과 병원 공간, 진료 철학을 만나보세요.', 'label': 'WELL DENTAL', 'width': 1000, 'height': 1000}]
 CARDS += [{'name': t['title'], 'url': '/treatments/' + t['slug'], 'image': t['image'], 'alt': t['alt'], 'description': t['description'].replace('청주웰치과 ', ''), 'label': t['english'], 'width': 1000, 'height': 1000} for t in TREATMENTS if t['slug'] != 'jaw-joint']
 
-LD_SITE = jsonld({'@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), 'name': SITE_NAME, 'alternateName': C['alternateNames'], 'url': absolute('/'), 'inLanguage': 'ko-KR', 'publisher': {'@id': absolute('/#clinic')}})
+LD_SITE = jsonld({'@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), 'name': SITE_LABEL, 'alternateName': C['alternateNames'], 'url': absolute('/'), 'inLanguage': 'ko-KR', 'publisher': {'@id': absolute('/#clinic')}})
 LD_LIST = jsonld({'@context': 'https://schema.org', '@type': 'ItemList', 'name': '청주치과 주요 진료와 청주웰치과 소개', 'numberOfItems': len(CARDS), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': c['name'], 'url': absolute(c['url']), 'image': absolute(c['image'])} for i, c in enumerate(CARDS)]})
 LD_CLINIC = jsonld({'@context': 'https://schema.org', '@type': 'Dentist', '@id': absolute('/#clinic'), 'name': CLINIC['name'], 'url': absolute('/'), 'telephone': CLINIC['phone'], 'image': absolute('/images/clinic.jpg'),
                     'address': {'@type': 'PostalAddress', 'addressCountry': 'KR', 'addressRegion': '충청북도', 'addressLocality': '청주시 흥덕구', 'streetAddress': '2순환로 1120 승리빌딩 3~5층'},
@@ -172,7 +173,7 @@ def head_meta(title, description, path, image, alt, og_type='website', published
     parts = [f'<title>{E(title)}</title>', f'<meta name="description" content="{E(description)}"/>', f'<meta name="application-name" content="{SITE_NAME}"/>',
              f'<meta name="robots" content="{robots or ROBOTS}"/>',
              f'<meta property="og:title" content="{E(title)}"/>', f'<meta property="og:description" content="{E(description)}"/>',
-             f'<meta property="og:url" content="{E(url)}"/>', f'<meta property="og:site_name" content="{SITE_NAME}"/>',
+             f'<meta property="og:url" content="{E(url)}"/>', f'<meta property="og:site_name" content="{SITE_LABEL}"/>',
              f'<meta property="og:type" content="{og_type}"/>', '<meta property="og:locale" content="ko_KR"/>']
     if published: parts.append(f'<meta property="article:published_time" content="{published}"/>')
     parts += [f'<meta property="og:image" content="{E(img)}"/>'] + OG_IMG_SIZE(image, path) + [f'<meta property="og:image:alt" content="{E(alt)}"/>',

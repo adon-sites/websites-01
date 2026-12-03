@@ -24,6 +24,7 @@ POSTS = json.loads((R / 'content/posts.json').read_text(encoding='utf-8'))
 
 O = C['origin'].rstrip('/')
 SITE_NAME = C['siteName']            # '부산 필러'
+SITE_LABEL = SITE_NAME + ' | 아트의원'   # 검색 결과 윗줄 사이트 이름(og:site_name·WebSite 이름): 키워드 | 병원명 (2026-12-03 사용자)
 HEADER_NAME = C['headerSiteName']    # '부산필러'
 LIVE = bool(C.get('indexingEnabled'))
 START = datetime.datetime.fromisoformat(C['publicationStartAt'].replace('Z', '+00:00'))
@@ -137,7 +138,7 @@ HOME_CSS = (R / 'templates/home.css').read_text(encoding='utf-8')
 STYLE = '<style data-vinext-inline-css data-precedence="vite-rsc/importer-resources" data-href="/_next/static/css/index.BDEU9_pe.css">' + INDEX_CSS + '</style>'
 HOME_STYLE = '<style data-vinext-inline-css data-precedence="vite-rsc/importer-resources" data-href="/_next/static/css/page.D-rMGjr2.css">' + HOME_CSS + '</style>'
 FONT_PRELOAD = '<link rel="preload" href="/fonts/art-site-sans-common-v2.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/>'.replace('crossOrigin', 'crossorigin')
-LD_SITE = jsonld({'@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), 'name': SITE_NAME, 'alternateName': HEADER_NAME, 'url': absolute('/'), 'inLanguage': 'ko-KR', 'publisher': {'@id': absolute('/#clinic')}})
+LD_SITE = jsonld({'@context': 'https://schema.org', '@type': 'WebSite', '@id': absolute('/#website'), 'name': SITE_LABEL, 'alternateName': HEADER_NAME, 'url': absolute('/'), 'inLanguage': 'ko-KR', 'publisher': {'@id': absolute('/#clinic')}})
 LD_CLINIC = jsonld({'@context': 'https://schema.org', '@type': 'MedicalClinic', '@id': absolute('/#clinic'), 'name': '아트의원', 'url': absolute('/'), 'telephone': '+82-51-717-3717', 'address': {'@type': 'PostalAddress', 'streetAddress': '가야대로 784 A플러스메디컬빌딩 2층', 'addressLocality': '부산진구', 'addressRegion': '부산광역시', 'addressCountry': 'KR'}, 'sameAs': ['http://www.artvs.co.kr/'], 'image': absolute('/images/interior.jpg')})
 MENU = ''.join(f'<a href="{h}">{t}</a>' for h, t in [('/', SITE_NAME), ('/blog', '블로그'), ('/#treatments', '시술 안내'), ('/about', '병원 소개'), ('/contact', '오시는 길')])
 HEADER = f'<header class="site-header"><div class="header-inner"><a href="/" class="brand">{HEADER_NAME}</a><nav class="desktop-menu" aria-label="주 메뉴">{MENU}</nav><details class="mobile-menu"><summary>메뉴</summary><nav aria-label="모바일 메뉴">{MENU}</nav></details></div></header>'
@@ -156,7 +157,7 @@ def head_meta(doc_title, og_title, description, path, picture, og_type='website'
     if og_description is None: og_description = description
     parts = [f'<title>{E(doc_title)}</title>', f'<meta name="description" content="{E(description)}">', ROBOTS_META, VERIFICATION_META,
              f'<meta property="og:title" content="{E(og_title)}">', f'<meta property="og:description" content="{E(og_description)}">',
-             f'<meta property="og:url" content="{E(url)}">', f'<meta property="og:site_name" content="{E(SITE_NAME)}">',
+             f'<meta property="og:url" content="{E(url)}">', f'<meta property="og:site_name" content="{E(SITE_LABEL)}">',
              f'<meta property="og:type" content="{og_type}">', '<meta property="og:locale" content="ko_KR">',
              f'<meta property="og:image" content="{E(img)}">', f'<meta property="og:image:width" content="{picture["width"]}">',
              f'<meta property="og:image:height" content="{picture["height"]}">', f'<meta property="og:image:alt" content="{E(picture["alt"])}">']
@@ -444,7 +445,7 @@ def not_found_page():
     d = '부산필러 부산 아트의원 시술 안내 및 부산 보톡스, 필러, 입술필러, 이마필러, 실리프팅, 쥬베룩 상담 전 확인할 정보를 살펴보세요.'
     img = absolute(CLINIC_IMAGE['src'])
     meta = f'<meta name="robots" content="noindex"/><title>{SITE_NAME}</title><meta name="description" content="{E(d)}"/>' + ('' if LIVE else '<meta name="robots" content="noindex, nofollow"/>') + (f'<meta name="naver-site-verification" content="{E(C["naverSiteVerification"])}"/>' if LIVE and C.get('naverSiteVerification') else '')
-    meta += f'<meta property="og:title" content="{SITE_NAME}"/><meta property="og:description" content="{E(d)}"/><meta property="og:url" content="{O}"/><meta property="og:site_name" content="{SITE_NAME}"/><meta property="og:type" content="website"/><meta property="og:locale" content="ko_KR"/><meta property="og:image" content="{img}"/><meta property="og:image:width" content="{CLINIC_IMAGE["width"]}"/><meta property="og:image:height" content="{CLINIC_IMAGE["height"]}"/><meta property="og:image:alt" content="{E(CLINIC_IMAGE["alt"])}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="{SITE_NAME}"/><meta name="twitter:description" content="{E(d)}"/><meta name="twitter:image" content="{img}"/><link rel="shortcut icon" href="{absolute("/favicon.png")}"/><link rel="icon" href="{absolute("/favicon.png")}" type="image/png" sizes="96x96"/><link rel="alternate" type="application/rss+xml" href="{absolute("/rss.xml")}"/>'
+    meta += f'<meta property="og:title" content="{SITE_NAME}"/><meta property="og:description" content="{E(d)}"/><meta property="og:url" content="{O}"/><meta property="og:site_name" content="{SITE_LABEL}"/><meta property="og:type" content="website"/><meta property="og:locale" content="ko_KR"/><meta property="og:image" content="{img}"/><meta property="og:image:width" content="{CLINIC_IMAGE["width"]}"/><meta property="og:image:height" content="{CLINIC_IMAGE["height"]}"/><meta property="og:image:alt" content="{E(CLINIC_IMAGE["alt"])}"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="{SITE_NAME}"/><meta name="twitter:description" content="{E(d)}"/><meta name="twitter:image" content="{img}"/><link rel="shortcut icon" href="{absolute("/favicon.png")}"/><link rel="icon" href="{absolute("/favicon.png")}" type="image/png" sizes="96x96"/><link rel="alternate" type="application/rss+xml" href="{absolute("/rss.xml")}"/>'
     head = '<!DOCTYPE html><html lang="ko"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>' + STYLE + FONT_PRELOAD + meta + LD_SITE + LD_CLINIC + '</head>'
     body = '<main class="article"><h1>페이지를 찾을 수 없습니다</h1><p>주소가 변경되었거나 아직 공개되지 않은 글입니다.</p><a class="button" href="/">아트의원 홈으로</a></main>'
     return head + '<body><a class="skip-link" href="#site-content">본문 바로가기</a>' + HEADER + QUICK + '<div id="site-content">' + body + '</div>' + FOOTER + '</body></html>'
