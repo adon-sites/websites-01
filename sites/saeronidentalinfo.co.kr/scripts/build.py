@@ -137,7 +137,7 @@ def schema(path,title,desc,img,article=False,img_alt=''):
         {'@type':'OpeningHoursSpecification','dayOfWeek':['Monday','Wednesday','Friday'],'opens':'14:00','closes':'19:00'},
         {'@type':'OpeningHoursSpecification','dayOfWeek':['Tuesday','Thursday'],'opens':'14:00','closes':'21:00'},
         {'@type':'OpeningHoursSpecification','dayOfWeek':['Saturday'],'opens':'10:00','closes':'14:00'}]
-    website={'@type':'WebSite','@id':url('/#website'),'name':'김해치과','alternateName':'새론이치과의원','url':url('/'),'inLanguage':'ko-KR','publisher':{'@id':url('/#clinic')}}
+    website={'@type':'WebSite','@id':url('/#website'),'name':cfg['siteName'],'alternateName':'새론이치과의원','url':url('/'),'inLanguage':'ko-KR','publisher':{'@id':url('/#clinic')}}
     webpage={'@type':'WebPage','@id':url(path+'#webpage'),'url':url(path),'name':title,'description':desc,'inLanguage':'ko-KR','isPartOf':{'@id':url('/#website')},'primaryImageOfPage':{'@type':'ImageObject','url':url(img)}}
     webpage['primaryImageOfPage'].update({'width':1200 if '-wide.' in img else 1024,'height':630 if '-wide.' in img else 1024,'caption':img_alt or title})
     if path.startswith('/blog/') and not article:webpage['@type']='CollectionPage'
