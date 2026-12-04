@@ -32,3 +32,5 @@
  .sh-mobile-call a:last-child{border-right:0}
  body{padding-bottom:60px}
 }
+.sh-footer.v2{background:#fff;color:#4a5a66;border-top:1px solid #dce3eb;margin-top:48px;padding:40px 0 110px;font-size:14.5px;line-height:1.75}.sh-footer.v2 .sh-wrap{max-width:1200px;margin:0 auto;padding:0 24px}.sh-footer.v2 .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:30px}.sh-footer.v2 h2{font-size:17.5px;color:#162e3c;margin:0 0 8px}.sh-footer.v2 p{margin:0}.sh-footer.v2 a{color:#0b6fa4;text-decoration:none}.sh-footer.v2 a:hover{text-decoration:underline}.sh-footer.v2 .links{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}.sh-footer.v2 .links a{font-weight:600}.sh-footer.v2 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;margin:0}.sh-footer.v2 dt{font-weight:600;color:#162e3c}.sh-footer.v2 dd{margin:0}.sh-footer.v2 .fine{font-size:13.5px;color:#6b7a86;margin-top:16px}@media(max-width:760px){.sh-footer.v2 .cols{grid-template-columns:1fr}}@media(min-width:761px){.sh-footer.v2{padding-bottom:40px}}
+/* logo-h2 */@media(max-width:640px){.sh-brand img{height:34px!important;width:auto!important}}
