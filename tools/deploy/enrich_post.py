@@ -704,9 +704,12 @@ def kw_balance(s, faq, kw, seed):
 # 원고 본문에 아래 모양이 있으면 그것을 자주 묻는 질문 구역으로 쓰고, 소제목으로 만드는 자동 FAQ(build_faq5)는 넣지 않는다.
 #   <h2>자주 묻는 질문</h2><p>Q. 질문</p><p>A. 답</p><p>Q. …</p><p>A. …</p> …   (md 원고는 "## 자주 묻는 질문" 아래 "Q. …" / "A. …" 문단)
 WFAQ_H2_RE = re.compile(r'<h2\b[^>]*>(?:\s*\d+\.\s*)?[^<]*자주 묻는 질문[^<]*</h2>(.*?)(?=<h2\b|\Z)', re.S)
+WFAQ_P_RE = re.compile(r'<p\b[^>]*>\s*자주 묻는 질문\s*</p>((?:\s*<p\b[^>]*>\s*[QA]\d*[.)]\s.*?</p>)+)', re.S)
 def take_wfaq(body):
     """returns (자주 묻는 질문 구역을 뺀 본문, [(질문, 답)] 또는 None). 질문·답 3쌍 미만이면 손대지 않는다."""
     m = WFAQ_H2_RE.search(body)
+    if not m:   # 소제목 수 한도가 있는 builder 용: 소제목 대신 "자주 묻는 질문" 한 줄짜리 문단 뒤에 Q./A. 문단을 잇는 모양
+        m = WFAQ_P_RE.search(body)
     if not m: return body, None
     pairs = []; q = None
     for p_ in re.findall(r'<p\b[^>]*>(.*?)</p>', m.group(1), re.S):
