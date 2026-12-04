@@ -16,7 +16,21 @@ domain = sj['domain']
 cfg = json.loads((HERE / 'enrich_sites.json').read_text(encoding='utf-8'))
 me = cfg.get(domain)
 if not me:
-    print(f'[{domain}] enrich: 설정 없음 → 건너뜀'); sys.exit(0)
+    # 보강 설정(enrich_sites.json)이 없는 사이트라도 site.json 에 enrich_images 가 있으면, 이미 보강돼 올라온 글(<!-- enrich:v4 -->)의
+    # 그림 2장만 만든다(2026-12-04: 버전2 사이트의 자동 발행 글 그림이 깨지던 것). 홈·기존 글·제목은 건드리지 않는다.
+    ei = sj.get('enrich_images')
+    if not ei or not ei.get('keyword'):
+        print(f'[{domain}] enrich: 설정 없음 → 건너뜀'); sys.exit(0)
+    import tempfile
+    out = site / sj['dist']
+    files = [p for p in sorted(out.glob(ei.get('post_glob') or 'journal/*/index.html')) if '<!-- enrich:v4 -->' in p.read_text(encoding='utf-8')]
+    if not files:
+        print(f'[{domain}] enrich: 그림 만들 글 없음'); sys.exit(0)
+    tf = Path(tempfile.mkdtemp()) / 'sites.json'
+    tf.write_text(json.dumps({domain: dict(ei, type='sitegen')}, ensure_ascii=False), encoding='utf-8')
+    r = subprocess.run([sys.executable, str(HERE / 'make_images.py'), str(tf), domain, str(out)] + [str(p) for p in files], capture_output=True, text=True)
+    print(f'[{domain}] enrich: 그림만 만듦(글 {len(files)}편) ' + (r.stdout.strip() or r.stderr.strip()[-500:]))
+    sys.exit(r.returncode)
 out = site / sj['dist']
 glob_pat = me.get('post_glob') or 'journal/*/index.html'
 files = sorted(out.glob(glob_pat))
