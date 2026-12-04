@@ -18,7 +18,7 @@ def footer_v2(H): return FT2
 
 def chrome_html():
     H = HOME; kw, brand = H['keyword'], H['brand']; logo = H['logo']
-    head_css = '<link rel="stylesheet" href="/site-chrome.css">'
+    head_css = '<link rel="stylesheet" href="/site-chrome.css?v=1204b">'  # v= 를 바꿔야 브라우저에 남은 옛 CSS(하루 보관)를 쓰지 않는다
     header = (f'{CS}'
               f'<header class="sh-header"><div class="sh-wrap"><a class="sh-brand" href="/" aria-label="{E(kw)} 홈"><img style="width:auto;height:42px" src="/images/logo-h2.png" width="960" height="165" alt="{E(brand)}" decoding="async"><span class="sh-keyword">{E(kw)}</span></a>'
               f'<a class="sh-official" href="/">{E(H.get("right_label", kw))}</a></div></header>{CE}')
@@ -44,7 +44,8 @@ def apply_chrome():
         s = re.sub(r'<nav class="quick"[^>]*>.*?</nav>\s*', '', s, count=1, flags=re.S)
         s = re.sub(r'<div class="wrap">\s*<div class="homelink">.*?</div>\s*</div>\s*', '', s, count=1, flags=re.S)
         s = re.sub(r'<footer>.*?</footer>\s*', '', s, count=1, flags=re.S)
-        if head_css not in s: s = s.replace('</head>', head_css + '</head>', 1)
+        s = re.sub(r'<link rel="stylesheet" href="/site-chrome\.css(?:\?v=[^"]*)?">', '', s)
+        s = s.replace('</head>', head_css + '</head>', 1)
         s = s.replace('<body>', '<body>' + header, 1) if '<body>' in s else s
         s = s.replace('</body>', footer + '</body>', 1)
         if s != o: p.write_text(s, encoding='utf-8'); n += 1
