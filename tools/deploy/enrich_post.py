@@ -700,6 +700,34 @@ def kw_balance(s, faq, kw, seed):
     f2 = build_faq5(kw, _SECS, seed, ak=min(6, need)) if need > 0 else build_faq5(kw, _SECS, seed, qk=max(3, 6 + need))
     return s.replace(faq, f2, 1)
 
+# ---- 글쓴이가 직접 쓴 자주 묻는 질문(2026-12-04 사용자 지시: "자주 묻는 질문 Q1~Q8", 자동 생성 FAQ 와 겹치지 않게) ----
+# 원고 본문에 아래 모양이 있으면 그것을 자주 묻는 질문 구역으로 쓰고, 소제목으로 만드는 자동 FAQ(build_faq5)는 넣지 않는다.
+#   <h2>자주 묻는 질문</h2><p>Q. 질문</p><p>A. 답</p><p>Q. …</p><p>A. …</p> …   (md 원고는 "## 자주 묻는 질문" 아래 "Q. …" / "A. …" 문단)
+WFAQ_H2_RE = re.compile(r'<h2\b[^>]*>(?:\s*\d+\.\s*)?[^<]*자주 묻는 질문[^<]*</h2>(.*?)(?=<h2\b|\Z)', re.S)
+def take_wfaq(body):
+    """returns (자주 묻는 질문 구역을 뺀 본문, [(질문, 답)] 또는 None). 질문·답 3쌍 미만이면 손대지 않는다."""
+    m = WFAQ_H2_RE.search(body)
+    if not m: return body, None
+    pairs = []; q = None
+    for p_ in re.findall(r'<p\b[^>]*>(.*?)</p>', m.group(1), re.S):
+        x = html.unescape(strip_tags(p_)).strip()
+        mq = re.match(r'^Q\d*[.)]\s*(.+)$', x, re.S); ma = re.match(r'^A\d*[.)]\s*(.+)$', x, re.S)
+        if mq: q = mq.group(1).strip()
+        elif ma and q: pairs.append((q, ma.group(1).strip())); q = None
+        elif pairs and not q: pairs[-1] = (pairs[-1][0], pairs[-1][1] + ' ' + x)   # 답이 두 문단이면 이어 붙인다
+    if len(pairs) < 3: return body, None
+    return body[:m.start()] + body[m.end():], pairs
+def render_wfaq(pairs):
+    qs = [f'<div class="faq-item"><h3><span class="faq-q">Q.</span> {html.escape(q)}</h3><p><span class="faq-a">A.</span> {html.escape(a)}</p></div>' for q, a in pairs]
+    return '<section class="faq" id="faq" data-by="writer"><h2>' + _P['faq_title'] + '</h2>' + ''.join(qs) + '</section>'
+def wfaq_finish(s, pairs):
+    """글쓴이 FAQ 를 쓴 글의 마무리: 템플릿에서 따라온 예전 질문 묶음(post-faq)을 빼고, FAQPage 구조화 데이터를 넣는다."""
+    s = re.sub(r'\s*<section class="post-faq"[^>]*>.*?</section>', '', s, flags=re.S)
+    if '"FAQPage"' not in s and '</head>' in s:
+        ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in pairs]}
+        s = s.replace('</head>', '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>\n</head>', 1)
+    return s
+
 def enrich_sitegen(s, cfg, domain, slug):
     if MARK in s: return s, False
     if any(m in s for m in OLD_MARKS): s = strip_enrich(s)
@@ -707,11 +735,12 @@ def enrich_sitegen(s, cfg, domain, slug):
     if i == -1: return s, False
     j = s.find('</div>', i)
     body = s[i + len('<div class="body">'):j]
+    body, wq = take_wfaq(body) if cfg[domain].get('group') != 'marketing' else (body, None)
     new_body, topics = enrich_blocks(body, cfg, domain, slug)
     if not topics: return s, False
     me = cfg[domain]; kw = me['keyword']
     seed = int(hashlib.md5(slug.encode()).hexdigest(), 16) % 6
-    faq = build_faq5(kw, _SECS, seed)
+    faq = render_wfaq(wq) if wq else build_faq5(kw, _SECS, seed)
     s = s[:i] + '<div class="body">' + new_body + '</div>' + MARK + faq + s[j + len('</div>'):]
     # 제목 반복 + 이미지1: 요약문 앞 / 요약문 첫 문장 굵게 / 요약 뒤 안내 문단
     title = page_title(s)
@@ -724,7 +753,7 @@ def enrich_sitegen(s, cfg, domain, slug):
         s = re.sub(r'(<p class="disclaimer">.*?</p>)', lambda m: m.group(1) + tags + links, s, count=1, flags=re.S)
     else:
         s = s.replace(MARK + faq, MARK + faq + tags + links, 1)
-    s = kw_balance(s, faq, kw, seed)
+    s = wfaq_finish(s, wq) if wq else kw_balance(s, faq, kw, seed)
     return inject_css(s), True
 
 STYLE_ID = 'enrich-css'
@@ -801,10 +830,11 @@ def enrich_generic(s, cfg, domain, slug, spec):
         if not spec.get('synth_h2'): return s, False
         body = synth_sections(body, kw)
         if body is None: return s, False
+    body, wq = take_wfaq(body) if me.get('group') != 'marketing' else (body, None)
     new_body, topics = enrich_blocks(body, cfg, domain, slug)
     if not topics: return s, False
     seed = int(hashlib.md5(slug.encode()).hexdigest(), 16) % 6
-    faq = build_faq5(kw, _SECS, seed)
+    faq = render_wfaq(wq) if wq else build_faq5(kw, _SECS, seed)
     tags = hashtags4(kw, topics)
     links = related_links(cfg, domain) if spec.get('links', me.get('group') != 'marketing') else ''
     s = s[:i] + new_body + MARK + faq + s[j:]
@@ -827,7 +857,7 @@ def enrich_generic(s, cfg, domain, slug, spec):
         s = re.sub('(' + spec['tags_at'] + ')', lambda m: tags + links + m.group(1), s, count=1, flags=re.S)
     else:
         s = s.replace(MARK + faq, MARK + faq + tags + links, 1)
-    s = kw_balance(s, faq, kw, seed)
+    s = wfaq_finish(s, wq) if wq else kw_balance(s, faq, kw, seed)
     return inject_css(s), True
 
 def manuscript_to_html(txt):
