@@ -37,3 +37,23 @@ for slug in ['clinic', 'implant', 'cavity', 'aesthetic', 'wisdom-tooth', 'hours'
     assert s.count(AT) == 1, f'{slug}: 지도 자리 {s.count(AT)}곳'
     p.write_text(s.replace(AT, MAP + AT, 1), encoding='utf-8'); nm += 1
 print(f'[{sj["domain"]}] renew: 홈 본문 다시 입힘 · 카드 페이지 지도 {nm}쪽')
+# --- 카드 페이지 6곳에 답 문단 · 자주 묻는 질문 · 관련 자료 (renew/card_guide.json, 2026-12-05 사용자 "진행해"). 멱등.
+import html as _h
+CG = json.loads((R/'card_guide.json').read_text(encoding='utf-8')); ng = 0
+CGCSS = ('<style id="cg-css">.cg-lead{margin:22px 0 6px;padding:16px 18px;border-left:4px solid var(--primary,#1c6c8c);background:#f3f8fb;border-radius:0 10px 10px 0;line-height:1.8}'
+         '.cg-faq{margin:44px 0 0}.cg-faq h3{font-size:1.05rem;margin:20px 0 6px}.cg-faq p{margin:0 0 6px}.cg-rel{margin:36px 0 0}.cg-rel ul{margin:10px 0 0;padding-left:20px}.cg-rel li{margin:6px 0}</style>')
+for slug, g in CG.items():
+    p = out/slug/'index.html'; s = p.read_text(encoding='utf-8')
+    if 'id="cg-css"' in s: continue
+    hero_end = s.index('<nav class="article-contents"'); mp = s.index('<section class="card-map" id="card-map"')
+    lead = f'<p class="cg-lead"><strong>{_h.escape(g["lead"][0])}</strong> {_h.escape(g["lead"][1])}</p>'
+    tail = ''
+    if g['faq']:
+        tail += f'<section class="cg-faq" id="cg-faq"><h2>{_h.escape(g["faq_title"])}</h2>' + ''.join(f'<h3>Q. {_h.escape(q)}</h3><p>{_h.escape(a)}</p>' for q, a in g['faq']) + '</section>'
+    tail += '<section class="cg-rel"><h2>관련 자료</h2><ul>' + ''.join(f'<li><a href="{u}">{_h.escape(n)}</a></li>' for u, n in g['rel']) + '</ul></section>'
+    s = s[:hero_end] + lead + s[hero_end:mp] + tail + s[mp:]
+    head = CGCSS
+    if g['faq']:
+        head += '<script type="application/ld+json" id="cg-faq-ld">' + json.dumps({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in g['faq']]}, ensure_ascii=False) + '</script>'
+    p.write_text(s.replace('</head>', head + '</head>', 1), encoding='utf-8'); ng += 1
+print(f'[{sj["domain"]}] renew: 카드 페이지 답 문단·질문·관련 자료 {ng}쪽')
