@@ -8,8 +8,8 @@
   "title_suffix": " | 평택치과",
   "per_page": 10,
   "rss_items": 30,
-  "min_chars": 3000,
-  "max_chars": 4500,
+  "min_chars": 1500,
+  "max_chars": 2500,
   "hubs": {
     "평택치과": "/평택치과/",
     "고덕치과": "/고덕치과/",
@@ -30,6 +30,5 @@
     "\\d+\\s*%",
     "\\d+만\\s*원"
   ],
-  "article_marker": "<h1 class=\"ph\">",
-  "structure": "v2"
+  "article_marker": "<h1 class=\"ph\">"
 }
