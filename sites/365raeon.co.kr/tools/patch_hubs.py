@@ -92,7 +92,8 @@ for url, img, alt in cards:
             new_seg = re.sub(r'<img[^>]*>', fix_hero, seg, count=1) if stem not in seg else seg
         else:
             new_seg = re.sub(r'<img[^>]*>', fix_hero, seg, count=1)
-        if new_seg == seg and stem not in seg:  # no hero image → insert after lead paragraph or h1
+        top = h[max(0, h1 - 1500):h1]  # 개편 틀: 제목 바로 위에 카드 사진(hubp-fig)이 이미 있으면 한 번 더 넣지 않는다
+        if new_seg == seg and stem not in seg and not ('class="hubp-fig"' in top and stem in top):  # no hero image → insert after lead paragraph or h1
             ins = f'<figure class="mt-2 hub-hero" style="margin:0 0 20px"><img class="wide" src="{img.replace(origin, "")}" width="{W}" height="{W}" alt="{ealt}" loading="eager" decoding="async" fetchpriority="high" style="max-width:100%;height:auto;border-radius:12px"></figure>'
             lp = seg.find('</p>', seg.find('class="lead"')) if 'class="lead"' in seg else -1
             new_seg = seg[:lp + 4] + ins + seg[lp + 4:] if lp > -1 else re.sub(r'(</h1>)', r'\1' + ins, seg, count=1)
