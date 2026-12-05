@@ -33,5 +33,6 @@
     "contact/**",
     "404.html"
   ],
-  "notes": "서울라이프치과의원(시흥치과). 접두어↔키워드와 사이트별 금지는 sources-01 GUIDE.md 사이트 절. siheung-endo 는 원문 등록 전 금지"
+  "notes": "서울라이프치과의원(시흥치과). 접두어↔키워드와 사이트별 금지는 sources-01 GUIDE.md 사이트 절. siheung-endo 는 원문 등록 전 금지",
+  "home_v2": true
 }
