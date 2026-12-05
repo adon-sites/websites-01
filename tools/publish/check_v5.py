@@ -54,6 +54,8 @@ def main():
     heads = [s['heading'] for s in doc['sections']]
     if len(set(heads)) != len(heads): F.append('소제목 중복')
     bodytxt = raw.split('\n---\n', 1)[1] if '\n---\n' in raw else ''
+    # 머리말(---) 바로 다음 본문은 '## ' 소제목으로 시작해야 한다. 소제목 앞에 문단이 있으면 그 사이트 빌드가 통째로 멈춘다(2026-12-06 jhcommunication06 사례).
+    if bodytxt.strip() and not bodytxt.lstrip('\n').startswith('## '): F.append("머리말 다음 첫 줄이 '## ' 소제목이 아님(소제목 앞 문단은 intro 로 옮기거나 첫 소제목 아래로)")
     if re.search(r'https?://|<[a-zA-Z/][^>]*>|!\[', bodytxt): F.append('본문에 링크·HTML·이미지 표기가 있음')
     if re.search(r'^\s*[-*]\s', bodytxt, re.M): W.append('목록(-, *) 표기는 문단으로 합쳐져 보입니다 — 문장이나 표로 쓰세요')
     if kw:
