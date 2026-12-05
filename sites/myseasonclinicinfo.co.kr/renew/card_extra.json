@@ -16,7 +16,7 @@
  "css": ".cp-ask{margin:34px 0 26px}.cp-ask h2{display:block!important;font-size:1.35rem;margin:0 0 14px}.cp-ask ul{list-style:none;margin:0;padding:10px 24px;background:#fff;border:1px solid var(--line,#e6ddd1);border-top:3px solid var(--brand);border-radius:10px}.cp-ask li{position:relative;padding:13px 0 13px 1.7em;border-bottom:1px dashed var(--line,#e6ddd1);color:var(--ink)}.cp-ask li:last-child{border-bottom:0}.cp-ask li:before{content:\"✓\";position:absolute;left:0;color:var(--brand);font-weight:800}section.faq details{border-bottom:1px solid var(--line,#e6ddd1);padding:14px 4px}section.faq summary{cursor:pointer;font-weight:700;list-style:none}section.faq summary span{float:right;color:var(--brand)}section.faq details p{margin:10px 0 0}main.journal-article{margin-left:auto!important;margin-right:auto!important}.enrich-title{display:none!important}.hubp ul.cp-check,.hubp ul.cp-check li,.cp-ask ul,.cp-ask li{list-style:none!important}.hubp h2,.cp-ask h2,.cp-end h2,section.faq h2{font-weight:700!important}.hubp .cp-toc a{color:inherit!important;text-decoration:none!important}.hubp .cp-toc a:hover{color:var(--brand)!important}",
  "ask": {
   "/journal/filler-consultation/": [
-   "상담 때 여쭤 보시면 좋습니다",
+   "상담 전에 확인해 두면 좋은 질문",
    [
     "제 고민이 볼륨 때문인지 처짐 때문인지",
     "어느 부위부터 하는 것이 좋은지",
@@ -26,7 +26,7 @@
    ]
   ],
   "/journal/filler-product-check/": [
-   "상담 때 여쭤 보시면 좋습니다",
+   "상담 전에 확인해 두면 좋은 질문",
    [
     "제 부위에 쓰는 제품의 정확한 이름",
     "그 제품을 고른 이유",
@@ -66,7 +66,7 @@
    ]
   ],
   "/journal/chin-filler/": [
-   "상담 때 여쭤 보시면 좋습니다",
+   "상담 전에 확인해 두면 좋은 질문",
    [
     "제 턱 고민이 필러로 다룰 수 있는 범위인지",
     "턱끝을 얼마나 바꾸는 것이 얼굴 길이에 맞는지",
