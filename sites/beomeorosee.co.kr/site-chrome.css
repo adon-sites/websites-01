@@ -31,3 +31,5 @@
  .sh-mobile-call a:last-child{border-right:0}
  body{padding-bottom:60px}
 }
+/* 바닥글 베이비핑크(사용자 2026-12-06 17:51 "바닥글 푸터 배경색 바꿔") */
+.sh-footer{background:#fde4ec!important;color:#6b4a57!important;border-top:1px solid #f4cfdb}.sh-footer h2{color:#b92f64!important}.sh-footer a{color:#b92f64!important}.sh-disclaimer{border-top-color:#f1c7d5!important;color:#8a6976!important}
