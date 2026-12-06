@@ -2,51 +2,54 @@
  "logo": null,
  "brand": "#b92f64",
  "deep": "#4a0f27",
- "accent": "#ffe8f1",
+ "accent": "#b92f64",
  "cards": [
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/thermage-photo.jpg",
    "badge": "써마지 FLX",
    "head": "범어로제피부과",
-   "name": "cardv4-1",
+   "name": "cardv4p-1",
    "logo_pos": "tl"
   },
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/thermage-tips-photo.jpg",
    "badge": "피부 두께별 계획",
    "head": "팁 · 샷 수",
-   "name": "cardv4-2",
+   "name": "cardv4p-2",
    "logo_pos": "tl"
   },
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/thermage-consult-photo.jpg",
    "badge": "표면 탄력 · 깊은 처짐",
    "head": "울쎄라 병행",
-   "name": "cardv4-3",
+   "name": "cardv4p-3",
    "logo_pos": "tl"
   },
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/thermage-pain-photo.jpg",
    "badge": "마취 크림 · 강도 조절",
    "head": "통증과 마취",
-   "name": "cardv4-4",
+   "name": "cardv4p-4",
    "logo_pos": "tl"
   },
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/thermage-care-photo.jpg",
    "badge": "보습 · 자외선 차단",
    "head": "회복과 관리",
-   "name": "cardv4-5",
+   "name": "cardv4p-5",
    "logo_pos": "tl"
   },
   {
    "photo": "/home/claude/scratch/cvg_beomeoroseeskininfo.co.kr/site/dist/images/home/hours-photo.jpg",
    "badge": "KB손해보험 대구빌딩 16층",
    "head": "진료시간 안내",
-   "name": "cardv4-6",
+   "name": "cardv4p-6",
    "logo_pos": "tl"
   }
  ],
  "logo_box": true,
- "_note": "로고 없음(사용자 12-01 21:28 \"나의계절하고 범어로제는 로고 빼자\")"
+ "_note": "로고 없음(사용자 12-01 21:28 \"나의계절하고 범어로제는 로고 빼자\")",
+ "light_grad": "#fde4ec",
+ "bright": 0.97,
+ "_note2": "베이비핑크 톤(사용자 2026-12-06 12:56): 밝은 그라데이션 #fde4ec · 제목 #b92f64"
 }
