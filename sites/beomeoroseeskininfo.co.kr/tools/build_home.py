@@ -98,7 +98,7 @@ def render(root):
         logo_html = f'<img src="{logo["src"]}" width="{logo["width"]}" height="{logo["height"]}" alt="{E(brand)}">'
     header = (f'<body class="home-layout"><a class="skip" href="#content">본문 바로가기</a>'
               f'<div class="utility"><div class="wrap"><span>{E(H["utility"])}</span><a href="tel:{H["tel_href"]}">{E(H["tel"])}</a></div></div>'
-              f'<header class="header"><div class="wrap"><a class="brand" href="/" aria-label="{E(kw)} 홈"><img src="/images/logo-trim.png" width="494" height="212" alt="범어로제피부과의원" style="height:46px;width:auto;vertical-align:middle;margin-right:10px"><span class="site-keyword">{E(kw)}</span></a>'
+              f'<header class="header"><div class="wrap"><a class="brand" href="/" aria-label="{E(kw)} 홈"><img src="/images/logo-br.png" width="577" height="126" alt="범어로제피부과의원" style="height:clamp(26px,7vw,38px);width:auto;max-width:none;vertical-align:middle;margin-right:10px"><span class="site-keyword">{E(kw)}</span></a>'
               f'<nav class="homepage-keyword" aria-label="키워드"><a href="#">{E(kw)}</a></nav></div></header><main id="content">')
     cards = ''
     for i, c in enumerate(H['cards'], 1):
