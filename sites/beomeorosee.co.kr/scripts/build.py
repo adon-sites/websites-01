@@ -17,7 +17,7 @@ def chrome_html():
     H = HOME; kw, brand = H['keyword'], H['brand']; logo = H['logo']
     head_css = '<link rel="stylesheet" href="/site-chrome.css">'
     header = (f'{CS}'
-              f'<header class="sh-header"><div class="sh-wrap"><a class="sh-brand" href="/" aria-label="{E(kw)} 홈"><img style="width:auto;height:42px" src="/images/logo-trim.png" alt="{E(brand)}" decoding="async"><span class="sh-keyword">{E(kw)}</span></a>'
+              f'<header class="sh-header"><div class="sh-wrap"><a class="sh-brand" href="/" aria-label="{E(kw)} 홈"><img style="width:auto;max-width:none;height:clamp(27px,7vw,48px)" src="/images/logo-br.png" width="577" height="126" alt="{E(brand)}" decoding="async"><span class="sh-keyword">{E(kw)}</span></a>'
               f'<a class="sh-official" href="/">{E(H.get("right_label", kw))}</a></div></header>{CE}')
     f = H['footer']
     footer = (f'{FS}<footer class="sh-footer"><div class="sh-wrap"><div class="sh-footer-top"><div><h2>{E(brand)}</h2>' + ''.join(f'<p>{E(p)}</p>' for p in f['lines']) +
