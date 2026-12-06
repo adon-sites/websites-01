@@ -33,3 +33,5 @@
 }
 /* 바닥글 베이비핑크(사용자 2026-12-06 17:51 "바닥글 푸터 배경색 바꿔") */
 .sh-footer{background:#fde4ec!important;color:#6b4a57!important;border-top:1px solid #f4cfdb}.sh-footer h2{color:#b92f64!important}.sh-footer a{color:#b92f64!important}.sh-disclaimer{border-top-color:#f1c7d5!important;color:#8a6976!important}
+/* sh-mobile-call 분홍(사용자 2026-12-07 02:38 "바닥쪽 베이비핑크로 다") */
+@media(max-width:800px){.sh-mobile-call{background:#fde4ec!important;border-top:1px solid #f4cfdb}.sh-mobile-call a{color:#b92f64!important;border-right-color:#f1c7d5!important}}
