@@ -3,7 +3,7 @@
 ① 홈 카드 6쪽(홈 ItemList 주소): 카드 글(article.hubp) 아래의 개편 전 내용(머리 줄·소개 문단·큰 사진·'안내 글' 목록·옛 오시는 길 안내)을 지운다.
    폭은 대구피부과와 같게(흰 상자 1200), 맨 위 그림 740, 바탕 연분홍.
    관련 자료 = 자기를 뺀 나머지 카드 5장(카드 순서·카드 제목 그대로, runbook 37), 질문 구역(Q./답)으로 FAQPage 구조화 데이터(사용자 03:03 "다 고치자").
-② 전 쪽: 머리말 로고와 키워드를 가로 한 줄로, 바닥글·아래 고정 메뉴를 베이비핑크로(#fde4ec · 글자 #6b4a57 · 링크 #b92f64).
+② 전 쪽: 아래 고정 띠(전화 상담·오시는 길·맨 위로) 삭제, 머리말 로고와 키워드를 가로 한 줄로, 바닥글·아래 고정 메뉴를 베이비핑크로(#fde4ec · 글자 #6b4a57 · 링크 #b92f64).
 글(/journal/)·목록의 본문과 주소는 건드리지 않는다."""
 import json, re
 from pathlib import Path
@@ -19,10 +19,10 @@ ALL = ('<style id="pink-chrome">'
        '.quick-links{background:#fde4ec!important;box-shadow:0 10px 30px rgba(185,47,100,.18)!important}.quick-links a{color:#b92f64!important;border-color:#f1c7d5!important}'
        '.mobile-call{background:#fde4ec!important;border-top:1px solid #f4cfdb}.mobile-call a{color:#b92f64!important;border-color:#f1c7d5!important}'
        '</style>')
-CARD = ('<style id="like-clinic">body{background:#fdf8fa}main.article.hub-page{max-width:none!important;margin:0!important;padding:0!important;background:transparent!important}'
+CARD = ('<style id="like-clinic">body{background:#fdf8fa}main.article{max-width:none!important;margin:0!important;padding:0!important;background:transparent!important}'
         '.hubp{--bg:#fdf8fa;--tint:#fbf4f7;--line:#ead9e0;--brand-soft:#f6e3ea}'
         '.hubp-fig{max-width:740px;margin-left:auto!important;margin-right:auto!important}'
-        'main.article.hub-page>.meta-backlink{max-width:1200px;margin:0 auto;padding:0 40px 28px;text-align:center;font-size:.9rem}'
+        'main.article>.meta-backlink{max-width:1200px;margin:0 auto;padding:0 40px 28px;text-align:center;font-size:.9rem}'
         '.site-footer{margin-top:0!important}</style>')
 LD = re.compile(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', re.S)
 cards = []; names = []
@@ -60,5 +60,6 @@ na = 0
 for p in out.rglob('*.html'):
     s = p.read_text(encoding='utf-8', errors='replace')
     if 'id="pink-chrome"' in s or '</head>' not in s: continue
+    s = re.sub(r'<nav class="quick-links".*?</nav>', '', s, flags=re.S)   # 아래 띠(전화 상담·오시는 길·맨 위로) 삭제 — 사용자 2026-12-07 11:54
     p.write_text(s.replace('</head>', ALL + '</head>', 1), encoding='utf-8'); na += 1
 print(f'[{sj["domain"]}] like_clinic: 카드 쪽 옛 내용 삭제·폭 {nc}쪽 · 머리말 가로·바닥 분홍 {na}쪽')
