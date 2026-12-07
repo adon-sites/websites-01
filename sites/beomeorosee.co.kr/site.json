@@ -9,7 +9,7 @@
   "worker": "static-host-01",
   "sources": "sources-01/beomeorosee.co.kr",
   "migrated_at": "2026-10-28",
-  "build": "python3 scripts/build.py",
+  "build": "python3 scripts/build.py && python3 scripts/cards_only.py",
   "dist": "docs",
   "dist_committed": true,
   "publish": "python3 -I tools/wp_static_site.py publish <slug>",
