@@ -176,3 +176,7 @@ if bz.exists():
         s = s.replace('</head>', BCSS + '</head>', 1); p.write_text(s, encoding='utf-8'); nb += 1
     print(f'[{sj["domain"]}] renew: 보강 — 홈 요약·섹션, 카드 쪽 {nb}쪽')
 print(f'[{sj["domain"]}] renew: 홈 본문·카드 페이지 {n}쪽 다시 입힘')
+
+# 홈·카드 6쪽 정리(순번·제목·개편 전 글 삭제·겹치는 그림) — renew/tidy.py
+import runpy as _rp
+_rp.run_path(str(R/"tidy.py"))["run"](out)
