@@ -280,3 +280,7 @@ table.cost th { background: var(--tint); font-weight: 700; color: var(--brand-de
 .wrap.detail-strip { max-width: 860px; padding: 0; }
 
 :root{--brand:#8a5a2b;--brand-deep:#4a2f14;--brand-soft:#f6ede3;--tint:#fbf7f2;--line:#e9dccb;--accent:#c9a27a;}
+
+/* 글 목록: 아이콘 상자를 빼고 글만 보이게 (2026-12-10 사용자 지시) */
+.post-item:has(> a > .card-art) { grid-template-columns: 1fr; }
+.post-item > a:has(> .card-art) { display: none; }

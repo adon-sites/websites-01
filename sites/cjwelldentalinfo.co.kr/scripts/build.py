@@ -147,13 +147,13 @@ YEAR = datetime.datetime.now(datetime.timezone.utc).year
 FOOTER = (f'<footer class="site-footer"><div class="footer-inner"><div><p class="footer-brand">청주웰치과의원</p><p>{CLINIC["address"]}</p><p>대표자 <!-- -->{CLINIC["representative"]}<!-- --> · 사업자등록번호 <!-- -->{CLINIC["businessNumber"]}</p><p>대표전화 <a href="{CLINIC["phoneHref"]}">{CLINIC["phone"]}</a></p></div>'
           f'<div class="footer-links"><a href="/about">병원 소개</a><a href="/blog">블로그</a><a href="/visit">진료시간·오시는 길</a><a href="{CLINIC["homepage"]}" target="_blank" rel="noopener noreferrer">기존 홈페이지 ↗</a></div>'
           f'<p class="medical-note">이 안내는 일반적인 치과 정보를 제공합니다. 치료의 적용 여부와 과정은 진찰 결과 및 개인 상태에 따라 달라질 수 있습니다.</p><p class="copyright">© <!-- -->{YEAR}<!-- --> <!-- -->{SITE_NAME}<!-- --> · <!-- -->{CLINIC["name"]}</p></div></footer>')
-CONTACT_BOX = (f'<section class="contact-box"><div><p class="eyebrow">CONTACT WELL</p><h2>궁금한 점은 편하게 문의하세요.</h2><p>증상과 진료 일정을 확인하고 방문을 준비할 수 있습니다.</p><div class="inline-links contact-social"><a href="{CLINIC["kakao"]}" target="_blank" rel="noopener noreferrer"><img src="{E(KAKAO_ICON)}" alt="카카오톡 채널" width="22" height="22"/>카카오톡 상담 ↗</a><a href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도 ↗</a></div></div>'
+CONTACT_BOX = (f'<section class="contact-box"><div><p class="eyebrow">CONTACT WELL</p><h2>궁금한 점은 편하게 문의하시면 됩니다.</h2><p>증상과 진료 일정을 확인하고 방문을 준비할 수 있습니다.</p><div class="inline-links contact-social"><a href="{CLINIC["kakao"]}" target="_blank" rel="noopener noreferrer"><img src="{E(KAKAO_ICON)}" alt="카카오톡 채널" width="22" height="22"/>카카오톡 상담 ↗</a><a href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도 ↗</a></div></div>'
                f'<a class="button" href="{CLINIC["phoneHref"]}">전화 상담 <span>{CLINIC["phone"]}</span></a></section>')
 HOME_LINK = f'<p data-carousel-home-link="true" style="margin-top:32px;padding-top:20px;border-top:1px solid #dce4e8"><a href="{C["backlinkOrigin"]}" style="text-decoration:underline;text-underline-offset:3px;font-weight:600">{C["backlinkLabel"]}</a></p>'
 def breadcrumb(label, parent=None):
     p = f'<a href="{parent[1]}">{parent[0]}</a><span>/</span>' if parent else ''
     return f'<nav class="breadcrumb" aria-label="현재 위치"><a href="/">홈</a><span>/</span>{p}<span aria-current="page">{E(label)}</span></nav>'
-HOURS_HTML = '<div class="hours"><p class="holiday-note">공휴일에도 진료합니다.</p>' + ''.join(f'<div class="hours-row"><span>{d}</span><strong>{t}</strong>' + (f'<small>{n}</small>' if n else '') + '</div>' for d, t, n in HOURS) + '<dl class="break-times">' + ''.join(f'<div><dt>{d}</dt><dd>{t}</dd></div>' for d, t in BREAKS) + '</dl><p>공휴일의 상세 진료시간과 의료진별 일정, 접수 마감시간은 방문 전에 전화로 확인해 주세요.</p></div>'
+HOURS_HTML = '<div class="hours"><p class="holiday-note">공휴일에도 진료합니다.</p>' + ''.join(f'<div class="hours-row"><span>{d}</span><strong>{t}</strong>' + (f'<small>{n}</small>' if n else '') + '</div>' for d, t, n in HOURS) + '<dl class="break-times">' + ''.join(f'<div><dt>{d}</dt><dd>{t}</dd></div>' for d, t in BREAKS) + '</dl><p>공휴일의 상세 진료시간과 의료진별 일정, 접수 마감시간은 방문 전에 전화로 확인하시면 정확합니다.</p></div>'
 
 ROBOTS = 'index, follow, max-image-preview:large' if LIVE else 'noindex, nofollow'
 ICONS = '<link rel="icon" href="/favicon.svg?v=well-symbol-1" type="image/svg+xml" sizes="any"/><link rel="icon" href="/images/cheongju-well-favicon-32.png" type="image/png" sizes="32x32"/><link rel="icon" href="/images/cheongju-well-favicon-192.png" type="image/png" sizes="192x192"/>'
@@ -235,7 +235,7 @@ def post_page(a):
 
 # ---------- 블로그 목록 (lib/blog-view.ts + app/blog/page.tsx) ----------
 BLOG_TOPICS = [{'slug': 'about', 'name': '병원 소개'}] + [{'slug': t['slug'], 'name': t['name']} for t in TREATMENTS]
-ABOUT_FIRST = '치아와 잇몸, 교합은 서로 연결되어 있습니다. 청주웰치과는 구강악안면외과, 치과교정과, 치과보철과, 치주과 등 각 진료 분야의 의료진과 상담할 수 있도록 진료를 안내합니다. 검사 결과를 바탕으로 필요한 치료를 이해하고 선택할 수 있도록, 치료 목적과 과정, 이후 관리에 대해 물어보세요.'
+ABOUT_FIRST = '치아와 잇몸, 교합은 서로 연결되어 있습니다. 청주웰치과는 구강악안면외과, 치과교정과, 치과보철과, 치주과 등 각 진료 분야의 의료진과 상담할 수 있도록 진료를 안내합니다. 검사 결과를 바탕으로 필요한 치료를 이해하고 선택할 수 있도록, 치료 목적과 과정, 이후 관리에 대해 물어보시면 됩니다.'
 INITIAL = []
 for c in CARDS:
     t = next((x for x in TREATMENTS if '/treatments/' + x['slug'] == c['url']), None)
@@ -362,23 +362,23 @@ def home_page():
 def about_page():
     body = '<main id="main" class="detail-main">' + breadcrumb('웰치과 소개') + f'<header class="detail-header"><p class="eyebrow">ABOUT WELL</p><h1>{ABOUT_TITLE}</h1><p>진료를 이해하는 상담부터 치료 후 관리까지.<br/>청주웰치과의 의료진과 공간을 만나보세요.</p></header>'
     body += '<img class="wide-photo" src="/images/lobby.jpg" width="1600" height="1067" alt="청주웰치과의 접수와 대기 공간"/>'
-    body += '<section class="about-statement"><p class="eyebrow">OUR APPROACH</p><h2>분과별 의료진이<br/>구강 상태를 함께 살펴봅니다.</h2><div><p>치아와 잇몸, 교합은 서로 연결되어 있습니다. 청주웰치과는 구강악안면외과, 치과교정과, 치과보철과, 치주과 등 각 진료 분야의 의료진과 상담할 수 있도록 진료를 안내합니다.</p><p>검사 결과를 바탕으로 필요한 치료를 이해하고 선택할 수 있도록, 치료 목적과 과정, 이후 관리에 대해 물어보세요. 적용 방법과 치료 기간은 개인의 구강 상태에 따라 달라집니다.</p></div></section>'
+    body += '<section class="about-statement"><p class="eyebrow">OUR APPROACH</p><h2>분과별 의료진이<br/>구강 상태를 함께 살펴봅니다.</h2><div><p>치아와 잇몸, 교합은 서로 연결되어 있습니다. 청주웰치과는 구강악안면외과, 치과교정과, 치과보철과, 치주과 등 각 진료 분야의 의료진과 상담할 수 있도록 진료를 안내합니다.</p><p>검사 결과를 바탕으로 필요한 치료를 이해하고 선택할 수 있도록, 치료 목적과 과정, 이후 관리에 대해 물어보시면 됩니다. 적용 방법과 치료 기간은 개인의 구강 상태에 따라 달라집니다.</p></div></section>'
     body += '<section class="doctors-section"><p class="eyebrow">OUR DOCTORS</p><h2>의료진 안내</h2><p class="subtle">공식 홈페이지 의료진 소개 기준이며 진료 일정은 방문 전 확인해 주세요.</p><div class="doctors-grid">' + ''.join(f'<div class="doctor-name"><p>{n}<span>{r}</span></p><small>{s}</small></div>' for n, r, s in DOCTORS) + f'</div><a class="text-link" href="{CLINIC["homepage"]}doctors/" target="_blank" rel="noopener noreferrer">공식 홈페이지에서 의료진 자세히 보기 ↗</a></section>'
     body += CONTACT_BOX + HOME_LINK + '</main>'
     meta = head_meta(ABOUT_TITLE + ' | 의료진과 진료 공간', '청주웰치과의 분과별 의료진, 진료 공간과 상담 안내를 확인하세요.', '/about', '/images/clinic.jpg', '청주웰치과 병원 소개 안내 이미지')
     return page(meta, body, preloads=preload('/images/lobby.jpg'))
 
 def visit_page():
-    body = '<main id="main" class="detail-main">' + breadcrumb('오시는 길') + '<header class="detail-header"><p class="eyebrow">VISIT WELL</p><h1>청주웰치과 오시는 길</h1><p>방문하실 일정과 진료 내용을 미리 확인해 주세요.</p></header><div class="visit-grid"><div class="visit-info"><h2>주소</h2>'
-    body += f'<p>{CLINIC["address"]}</p><a class="button" href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도에서 길찾기 ↗</a><h2>전화 상담</h2><a class="phone-large" href="{CLINIC["phoneHref"]}">043.238.9201</a><h2>주차 안내</h2><p>건물 지하 주차장을 이용할 수 있습니다.<br/>접수 시 차량 등록과 주차 지원을 확인해 주세요.</p><div class="inline-links"><a href="{CLINIC["kakao"]}" target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a><a href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도 ↗</a></div></div>'
-    body += '<section class="visit-times"><h2>진료시간</h2>' + HOURS_HTML + f'<p class="source-note">병원에서 확인한 진료시간입니다.<br/>공휴일 방문 시간과 진료과별 접수 마감은 전화로 확인해 주세요.</p><img src="{REP_IMAGE["src"]}" width="{REP_IMAGE["width"]}" height="{REP_IMAGE["height"]}" alt="{E(REP_IMAGE["alt"])}" loading="lazy"/></section></div></main>'
+    body = '<main id="main" class="detail-main">' + breadcrumb('오시는 길') + '<header class="detail-header"><p class="eyebrow">VISIT WELL</p><h1>청주웰치과 오시는 길</h1><p>방문하실 일정과 진료 내용을 미리 확인하시면 됩니다.</p></header><div class="visit-grid"><div class="visit-info"><h2>주소</h2>'
+    body += f'<p>{CLINIC["address"]}</p><a class="button" href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도에서 길찾기 ↗</a><h2>전화 상담</h2><a class="phone-large" href="{CLINIC["phoneHref"]}">043.238.9201</a><h2>주차 안내</h2><p>건물 지하 주차장을 이용할 수 있습니다.<br/>접수 시 차량 등록과 주차 지원을 확인하시면 됩니다.</p><div class="inline-links"><a href="{CLINIC["kakao"]}" target="_blank" rel="noopener noreferrer">카카오톡 상담 ↗</a><a href="{CLINIC["naverPlace"]}" target="_blank" rel="noopener noreferrer">네이버지도 ↗</a></div></div>'
+    body += '<section class="visit-times"><h2>진료시간</h2>' + HOURS_HTML + f'<p class="source-note">병원에서 확인한 진료시간입니다.<br/>공휴일 방문 시간과 진료과별 접수 마감은 전화로 확인하시면 정확합니다.</p><img src="{REP_IMAGE["src"]}" width="{REP_IMAGE["width"]}" height="{REP_IMAGE["height"]}" alt="{E(REP_IMAGE["alt"])}" loading="lazy"/></section></div></main>'
     meta = head_meta('청주웰치과 오시는 길 | 진료시간·전화·주차 안내', '청주웰치과 주소와 진료시간, 전화 상담 및 주차 안내입니다. 청주시 흥덕구 2순환로 1120 승리빌딩 3~5층.', '/visit', REP_IMAGE['src'], REP_IMAGE['alt'])
     return page(meta, body)
 
 def not_found_page():
     # layout 의 기본 메타(title·description·icons·robots)만 있고 canonical/og 는 없다. Next 는 404 에 robots noindex 를 추가한다.
     meta = f'<meta name="robots" content="noindex"/><title>{E(C["homeTitle"])}</title><meta name="description" content="{E(C["description"])}"/><meta name="application-name" content="{SITE_NAME}"/><meta name="robots" content="{"index, follow" if LIVE else "noindex, nofollow"}"/>{ICONS}{VERIFICATION_META}'
-    body = '<main id="main" class="detail-main"><div class="empty-articles"><p class="eyebrow">404</p><h1>요청한 페이지를 찾을 수 없습니다.</h1><p>주소를 확인하거나 진료 안내에서 필요한 내용을 찾아보세요.</p><a class="button" href="/">홈으로 돌아가기</a></div></main>'
+    body = '<main id="main" class="detail-main"><div class="empty-articles"><p class="eyebrow">404</p><h1>요청한 페이지를 찾을 수 없습니다.</h1><p>주소를 확인하거나 진료 안내에서 필요한 내용을 찾아보시면 됩니다.</p><a class="button" href="/">홈으로 돌아가기</a></div></main>'
     return page(meta, body)
 
 # ---------- 출력 ----------

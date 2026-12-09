@@ -358,12 +358,12 @@ def treatment_page(t):
         body += '<section id="guide-questions" aria-labelledby="guide-questions-heading"><h2 id="guide-questions-heading">자주 묻는 질문</h2>'
         body += ''.join(f'<div><h3>{E(q)}</h3><p>{E(a)}</p></div>' for q, a in overview['questions']) + '</section>'
         body += core_reading
-    body += f'<h2 id="risks">위험과 주의사항</h2><p>{E(g["risks"])}</p><p class="muted">국내 사용 제품과 허가사항, 개인별 적용 여부는 진료 시 확인하세요. 해외 자료는 일반적인 안전정보 참고용입니다.</p>'
-    body += f'<h2>상담 전 메모해 주세요</h2><ul><li>{E(t["focus"])}</li><li>기존 시술의 제품명과 날짜, 복용 중인 약</li><li>원하는 변화, 중요한 일정, 감수할 수 있는 회복 범위</li></ul>'
+    body += f'<h2 id="risks">위험과 주의사항</h2><p>{E(g["risks"])}</p><p class="muted">국내 사용 제품과 허가사항, 개인별 적용 여부는 진료 시 확인하시면 됩니다. 해외 자료는 일반적인 안전정보 참고용입니다.</p>'
+    body += f'<h2>상담 전 메모하시면 됩니다</h2><ul><li>{E(t["focus"])}</li><li>기존 시술의 제품명과 날짜, 복용 중인 약</li><li>원하는 변화, 중요한 일정, 감수할 수 있는 회복 범위</li></ul>'
     if related:
         body += '<h2>함께 읽는 피부 이야기</h2>'
         body += (f'<details><summary>{E(t["keyword"])}<!-- --> 공개 글 전체 목록 (<!-- -->{len(related)}<!-- -->편)</summary>{all_reading}</details>' if path else all_reading)
-    body += '<h2' + (' id="clinic-visit"' if overview else '') + '>부산 아트의원 상담 안내</h2><p>부산 부산진구 가야대로 784 A플러스메디컬빌딩 2층. 현재 취급 제품과 상담 가능 여부는 방문 전에 확인해 주세요.</p>'
+    body += '<h2' + (' id="clinic-visit"' if overview else '') + '>부산 아트의원 상담 안내</h2><p>부산 부산진구 가야대로 784 A플러스메디컬빌딩 2층. 현재 취급 제품과 상담 가능 여부는 방문 전에 확인하시면 됩니다.</p>'
     if overview: body += f'<p>{E(overview["visitNote"])}</p><p><a class="text-link" href="/contact">아트의원 진료시간·서면 위치·방문 연락처 확인</a></p>'
     body += '<a class="button" href="tel:0517173717">051-717-3717 전화 상담</a><div class="related">' + ''.join(f'<a href="/treatments/{x["slug"]}">{E(x["keyword"])}</a>' for x in TREATMENTS if x['slug'] != slug) + '</div>'
     body += f'<div class="notice"><p>일반적인 상담 준비 정보이며 개인별 진단이나 시술 권고를 대신하지 않습니다. 효과와 회복, 부작용에는 개인차가 있습니다.</p><p>참고: <a class="text-link" href="{E(g["source"])}" target="_blank" rel="noreferrer">{E(g["sourceName"])}</a></p></div>'
@@ -429,14 +429,14 @@ def about_page():
     body += f'<img src="{ci["src"]}" alt="아트의원 대기 공간" width="{ci["width"]}" height="{ci["height"]}" class="full-image" decoding="async"/>'
     body += f'<img src="{ri["src"]}" alt="{E(ri["alt"])}" width="{ri["width"]}" height="{ri["height"]}" class="full-image" loading="lazy" decoding="async"/>'
     body += f'<img src="{ti["src"]}" alt="{E(ti["alt"])}" width="{ti["width"]}" height="{ti["height"]}" class="full-image" loading="lazy" decoding="async"/>'
-    body += '<h2>상담 전 필요한 정보를 살펴보세요</h2><p>이 사이트는 보톡스, 필러, 실리프팅, 쥬베룩 등 시술 상담을 준비할 때 참고할 내용을 정리합니다. 현재 피부 상태와 기존 시술 이력에 따라 적용 여부와 계획은 달라질 수 있습니다.</p><p>의료진 정보와 병원의 상세 프로그램은 기존 홈페이지에서 확인하실 수 있습니다. 사진은 병원에서 제공한 자료이며 현재 공간 배치와 다를 수 있습니다.</p><a class="text-link" href="http://www.artvs.co.kr/" target="_blank" rel="noreferrer">아트의원 기존 홈페이지 ↗</a><div class="related"><a href="/contact">진료시간과 오시는 길</a><a href="/#treatments">시술별 안내</a></div></main>'
+    body += '<h2>상담 전 필요한 정보를 살펴보시면 됩니다</h2><p>이 사이트는 보톡스, 필러, 실리프팅, 쥬베룩 등 시술 상담을 준비할 때 참고할 내용을 정리합니다. 현재 피부 상태와 기존 시술 이력에 따라 적용 여부와 계획은 달라질 수 있습니다.</p><p>의료진 정보와 병원의 상세 프로그램은 기존 홈페이지에서 확인하실 수 있습니다. 사진은 병원에서 제공한 자료이며 현재 공간 배치와 다를 수 있습니다.</p><a class="text-link" href="http://www.artvs.co.kr/" target="_blank" rel="noreferrer">아트의원 기존 홈페이지 ↗</a><div class="related"><a href="/contact">진료시간과 오시는 길</a><a href="/#treatments">시술별 안내</a></div></main>'
     d = '부산 서면 아트의원의 위치와 병원 공간을 확인하세요.'
     return page('', head_meta('병원 소개와 공간 안내 | ' + SITE_NAME, '부산 아트의원 소개와 공간 안내', d, '/about', ri), body, preloads=[(ci['src'], None)])
 
 def contact_page():
     di = S['directionsImage']
-    body = '<main class="article"><p class="eyebrow">VISIT ART</p><h1>진료시간과 오시는 길</h1><h2>부산 아트의원</h2><p>부산 부산진구 가야대로 784<br/>A플러스메디컬빌딩 2층</p><p>부산 서면 롯데백화점 정문 옆에 위치합니다. 주차 방법과 진료 가능 여부는 방문 전에 전화로 확인해 주세요.</p><a class="button" href="tel:0517173717">051-717-3717 전화 상담</a><h2>진료시간 안내</h2><dl class="hours"><dt>월요일 · 수요일</dt><dd>10:00–19:00</dd><dt>화요일 · 금요일</dt><dd>10:00–21:00</dd><dt>토요일</dt><dd>10:00–14:00 · 점심시간 없음</dd><dt>목요일 · 일요일 · 공휴일</dt><dd>휴진</dd></dl><p class="muted">기존 공식 홈페이지 안내 기준입니다. 임시 휴진 등 일정 변경은 병원에 확인해 주세요.</p><a class="text-link" href="https://map.naver.com/p/search/부산%20아트의원" target="_blank" rel="noreferrer">네이버 지도에서 위치 확인 ↗</a>'
-    body += f'<img src="{di["src"]}" alt="{E(di["alt"])}" width="{di["width"]}" height="{di["height"]}" class="full-image" loading="lazy" decoding="async"/><p class="muted">지도는 기존 홈페이지 자료입니다. 현재 길찾기는 위 네이버 지도 링크를 이용해 주세요.</p></main>'
+    body = '<main class="article"><p class="eyebrow">VISIT ART</p><h1>진료시간과 오시는 길</h1><h2>부산 아트의원</h2><p>부산 부산진구 가야대로 784<br/>A플러스메디컬빌딩 2층</p><p>부산 서면 롯데백화점 정문 옆에 위치합니다. 주차 방법과 진료 가능 여부는 방문 전에 전화로 확인하시면 됩니다.</p><a class="button" href="tel:0517173717">051-717-3717 전화 상담</a><h2>진료시간 안내</h2><dl class="hours"><dt>월요일 · 수요일</dt><dd>10:00–19:00</dd><dt>화요일 · 금요일</dt><dd>10:00–21:00</dd><dt>토요일</dt><dd>10:00–14:00 · 점심시간 없음</dd><dt>목요일 · 일요일 · 공휴일</dt><dd>휴진</dd></dl><p class="muted">기존 공식 홈페이지 안내 기준입니다. 임시 휴진 등 일정 변경은 병원에 확인하시면 정확합니다.</p><a class="text-link" href="https://map.naver.com/p/search/부산%20아트의원" target="_blank" rel="noreferrer">네이버 지도에서 위치 확인 ↗</a>'
+    body += f'<img src="{di["src"]}" alt="{E(di["alt"])}" width="{di["width"]}" height="{di["height"]}" class="full-image" loading="lazy" decoding="async"/><p class="muted">지도는 기존 홈페이지 자료입니다. 현재 길찾기는 위 네이버 지도 링크를 이용하시면 됩니다.</p></main>'
     d = '부산 부산진구 가야대로 784 A플러스메디컬빌딩 2층. 아트의원 전화 상담과 위치 안내.'
     return page('', head_meta('진료시간과 오시는 길 | ' + SITE_NAME, '부산 아트의원 진료시간과 오시는 길', d, '/contact', di), body)
 

@@ -289,3 +289,7 @@ html .sideq a { width: var(--sq); font-size: clamp(.6rem, calc(var(--sq)*.139), 
 }
 @media (min-width:1181px) and (max-width:1259px) { html #qm-side, html .sideq { display: none; } }
 /* /wide */
+
+/* 글 목록: 아이콘 상자를 빼고 글만 보이게 (2026-12-10 사용자 지시) */
+.post-item:has(> a > .card-art) { grid-template-columns: 1fr; }
+.post-item > a:has(> .card-art) { display: none; }
