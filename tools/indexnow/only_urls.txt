@@ -1,3 +1,1 @@
 # 골라 보내기 목록 — 이 파일에 주소가 있는 도메인은 사이트맵 전체 대신 이 주소만 IndexNow 로 보낸다. 보낸 뒤에는 주소 줄을 지운다(비어 있으면 사이트맵 전체).
-https://brandnewclinicinfo.co.kr/
-https://brandnewclinicinfo.co.kr/journal/sofwave-principle/
