@@ -1,17 +1,1 @@
 # 골라 보내기 목록 — 이 파일에 주소가 있는 도메인은 사이트맵 전체 대신 이 주소만 IndexNow 로 보낸다. 보낸 뒤에는 주소 줄을 지운다(비어 있으면 사이트맵 전체).
-https://cheongdamskin-info.com/blog/
-https://cheongdamskin-info.com/blog/page/2/
-https://seoul-life-info.com/blog/
-https://seoul-life-info.com/blog/page/2/
-https://ophthalmology-gjssg.co.kr/blog/
-https://ophthalmology-gjssg.co.kr/
-https://365ptro-dental.co.kr/blog/
-https://365ptro-dental.co.kr/
-https://dietinfo1.co.kr/blog/
-https://dietinfo1.co.kr/
-https://dietinfo1.co.kr/treatments/liposuction/
-https://dietinfo1.co.kr/treatments/baepagari/
-https://dietinfo1.co.kr/treatments/heopagori/
-https://dietinfo1.co.kr/treatments/lams/
-https://dietinfo1.co.kr/treatments/wegovy/
-https://dietinfo1.co.kr/treatments/visit-guide/
