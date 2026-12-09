@@ -1,7 +1,2 @@
 # 골라 보내기 목록 — 이 파일에 주소가 있는 도메인은 사이트맵 전체 대신 이 주소만 IndexNow 로 보낸다. 보낸 뒤에는 주소 줄을 지운다.
-# 2026-12-10 홈만 바뀐 3곳 다시 보내기(홈 1건만 보내면 422 가 나와 형식을 달리해 봄)
-https://brandnewclinicinfo.co.kr
-https://artvsinfo.co.kr/
-https://artvsinfo.co.kr/journal/busan-filler-01
-https://saeronidentalinfo.co.kr/
-https://saeronidentalinfo.co.kr/clinic/
+https://brandnewclinicinfo.co.kr/

@@ -11,6 +11,7 @@
 import json
 import re
 import sys
+import urllib.error
 import urllib.request
 
 ENDPOINT = "https://searchadvisor.naver.com/indexnow"
@@ -57,6 +58,14 @@ def key_file_ok(domain, key):
 
 
 def submit(domain, key, urls):
+    if len(urls) == 1:   # 주소가 1건이면 목록(POST)이 422 로 거절된다(2026-12-10 확인) → 한 건용 GET 으로 보낸다
+        import urllib.parse
+        q = urllib.parse.urlencode({"url": urls[0], "key": key, "keyLocation": f"https://{domain}/{key}.txt"})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(ENDPOINT + "?" + q, headers=UA), timeout=30) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
     body = json.dumps({
         "host": domain,
         "key": key,
