@@ -38,6 +38,17 @@ def sitemap_urls(domain):
     return [u for u in locs if not SKIP.search(u)]
 
 
+def only_urls(domain):
+    """tools/indexnow/only_urls.txt 에 이 도메인 주소가 있으면 그 주소만 보낸다(사이트맵 전체 대신). 없으면 None."""
+    from pathlib import Path
+    f = Path(__file__).resolve().parent / "only_urls.txt"
+    if not f.is_file():
+        return None
+    urls = [l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    mine = [u for u in urls if re.match(r"https?://" + re.escape(domain) + r"(/|$)", u)]
+    return mine or None
+
+
 def key_file_ok(domain, key):
     try:
         return fetch(f"https://{domain}/{key}.txt").strip() == key
@@ -75,7 +86,10 @@ def main():
         if not key_file_ok(domain, key):
             print(f"[{domain}] 키 파일 없음 또는 내용 불일치 → 건너뜀")
             continue
-        urls = sitemap_urls(domain)
+        only = only_urls(domain)
+        urls = only if only is not None else sitemap_urls(domain)
+        if only is not None:
+            print(f"[{domain}] 골라 보내기(tools/indexnow/only_urls.txt)")
         print(f"[{domain}] 통보 대상 {len(urls)}건")
         if dry:
             continue
