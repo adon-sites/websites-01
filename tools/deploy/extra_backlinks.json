@@ -221,6 +221,18 @@
    "include_new": true,
    "new_now": true,
    "note": "2026-12-09 19:58 사용자 \"넣어\"(규칙 47 물음에 답): 대구다이어트(대구365mc병원 dietinfo1.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). / 2026-12-09 21:16 사용자 지시로 링크 글자 대구다이어트 → 대구다이어트병원"
+  },
+  {
+   "keyword": "평택임플란트",
+   "url": "https://365ptro-dental.co.kr/",
+   "start": "2026-12-09",
+   "until": "2026-12-18",
+   "per_day": 300,
+   "queue_file": "backlink_queue_pyeongtaekimplant.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-09 22:09 사용자 \"백링크넣어\"(규칙 47 물음에 답): 평택임플란트(평택365래온치과 365ptro-dental.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠) + 새 글은 발행 때 바로."
   }
  ]
 }
