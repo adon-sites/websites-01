@@ -39,7 +39,11 @@ def put(slug, kw, url):
     t = p.read_text(encoding='utf-8')
     m = SEC.search(t) or SEC_OLD.search(t)
     if not m: return 'nosec'
-    if f'href="{url}"' in m.group(1) or f'href="{url.rstrip("/")}"' in m.group(1): return 'kept'
+    if f'href="{url}"' in m.group(1) or f'href="{url.rstrip("/")}"' in m.group(1):
+        # 이미 들어간 링크: 글자(키워드)가 바뀌었으면 글자만 새 키워드로 고친다(2026-12-09 대구다이어트 → 대구다이어트병원)
+        sec = re.sub(r'(<a href="' + re.escape(html.escape(url.rstrip('/'), quote=True)) + r'/?">)[^<]*(</a>)', lambda x: x.group(1) + html.escape(kw) + x.group(2), m.group(1))
+        if sec != m.group(1): p.write_text(t[:m.start(1)] + sec + t[m.end(1):], encoding='utf-8')
+        return 'kept'
     p.write_text(t[:m.end(1)] + li + t[m.end(1):], encoding='utf-8'); return 'added'
 
 
