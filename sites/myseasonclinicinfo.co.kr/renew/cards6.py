@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """renew/cards6.py — 빌드 맨 끝(site.json build)에서 실행. renew/cards6.json 대로 홈 카드 구역과 카드 6쪽만 고친다(2026-12-09 사용자 지시).
-- 홈: 카드 6장 제목을 새 이름으로, 카드 아래 설명 글 삭제, 카드 사진 alt, 카드 목록 구조화 데이터 이름, 관련 자료·부위 표의 카드 이름.
+- 홈: 카드 6장 제목을 새 이름으로, 카드 아래 설명 글·작은 병원명·더 읽기 삭제, 카드 사진 alt, 카드 목록 구조화 데이터 이름, 관련 자료·부위 표의 카드 이름.
 - 카드 쪽: 제목(h1·title·og)·설명(description)·위쪽 카드 6장 이름·본문(첫 문단~맺음 구역)·질문(Q1./A1., + 버튼 없음)·관련 자료를 새 주제로 바꾼다.
   원내 사진(실사진)은 그 쪽에 있던 것을 그대로 다시 쓴다. 안내 그림은 renew/cards6_assets/ 의 새 그림.
 글(/journal 의 다른 글)·목록·주소는 건드리지 않는다. 표준 라이브러리만, 멱등(표식 id="cards6")."""
@@ -29,9 +29,11 @@ if 'id="cards6"' not in t:
     for c in CARDS:
         u = re.escape(c['url'])
         f = sub1(r'(<h2><a href="' + u + r'">)[^<]*(</a></h2>)', lambda m: m.group(1) + E(c['title']) + m.group(2), f, 'home h2 ' + c['url'])
-        f = sub1(r'(<a class="card-more" href="' + u + r'" aria-label=")[^"]*(")', lambda m: m.group(1) + E(c['title']) + ' 더 읽기' + m.group(2), f, 'home more ' + c['url'])
         f = sub1(r'(<a class="featured-thumb" href="' + u + r'"><img alt=")[^"]*(")', lambda m: m.group(1) + E(c['alt']) + m.group(2), f, 'home alt ' + c['url'])
     f, k = re.subn(r'<p class="card-excerpt">.*?</p>', '', f, flags=re.S); assert k == len(CARDS), ('excerpt', k)
+    # 2026-12-09 17:14 사용자 "홈카드에 작은글씨 업체명빼고 더읽기 빼자": 카드 제목만 남긴다
+    f, k = re.subn(r'<p class="card-meta">.*?</p>', '', f, flags=re.S); assert k == len(CARDS), ('meta', k)
+    f, k = re.subn(r'<a class="card-more"[^>]*>.*?</a>', '', f, flags=re.S); assert k == len(CARDS), ('more', k)
     t = t[:a] + f + t[b:]
     # 관련 자료 구역의 카드 이름
     a = t.index('<section class="refs"'); b = t.index('</section>', a); r = t[a:b]
