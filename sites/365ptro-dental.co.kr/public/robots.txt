@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://365ptro-dental.co.kr/sitemap.xml
