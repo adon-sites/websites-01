@@ -43,6 +43,10 @@ if 'id="cards6"' not in t:
     # 부위 표의 카드 이름
     for old, new in Z.get('home_replace', []):
         assert t.count(old) == 1, ('home_replace', old); t = t.replace(old, new, 1)
+    # 홈 소제목: 짧은 이름형 + 순번(규칙 45·46), 목차도 같은 이름으로
+    for i, (sid, nm) in enumerate(Z.get('home_heads', []), 1):
+        t = sub1(r'(<h2 id="' + sid + r'">)[^<]*(</h2>)', lambda m: m.group(1) + f'{i}. ' + E(nm) + m.group(2), t, 'home h2 ' + sid)
+        t = sub1(r'(<li><a href="#' + sid + r'">)[^<]*(</a></li>)', lambda m: m.group(1) + E(nm) + m.group(2), t, 'home toc ' + sid)
     # 카드 목록 구조화 데이터 이름
     done = False
     for m in LD.finditer(t):
