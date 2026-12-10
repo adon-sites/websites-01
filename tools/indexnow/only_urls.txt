@@ -1,8 +1,1 @@
 # 골라 보내기 목록 — 이 파일에 주소가 있는 도메인은 사이트맵 전체 대신 이 주소만 IndexNow 로 보낸다. 보낸 뒤에는 주소 줄을 지운다(비어 있으면 사이트맵 전체).
-https://shinsegaelasik-info.co.kr/
-https://shinsegaelasik-info.co.kr/about/
-https://shinsegaelasik-info.co.kr/treatments/gwangju-lasik/
-https://shinsegaelasik-info.co.kr/treatments/gwangju-lasek/
-https://shinsegaelasik-info.co.kr/treatments/gwangju-smile/
-https://shinsegaelasik-info.co.kr/treatments/gwangju-cataract/
-https://shinsegaelasik-info.co.kr/treatments/gwangju-icl/
