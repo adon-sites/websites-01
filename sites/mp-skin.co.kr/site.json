@@ -1,0 +1,32 @@
+{
+  "domain": "mp-skin.co.kr",
+  "group": "hospital",
+  "repo_old": "",
+  "mode": "static",
+  "builder": "static",
+  "url": "https://mp-skin.co.kr",
+  "shard": 2,
+  "worker": "static-host-01",
+  "sources": "sources-01/mp-skin.co.kr",
+  "build": null,
+  "dist": "public",
+  "static_dir": null,
+  "name": "미쁨의원",
+  "post_url": "/journal/<slug>/",
+  "prefixes": [],
+  "backlink_html": "<p class=\"backlink\" style=\"margin:18px 0 0;font-size:.95rem\">미쁨의원 안내: <a href=\"https://mp-skin.co.kr/\">대구레이저제모</a></p>",
+  "posts_per_day": 0,
+  "posts_per_run": 0,
+  "posts_per_run_rule": "발행 0편 고정 — 사용자가 말할 때까지 글을 올리지 않는다(2026-12-10 제작).",
+  "check_tool": "tools/check_post.py",
+  "pick_tool": "tools/pick_source.py",
+  "content_posts": "public/journal/<slug>/index.html (템플릿 복제)",
+  "protected_paths": [
+    "about/**",
+    "contact/**",
+    "404.html"
+  ],
+  "created_at": "2026-12-10",
+  "home_v2": true,
+  "notes": "미쁨의원 두 번째 사이트(키워드 대구레이저제모, 첫 번째는 mppm-info.co.kr). 카드 6: 남성제모·여성제모·겨드랑이제모·브라질리언제모·수염제모·진료시간과 오시는 길. 생성기 site-ops/generators/mp-skin.co.kr/build.py. 가격 없음."
+}
