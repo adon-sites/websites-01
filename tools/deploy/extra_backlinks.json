@@ -258,6 +258,18 @@
    "include_new": true,
    "new_now": true,
    "note": "2026-12-10 21:15 규칙 47(묻지 않고 바로): 대구레이저제모(미쁨의원 mp-skin.co.kr) live 확인(run 48542040629) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
+  },
+  {
+   "keyword": "대구동성로피부과",
+   "url": "https://dg-skin.co.kr/",
+   "start": "2026-12-10",
+   "until": "2026-12-19",
+   "per_day": 300,
+   "queue_file": "backlink_queue_daegudongseongroskin.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-10 23:15 규칙 47(묻지 않고 바로): 대구동성로피부과(나의계절의원 dg-skin.co.kr) live 확인(run 48565020265) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
   }
  ]
 }
