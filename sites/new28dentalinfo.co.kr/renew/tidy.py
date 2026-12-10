@@ -44,5 +44,11 @@ def run(out):
             old = s[a + len('</article>'):b]
             if '<div class="wrap">' in old and '<article class="article">' in old: s = s[:a + len('</article>')] + '\n' + s[b:]; nold += 1
         if s != o2: f.write_text(s, encoding='utf-8')
+    # 아래쪽 고정 버튼 줄(전화 문의 / 네이버 지도·예약) 제거 — 사용자 2026-12-10. 홈·카드 6쪽은 마크업을 지우고, 글 쪽은 style.css 에서 숨긴다(글 파일은 그대로).
+    nb = 0
+    for f in [out/'index.html'] + [out/u.strip('/')/'index.html' for u in cards]:
+        s = f.read_text(encoding='utf-8'); s2 = re.sub(r'<div class="bottom">.*?</div>', '', s, count=1, flags=re.S)
+        if s2 != s: f.write_text(s2, encoding='utf-8'); nb += 1
+    print('tidy: 아래 고정 버튼 줄 제거', nb, '쪽')
     print(f'tidy: 홈 소제목 {len(log)}개 순번·제목, 카드 쪽 개편 전 글 삭제 {nold}쪽')
     for l in log: print('   ', l)
