@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://br-skin.co.kr/sitemap.xml
