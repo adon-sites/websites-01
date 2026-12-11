@@ -9,7 +9,7 @@
   "worker": "static-host-01",
   "sources": "sources-01/myseasonclinicinfo.co.kr",
   "migrated_at": "2026-10-28",
-  "build": "python3 build.py && python3 renew/apply.py && python3 renew/boost.py && python3 renew/sitename.py && python3 renew/cards6.py",
+  "build": "python3 build.py && python3 renew/apply.py && python3 renew/boost.py && python3 renew/sitename.py && python3 renew/cards6.py && python3 renew/logo_h.py",
   "dist": "dist",
   "static_dir": "static",
   "static_files": 33,

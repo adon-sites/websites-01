@@ -5,3 +5,5 @@ button{font:inherit;cursor:pointer} .quick-links a{font-size:14px} .card-excerpt
 
 
 :root{--primary:#796039;--muted:#f7f5ef;--accent:#f7f5ef;--border:#e6e1d7;--ring:#796039} .brand-logo{width:54px;height:54px;border-radius:50%;object-fit:contain}.featured-thumb{background:#fff}.featured-thumb img{object-fit:contain}.article .full-image[src="/images/doctor.jpg"]{max-width:420px}.card-more{color:#796039}.brand{color:#252e3a}
+/* 2026-12-11 사용자 "나의계절의원 로고 바꾸자 · 슬로건 제외 가로형을 헤더에": 가로 로고 + 키워드 */
+.brand-logo.brand-logo-h{width:auto;height:34px;border-radius:0;background:none;object-fit:contain}.brand-logo-h+span{padding-left:12px;border-left:1px solid #d9d0c4;line-height:1.1}@media(max-width:480px){.brand-logo.brand-logo-h{height:26px}.brand-logo-h+span{padding-left:9px}}
