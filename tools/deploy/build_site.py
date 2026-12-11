@@ -61,6 +61,7 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'seo_hook.py'), str(site)])
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'notice_hook.py'), str(site)])
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'faqadd_hook.py'), str(site)])   # 병원 사이트 홈·카드 키워드 질문(faq_add.json 에 적힌 곳만, 2026-12-11 사용자)   # 치과 등: 바닥글 위 안내 상자·바닥 문구(site_notice.json 에 적힌 곳만)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'bizfoot_hook.py'), str(site)])   # 병원 바닥글 사업자 정보(footer_biz.json 에 적힌 곳만; 홈·카드·병원 안내 쪽만, 개별 글 제외, 2026-12-11 사용자)
     # 글 목록 페이지(전체·주제별·쪽 번호)를 색인 대상에서 뺀다: meta robots noindex,follow + sitemap 에서 목록 주소 삭제(병원·정보 사이트만, 홈·카드 6장·개별 글은 그대로) — 빌드 출력에만 적용, 멱등. 맨 마지막에 돈다. 실패해도 배포는 계속
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'list_hook.py'), str(site)])
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'nodate_hook.py'), str(site)])   # 홈 카드·카드 페이지의 보이는 날짜 제거(2026-12-03 사용자)

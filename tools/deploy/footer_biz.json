@@ -1,0 +1,43 @@
+{
+ "_설명": "bizfoot_hook.py 가 읽는다. 병원 사이트 바닥글 사업자 정보(사용자 2026-12-11 15:20 '모든 병원 페이지 아래 푸터에 상호, 대표자이름, 사업자등록번호, 주소, 전화번호, 팩스 다 넣어줘', 15:21 '개별글은 건드리지말고 모두'·'없는 줄은 빼고 넣기'). 값 = 각 병원 공식 홈페이지 바닥글(2026-12-11 확인) — src 가 official 이 아니면 그 출처. 빈 값은 그 항목을 빼고 넣는다. 도메인마다 한 덩어리.",
+ "hospitals": {
+  "범어로제": {"name": "범어로제피부과의원", "ceo": "김창덕 외 2명", "bizno": "502-29-74178", "addr": "대구 수성구 달구벌대로2397 KB손해보험 대구빌딩 16층", "tel": "053-754-1475", "fax": "", "src": "official https://beomeo.roseeskin.com/ (TEL 은 홈페이지 본문 상담·예약)"},
+  "새로운치과": {"name": "새로운치과의원", "ceo": "전다니", "bizno": "658-04-02329", "addr": "경기 시흥시 정왕대로 56 세종월드 208호", "tel": "031-432-5755", "fax": "031-431-2858", "src": "official https://www.new28dental.com/"},
+  "청주웰치과": {"name": "청주웰치과의원", "ceo": "빙정호", "bizno": "221-18-97112", "addr": "청주시 흥덕구 2순환로 1120 승리빌딩 청주웰치과 3-5층", "tel": "043-238-9201", "fax": "043-238-9205", "src": "official http://cjwelldental.co.kr/"},
+  "새론이치과": {"name": "새론이치과의원", "ceo": "황수정", "bizno": "177-22-02159", "addr": "경남 김해시 내외중앙로 68 3층", "tel": "055-724-2833", "fax": "", "src": "official http://www.새론이치과.com/"},
+  "브랜뉴의원": {"name": "브랜뉴의원", "ceo": "윤성은", "bizno": "211-10-10053", "addr": "서울 강남구 압구정로 437 (청담동, 청담동일신빌딩) 4층", "tel": "02-511-3075", "fax": "02-518-3074", "src": "official https://brandnewclinic.com/ (팩스는 원문 '02-02-518-3074' 오기로 보고 02-518-3074)"},
+  "대구나의계절": {"name": "나의계절의원", "ceo": "김근영", "bizno": "896-26-01055", "addr": "대구 중구 명륜로23길 106 클래시아 2차 5층", "tel": "053-424-7575", "fax": "", "src": "repo myseasonclinicinfo.co.kr/build.py (공식 myseasonclinic.com 접속 실패, 확인 못 함)"},
+  "아트의원": {"name": "아트의원", "ceo": "", "bizno": "", "addr": "부산 부산진구 가야대로 784 A플러스메디컬빌딩 2층", "tel": "051-717-3717", "fax": "", "src": "repo artvsinfo.co.kr (공식 artvs.co.kr 접속 실패 — 대표·사업자번호 확인 못 함)"},
+  "메디우먼": {"name": "메디우먼여성의원", "ceo": "백동훈", "bizno": "699-01-03798", "addr": "부산 해운대구 해운대로 602 해운대메디컬센터 4층, 5층", "tel": "051-731-4800", "fax": "051-731-4801", "src": "official https://mediwoman.com/"},
+  "사랑아이": {"name": "사랑아이여성의원", "ceo": "원형재 외 1인", "bizno": "230-90-13223", "addr": "서울특별시 송파구 백제고분로 69 애플타워 3층", "tel": "02-419-7501", "fax": "02-419-7588", "src": "official https://www.sarangi.co.kr/"},
+  "대구365mc": {"name": "대구365mc병원", "ceo": "서재원 외 1명", "bizno": "453-51-00356", "addr": "대구 중구 명륜로23길 106, 2~3층(봉산동, 반월당 클래시아2차)", "tel": "053-423-3653", "fax": "", "src": "official https://daegu.365mc.com/ (바닥글 TEL; 대표전화 1577-3653 도 있음)"},
+  "울산나의계절": {"name": "나의계절의원 울산", "ceo": "김동훈", "bizno": "", "addr": "울산 남구 삼산중로 56, 2층", "tel": "052-276-5500", "fax": "052-276-5505", "src": "official https://myseasonclinic-ulsan.com/ (사업자번호 없음)"},
+  "스마트치과": {"name": "스마트치과의원", "ceo": "이한검", "bizno": "", "addr": "경북 구미시 인동가산로 31 쌍둥이빌딩 4층 (황상동)", "tel": "054-474-2875", "fax": "054-474-2876", "src": "repo smartdc-info.co.kr (공식 smartdc.kr 접속 실패 — 사업자번호 확인 못 함)"},
+  "서울큰치과": {"name": "서울큰치과의원", "ceo": "손승환", "bizno": "104-37-62871", "addr": "서울특별시 양천구 중앙로 255-1, 2층 (신정동)", "tel": "02-6095-1001", "fax": "", "src": "사업자 조회(bolta.io) 상호·대표·주소 일치 · 공식 keundental.com 내용 비어 확인 못 함"},
+  "미쁨의원": {"name": "미쁨의원", "ceo": "김광진", "bizno": "595-24-00784", "addr": "대구 달서구 조암로 32 (월성동, 신월성미소지움) 3층", "tel": "053-631-0000", "fax": "", "src": "official https://mppm.co.kr/"},
+  "뉴의원": {"name": "뉴의원", "ceo": "김종혁", "bizno": "", "addr": "부산 수영구 수영로 393 4층 (남천동)", "tel": "051-625-5757", "fax": "", "src": "repo newclinic-info.co.kr (공식 newclinic.kr 접속 실패 — 사업자번호 확인 못 함)"},
+  "이노의원": {"name": "이노의원", "ceo": "이상윤", "bizno": "", "addr": "부산 해운대구 해운대로 620, 306호 (해운대역 CGV 3층)", "tel": "051-968-2828", "fax": "", "src": "repo innodoc-info.co.kr (공식 innodoc.com 내용 비어 — 사업자번호 확인 못 함)"},
+  "코슬립": {"name": "코슬립수면의원", "ceo": "신홍범", "bizno": "515-44-00767", "addr": "서울 강남구 테헤란로 333 (역삼동 705-18) 신도벤처타워 12층", "tel": "02-561-7607", "fax": "02-565-7973", "src": "official https://kosleep.com/ (TEL 7607 — 우리 사이트 대표전화 7606 과 다름)"},
+  "광주신세계안과": {"name": "신세계안과의원", "ceo": "김재봉", "bizno": "410-31-55481", "addr": "전남광주통합특별시 서구 죽봉대로 92 (광천동 38번지) 신세계백화점 대각선 눈모양빌딩", "tel": "1566-9988", "fax": "", "src": "official https://best-lasik.co.kr/"},
+  "김준우피부과": {"name": "김준우피부과", "ceo": "김준우", "bizno": "", "addr": "경남 창원시 의창구 중동중앙로 83 D7Park(디세븐파크) 4층", "tel": "055-252-1011", "fax": "", "src": "repo kjwskin-info.co.kr (공식 kjwskin.com 접속 실패 — 사업자번호 확인 못 함)"},
+  "서초리한": {"name": "서초리한산부인과", "ceo": "김윤희", "bizno": "", "addr": "서울특별시 서초구 서초대로 309 장안빌딩 나동 6층", "tel": "02-592-1688", "fax": "", "src": "repo rihanwoman-info.co.kr (공식 rihanwoman.com 내용 비어 — 사업자번호 확인 못 함)"},
+  "라리성형외과": {"name": "라리성형외과", "ceo": "김정일", "bizno": "211-09-45615", "addr": "서울 서초구 강남대로 621 잠원동 K-TOWER 8층", "tel": "02-547-7552", "fax": "", "src": "official https://www.lareeps.com/"},
+  "더에스플란트": {"name": "더S플란트치과의원", "ceo": "조홍재", "bizno": "806-19-02499", "addr": "경기 수원시 팔달구 효원로 279, 3층 301-2호", "tel": "031-235-2275", "fax": "031-235-2280", "src": "official https://더에스플란트치과.com/ (TEL 원문 '031-235-2275,2270')"},
+  "나를위한산부인과": {"name": "나를위한산부인과의원", "ceo": "이은정", "bizno": "339-11-01242", "addr": "서울특별시 강남구 강남대로 364, 901호 (역삼동, 미왕빌딩)", "tel": "02-539-5004", "fax": "02-561-7004", "src": "official https://na-medi.com/ (TEL 원문 '02-539-5004/6004')"},
+  "유라인의원": {"name": "유라인의원", "ceo": "유승민", "bizno": "784-28-00174", "addr": "서울시 강남구 선릉로 160길 7 유라인빌딩 B1, 2~5층", "tel": "02-516-7588", "fax": "", "src": "official https://www.ulinebody.com/"},
+  "서울라이프치과": {"name": "서울라이프치과의원", "ceo": "홍종범", "bizno": "290-77-00231", "addr": "경기도 시흥시 은계번영길 9 골드웨이 5층", "tel": "031-316-2879", "fax": "031-316-2880", "src": "official https://seoul-life.co.kr/"},
+  "더안청담": {"name": "더안청담의원", "ceo": "이경은", "bizno": "388-77-00616", "addr": "서울특별시 강남구 도산대로 406 청담퍼스트타워 2층", "tel": "02-540-5777", "fax": "02-540-5778", "src": "official https://aanclinic.com/"},
+  "365래온": {"name": "365래온치과병원", "ceo": "김영준", "bizno": "515-92-97531", "addr": "경기도 평택시 고덕국제대로 94 (우성 고덕타워2) 8층", "tel": "031-662-2228", "fax": "", "src": "official https://www.365래온치과병원.com/"}
+ },
+ "sites": {
+  "br-skin.co.kr": "범어로제", "beomeoroseeskininfo.co.kr": "범어로제", "beomeorosee.co.kr": "범어로제",
+  "new28dentalinfo.co.kr": "새로운치과", "cjwelldentalinfo.co.kr": "청주웰치과", "saeronidentalinfo.co.kr": "새론이치과",
+  "brandnewclinicinfo.co.kr": "브랜뉴의원", "myseasonclinicinfo.co.kr": "대구나의계절", "dg-skin.co.kr": "대구나의계절", "artvsinfo.co.kr": "아트의원",
+  "mediwoman-info.co.kr": "메디우먼", "sarangi-info.co.kr": "사랑아이", "daegu365mc-info.co.kr": "대구365mc", "dietinfo1.co.kr": "대구365mc",
+  "myseasonclinic-ulsaninfo.co.kr": "울산나의계절", "smartdc-info.co.kr": "스마트치과", "keundental-info.co.kr": "서울큰치과",
+  "mppm-info.co.kr": "미쁨의원", "mp-skin.co.kr": "미쁨의원", "newclinic-info.co.kr": "뉴의원", "innodoc-info.co.kr": "이노의원", "kosleep-info.co.kr": "코슬립",
+  "shinsegaelasik-info.co.kr": "광주신세계안과", "ophthalmology-gjssg.co.kr": "광주신세계안과", "kjwskin-info.co.kr": "김준우피부과",
+  "rihanwoman-info.co.kr": "서초리한", "lareeps-info.co.kr": "라리성형외과", "thesplant-info.co.kr": "더에스플란트", "na-medi-info.co.kr": "나를위한산부인과",
+  "ulinebody-info.co.kr": "유라인의원", "seoul-life-info.com": "서울라이프치과", "cheongdamskin-info.com": "더안청담", "365raeon.co.kr": "365래온", "365ptro-dental.co.kr": "365래온"
+ }
+}
