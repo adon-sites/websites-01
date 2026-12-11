@@ -1,0 +1,141 @@
+{
+ "_doc": "2026-12-11 21:30 사용자: 병원 사이트 34곳(안양정형외과 제외) 홈·홈 카드 6쪽만 — ① 홈 '한 줄 요약' 아래 전화·위치 보기 링크 ② 홈 왼쪽 '이 글의 순서' 아래 진료시간·오시는 길(전화 배너) 상자 ③ 홈·카드 본문 소제목을 '키워드 : 문장' 형식(띄어 쓴 키워드와 붙여 쓴 키워드를 번갈아, 질문은 ?·문장은 .) — 가이드 skincareplus.co.kr. 개별 글은 건드리지 않는다. 구현 tools/deploy/home_v3_hook.py.",
+ "sites": {
+  "365ptro-dental.co.kr": {
+   "kw": "평택임플란트",
+   "kw_sp": "평택 임플란트"
+  },
+  "365raeon.co.kr": {
+   "kw": "평택치과",
+   "kw_sp": "평택 치과"
+  },
+  "artvsinfo.co.kr": {
+   "kw": "부산필러",
+   "kw_sp": "부산 필러"
+  },
+  "beomeorosee.co.kr": {
+   "kw": "대구피부과",
+   "kw_sp": "대구 피부과"
+  },
+  "beomeoroseeskininfo.co.kr": {
+   "kw": "대구써마지",
+   "kw_sp": "대구 써마지"
+  },
+  "br-skin.co.kr": {
+   "kw": "대구울쎄라",
+   "kw_sp": "대구 울쎄라"
+  },
+  "brandnewclinicinfo.co.kr": {
+   "kw": "강남소프웨이브",
+   "kw_sp": "강남 소프웨이브"
+  },
+  "cheongdamskin-info.com": {
+   "kw": "청담동피부과",
+   "kw_sp": "청담동 피부과"
+  },
+  "cjwelldentalinfo.co.kr": {
+   "kw": "청주치과",
+   "kw_sp": "청주 치과"
+  },
+  "daegu365mc-info.co.kr": {
+   "kw": "대구지방흡입",
+   "kw_sp": "대구 지방흡입"
+  },
+  "dg-skin.co.kr": {
+   "kw": "대구동성로피부과",
+   "kw_sp": "대구동성로 피부과"
+  },
+  "dietinfo1.co.kr": {
+   "kw": "대구다이어트병원",
+   "kw_sp": "대구 다이어트병원"
+  },
+  "innodoc-info.co.kr": {
+   "kw": "해운대피부과",
+   "kw_sp": "해운대 피부과"
+  },
+  "keundental-info.co.kr": {
+   "kw": "양천구치과",
+   "kw_sp": "양천구 치과"
+  },
+  "kjwskin-info.co.kr": {
+   "kw": "창원피부과",
+   "kw_sp": "창원 피부과"
+  },
+  "kosleep-info.co.kr": {
+   "kw": "수면클리닉",
+   "kw_sp": "수면 클리닉"
+  },
+  "lareeps-info.co.kr": {
+   "kw": "눈밑지방재배치",
+   "kw_sp": "눈밑 지방재배치"
+  },
+  "mediwoman-info.co.kr": {
+   "kw": "부산임신중절",
+   "kw_sp": "부산 임신중절"
+  },
+  "mp-skin.co.kr": {
+   "kw": "대구레이저제모",
+   "kw_sp": "대구 레이저제모"
+  },
+  "mppm-info.co.kr": {
+   "kw": "대구월성동피부과",
+   "kw_sp": "대구월성동 피부과"
+  },
+  "myseasonclinic-ulsaninfo.co.kr": {
+   "kw": "울산피부과",
+   "kw_sp": "울산 피부과"
+  },
+  "myseasonclinicinfo.co.kr": {
+   "kw": "대구필러",
+   "kw_sp": "대구 필러"
+  },
+  "na-medi-info.co.kr": {
+   "kw": "질필러",
+   "kw_sp": "질 필러"
+  },
+  "new28dentalinfo.co.kr": {
+   "kw": "시흥치과",
+   "kw_sp": "시흥 치과"
+  },
+  "newclinic-info.co.kr": {
+   "kw": "경성대피부과",
+   "kw_sp": "경성대 피부과"
+  },
+  "ophthalmology-gjssg.co.kr": {
+   "kw": "광주라식",
+   "kw_sp": "광주 라식"
+  },
+  "rihanwoman-info.co.kr": {
+   "kw": "임신중절수술",
+   "kw_sp": "임신중절 수술"
+  },
+  "saeronidentalinfo.co.kr": {
+   "kw": "김해치과",
+   "kw_sp": "김해 치과"
+  },
+  "sarangi-info.co.kr": {
+   "kw": "난임병원",
+   "kw_sp": "난임 병원"
+  },
+  "seoul-life-info.com": {
+   "kw": "시흥치과",
+   "kw_sp": "시흥 치과"
+  },
+  "shinsegaelasik-info.co.kr": {
+   "kw": "광주안과",
+   "kw_sp": "광주 안과"
+  },
+  "smartdc-info.co.kr": {
+   "kw": "구미치과",
+   "kw_sp": "구미 치과"
+  },
+  "thesplant-info.co.kr": {
+   "kw": "수원임플란트",
+   "kw_sp": "수원 임플란트"
+  },
+  "ulinebody-info.co.kr": {
+   "kw": "지방분해주사",
+   "kw_sp": "지방분해 주사"
+  }
+ }
+}
