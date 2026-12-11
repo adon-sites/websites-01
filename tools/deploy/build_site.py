@@ -67,6 +67,9 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'nodate_hook.py'), str(site)])   # 홈 카드·카드 페이지의 보이는 날짜 제거(2026-12-03 사용자)
     # 병원 홈·카드 6쪽: 요약 아래 전화·위치 링크, 목차 아래 진료시간·오시는 길 상자, 소제목 '키워드 : 문장'(home_v3.json 등록 도메인만, 2026-12-11) — 맨 마지막, 멱등
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'home_v3_hook.py'), str(site)])
+    # 병원 34곳: 오시는 길 제목이 없던 7곳 오시는 길 쪽에 진료시간·오시는 길 칸(visit_box.json) → 머리 오른쪽 키워드 왼쪽 '오시는 길 · 진료시간' 링크(홈·카드·안내 쪽, 개별 글 제외, 2026-12-12 사용자)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'visitbox_hook.py'), str(site)])
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'navlinks_hook.py'), str(site)])
 (site / '.post_kw.json').unlink(missing_ok=True)
 for p in site.rglob('__pycache__'): shutil.rmtree(p, ignore_errors=True)
 print(f'OUT={out}')
