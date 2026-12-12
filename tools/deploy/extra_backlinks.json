@@ -282,6 +282,18 @@
    "include_new": true,
    "new_now": true,
    "note": "2026-12-12 규칙 47 표준 값(광주라섹 | 신세계안과의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
+  },
+  {
+   "keyword": "수면다원검사",
+   "url": "https://sleepinfo1.co.kr/",
+   "start": "2026-12-12",
+   "until": "2026-12-21",
+   "per_day": 300,
+   "queue_file": "backlink_queue_sleeppsg.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 규칙 47 표준 값(수면다원검사 | 코슬립수면의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
   }
  ]
 }
