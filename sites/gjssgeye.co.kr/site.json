@@ -1,0 +1,32 @@
+{
+  "domain": "gjssgeye.co.kr",
+  "group": "hospital",
+  "repo_old": "",
+  "mode": "static",
+  "builder": "static",
+  "url": "https://gjssgeye.co.kr",
+  "shard": 2,
+  "worker": "static-host-01",
+  "sources": "sources-01/gjssgeye.co.kr",
+  "build": null,
+  "dist": "public",
+  "static_dir": null,
+  "name": "신세계안과의원",
+  "post_url": "/journal/<slug>/",
+  "prefixes": [],
+  "backlink_html": "<p class=\"backlink\" style=\"margin:18px 0 0;font-size:.95rem\">신세계안과의원 안내: <a href=\"https://gjssgeye.co.kr/\">광주라섹</a></p>",
+  "posts_per_day": 0,
+  "posts_per_run": 0,
+  "posts_per_run_rule": "발행 0편 고정 — 사용자가 말할 때까지 글을 올리지 않는다(2026-12-12 제작).",
+  "check_tool": "tools/check_post.py",
+  "pick_tool": "tools/pick_source.py",
+  "content_posts": "public/journal/<slug>/index.html (템플릿 복제)",
+  "protected_paths": [
+    "about/**",
+    "contact/**",
+    "404.html"
+  ],
+  "created_at": "2026-12-12",
+  "home_v2": true,
+  "notes": "광주신세계안과의원 세 번째 사이트(키워드 광주라섹). 광주라식 틀. 카드 6: 진료과정·특징·수술 계획·준비·회복과 관리·눈모양빌딩. 가격·장비 이름 없음. 광주안과·광주라식과 사진 겹치지 않게. 생성기 site-ops/generators/gjssgeye.co.kr/build.py"
+}
