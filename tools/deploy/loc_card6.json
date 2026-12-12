@@ -1,0 +1,95 @@
+{
+ "_doc": "2026-12-12 사용자: 홈 6번 카드가 오시는 길인 병원 11곳 — 6번 카드 그림을 위치 약도 카드(loc_card6/<도메인>.jpg → images/cardloc-6-860.jpg)로, 카드 제목을 '병원명, 위치 문구'로. 홈과 6번 카드 쪽만(개별 글 제외). 생성기: site-ops tools/loc_cards_20261212",
+ "sites": {
+  "365ptro-dental.co.kr": {
+   "old": "cardp-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "365래온치과병원",
+    "서정리역 차로 7분 · 지제역 차로 10분"
+   ]
+  },
+  "365raeon.co.kr": {
+   "old": "cardv4-6-1024.jpg",
+   "page": "contact/",
+   "title": [
+    "365래온치과병원",
+    "서정리역 차로 7분 · 지제역 차로 10분"
+   ]
+  },
+  "beomeorosee.co.kr": {
+   "old": "cardv4p-6-1024.jpg",
+   "page": "contact/",
+   "title": [
+    "범어로제피부과",
+    "2호선 범어역 4번 출구 앞"
+   ]
+  },
+  "beomeoroseeskininfo.co.kr": {
+   "old": "cardv4q-6-1180.jpg",
+   "page": "contact/",
+   "title": [
+    "범어로제피부과",
+    "2호선 범어역 4번 출구 앞"
+   ]
+  },
+  "br-skin.co.kr": {
+   "old": "cardu-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "범어로제피부과",
+    "2호선 범어역 4번 출구 앞"
+   ]
+  },
+  "dg-skin.co.kr": {
+   "old": "cardh-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "나의계절의원",
+    "1·2호선 반월당역 인근"
+   ]
+  },
+  "dietinfo1.co.kr": {
+   "old": "cardd-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "대구365mc병원",
+    "2호선 반월당역 5·6번 출구 사이 골목"
+   ]
+  },
+  "mp-skin.co.kr": {
+   "old": "cardu-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "미쁨의원",
+    "월성 CGV 건너편 신월성 미소지움 3층"
+   ]
+  },
+  "ophthalmology-gjssg.co.kr": {
+   "old": "cardg2-6-860.jpg",
+   "page": "treatments/visit-guide/",
+   "title": [
+    "신세계안과",
+    "신세계백화점 대각선 눈모양빌딩"
+   ]
+  },
+  "new28dentalinfo.co.kr": {
+   "old": "cardv4-6-900.jpg",
+   "page": "visit/",
+   "title": [
+    "새로운치과",
+    "대림아파트 맞은편 세종월드 2층"
+   ]
+  },
+  "saeronidentalinfo.co.kr": {
+   "old": "card-hours-t.jpg",
+   "page": "hours/",
+   "title": [
+    "새론이치과",
+    "우리은행 옆 건물 3층"
+   ],
+   "anchor": "/hours/",
+   "alt": "새론이치과의원 김해치과 오시는 길 안내 이미지"
+  }
+ }
+}

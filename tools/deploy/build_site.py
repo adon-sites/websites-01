@@ -70,6 +70,8 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     # 병원 34곳: 오시는 길 제목이 없던 7곳 오시는 길 쪽에 진료시간·오시는 길 칸(visit_box.json) → 머리 오른쪽 키워드 왼쪽 '오시는 길 · 진료시간' 링크(홈·카드·안내 쪽, 개별 글 제외, 2026-12-12 사용자)
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'visitbox_hook.py'), str(site)])
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'navlinks_hook.py'), str(site)])
+    # 병원 11곳 홈 6번 카드(오시는 길) → 위치 약도 카드·제목 '병원명, 위치 문구'(loc_card6.json, 홈과 6번 카드 쪽만, 2026-12-12 사용자)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'loc_card6_hook.py'), str(site)])
 (site / '.post_kw.json').unlink(missing_ok=True)
 for p in site.rglob('__pycache__'): shutil.rmtree(p, ignore_errors=True)
 print(f'OUT={out}')
