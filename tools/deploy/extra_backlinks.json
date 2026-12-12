@@ -294,6 +294,105 @@
    "include_new": true,
    "new_now": true,
    "note": "2026-12-12 규칙 47 표준 값(수면다원검사 | 코슬립수면의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
+  },
+  {
+   "keyword": "창원피부과",
+   "url": "https://kjwskin-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "임신중절수술",
+   "url": "https://rihanwoman-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "눈밑지방재배치",
+   "url": "https://lareeps-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "수원임플란트",
+   "url": "https://thesplant-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "질필러",
+   "url": "https://na-medi-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "지방분해주사",
+   "url": "https://ulinebody-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "평택치과",
+   "url": "https://365raeon.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "대구피부과",
+   "url": "https://beomeorosee.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "시흥치과",
+   "url": "https://seoul-life-info.com/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
   }
  ]
 }
