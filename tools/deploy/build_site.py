@@ -74,6 +74,8 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'mhead_hook.py'), str(site)])
     # 병원 11곳 홈 6번 카드(오시는 길) → 위치 약도 카드·제목 '병원명, 위치 문구'(loc_card6.json, 홈과 6번 카드 쪽만, 2026-12-12 사용자)
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'loc_card6_hook.py'), str(site)])
+    # 병원 제공 홈 카드 그림으로 바꾸기(card_override.json, 홈과 카드 쪽만, 2026-12-14 사용자)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'card_override_hook.py'), str(site)])
 (site / '.post_kw.json').unlink(missing_ok=True)
 for p in site.rglob('__pycache__'): shutil.rmtree(p, ignore_errors=True)
 print(f'OUT={out}')

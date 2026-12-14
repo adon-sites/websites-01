@@ -1,0 +1,77 @@
+{
+ "_doc": "2026-12-14 사용자 '홈카드 수정하자'·'해운대피부과 홈카드 바꾸자' — 병원 제공 그림(1200→860)으로 홈 카드 6장 교체. card_override_hook.py(홈과 카드 쪽만).",
+ "sites": {
+  "br-skin.co.kr": {
+   "stems": [
+    "cardu-1-860",
+    "cardu-2-860",
+    "cardu-3-860",
+    "cardu-4-860",
+    "cardu-5-860",
+    "cardloc-6-860"
+   ],
+   "names": [
+    "cardbu-1-860.jpg",
+    "cardbu-2-860.jpg",
+    "cardbu-3-860.jpg",
+    "cardbu-4-860.jpg",
+    "cardbu-5-860.jpg",
+    "cardbu-6-860.jpg"
+   ]
+  },
+  "beomeorosee.co.kr": {
+   "stems": [
+    "cardv4q-1-1000",
+    "cardv4p-2-1024",
+    "cardv4p-3-881",
+    "cardv4p-4-778",
+    "cardv4p-5-1024",
+    "cardloc-6-860"
+   ],
+   "names": [
+    "cardbs-1-860.jpg",
+    "cardbs-2-860.jpg",
+    "cardbs-3-860.jpg",
+    "cardbs-4-860.jpg",
+    "cardbs-5-860.jpg",
+    "cardbs-6-860.jpg"
+   ]
+  },
+  "beomeoroseeskininfo.co.kr": {
+   "stems": [
+    "cardv4p-1-",
+    "cardv4p-2-",
+    "cardv4p-3-",
+    "cardv4p-4-",
+    "cardv4p-5-",
+    "cardloc-6-860"
+   ],
+   "names": [
+    "cardbt-1-860.jpg",
+    "cardbt-2-860.jpg",
+    "cardbt-3-860.jpg",
+    "cardbt-4-860.jpg",
+    "cardbt-5-860.jpg",
+    "cardbt-6-860.jpg"
+   ]
+  },
+  "innodoc-info.co.kr": {
+   "stems": [
+    "card-1-c1180",
+    "card-2-c1180",
+    "card-3-c1180",
+    "card-4-c1180",
+    "card-5-c1180",
+    "card-6-c1180"
+   ],
+   "names": [
+    "cardin-1-860.jpg",
+    "cardin-2-860.jpg",
+    "cardin-3-860.jpg",
+    "cardin-4-860.jpg",
+    "cardin-5-860.jpg",
+    "cardin-6-860.jpg"
+   ]
+  }
+ }
+}
