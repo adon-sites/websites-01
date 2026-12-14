@@ -25,6 +25,9 @@ def main():
     s, k = re.subn(r'(<title[^>]*>).*?(</title>)', lambda m: m.group(1) + kv + m.group(2), s, count=1, flags=re.S); t += k
     # 사이트 이름을 "키워드 | 병원명" 처럼 따로 정한 사이트(home_descriptions.json site_names — 사용자 지시 2026-11-29): 제목은 키워드 그대로, 사이트 이름 값만 그 문구로
     sn = (cfg.get('site_names') or {}).get(domain); snv = html.escape(sn, quote=True) if sn else kv
+    # 제목에도 병원명을 넣는 사이트(home_descriptions.json full_titles — 사용자 지시 2026-12-14 23:54 "탭에 업체명이 안 나온다" → 12곳만): 제목·og:title·twitter:title = "키워드 | 병원명"
+    if sn and domain in (cfg.get('full_titles') or []):
+        kv = snv; s, _k = re.subn(r'(<title[^>]*>).*?(</title>)', lambda m: m.group(1) + kv + m.group(2), s, count=1, flags=re.S)
     for attr, key in (('property', 'og:title'), ('name', 'twitter:title'), ('property', 'twitter:title'), ('property', 'og:site_name'),
                       ('name', 'application-name'), ('name', 'apple-mobile-web-app-title')):
         val = snv if key in ('og:site_name', 'application-name', 'apple-mobile-web-app-title') else kv
