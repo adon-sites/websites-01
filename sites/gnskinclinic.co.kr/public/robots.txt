@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://gnskinclinic.co.kr/sitemap.xml
