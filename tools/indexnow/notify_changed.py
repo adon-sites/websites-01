@@ -37,6 +37,12 @@ def main():
     if a.host in rules or (a.group and f"group:{a.group}" in rules):
         print(f"[{a.host}] indexnow: 제외 사이트 → 통보 안 함"); return
     try:
+        fz = set(json.loads((Path(__file__).resolve().parents[1] / 'deploy' / 'frozen.json').read_text(encoding='utf-8')).get('frozen') or [])
+    except Exception:
+        fz = set()
+    if a.host in fz:
+        print(f"[{a.host}] indexnow: 배포 동결 사이트 → 통보 안 함(frozen.json)"); return
+    try:
         prev = Path(a.prev).read_text(encoding="utf-8", errors="replace")
         cur = (Path(a.out) / "sitemap.xml").read_text(encoding="utf-8", errors="replace")
     except Exception as e:

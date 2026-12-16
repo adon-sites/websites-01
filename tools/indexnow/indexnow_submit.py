@@ -91,7 +91,16 @@ def main():
         sys.exit(__doc__)
     key, domains = args[0], args[1:]
 
+    # 배포 동결 사이트(tools/deploy/frozen.json)는 통보하지 않는다 — 사용자 2026-12-16 12:55 "IndexNow 를 보내지 마"
+    try:
+        import json as _j
+        frozen = set(_j.loads((Path(__file__).resolve().parents[1] / 'deploy' / 'frozen.json').read_text(encoding='utf-8')).get('frozen') or [])
+    except Exception:
+        frozen = set()
     for domain in domains:
+        if domain in frozen:
+            print(f"[{domain}] 배포 동결 사이트 → 통보 안 함(frozen.json)")
+            continue
         if not key_file_ok(domain, key):
             print(f"[{domain}] 키 파일 없음 또는 내용 불일치 → 건너뜀")
             continue
