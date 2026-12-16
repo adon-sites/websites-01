@@ -94,7 +94,8 @@ def main():
     # 배포 동결 사이트(tools/deploy/frozen.json)는 통보하지 않는다 — 사용자 2026-12-16 12:55 "IndexNow 를 보내지 마"
     try:
         import json as _j
-        frozen = set(_j.loads((Path(__file__).resolve().parents[1] / 'deploy' / 'frozen.json').read_text(encoding='utf-8')).get('frozen') or [])
+        import os as _o
+        frozen = set(_j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "deploy", "frozen.json"), encoding="utf-8")).get("frozen") or [])
     except Exception:
         frozen = set()
     for domain in domains:
