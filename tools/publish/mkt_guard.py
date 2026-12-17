@@ -12,12 +12,12 @@ usage: python3 -I tools/publish/mkt_guard.py <site-ops 경로> [--detail] [--aso
 조건(사용자 2026-11-27 02:18 개정):
  ① registry/mkt_publish.json 의 enabled 가 false ② skip_date 가 오늘(KST) ②' 오늘 기록된 쉼(pauses)의 until 이 아직 안 지남
  ③ 오늘(KST, count_from 이후) 끝난 자동(push) 배포가 20건 이상이면 "세는 실패" 비율이 10% 초과일 때, 20건 미만이면 실제 실패가 3건 이상일 때
- ④ 줄 서 있는(queued·pending) 배포가 30분 넘게 대기
+ ④ 줄 서 있는(queued·pending) 배포가 90분 넘게 대기(2026-12-18 사용자 승인으로 30분 → 90분)
  ③④에 걸리면 그날 전체를 건너뛰지 않고 1시간만 쉰다. 쉬는 시간이 지나 다시 검사해 통과하면 자동으로 재개한다(GO, 재개 시각 기록).
  같은 날 세 번째로 걸리면 skip_date 를 오늘로 적어 그날 남은 발행을 멈춘다.
 세는 실패 = 실제 실패(failure·timed_out) + 확인 안 된 취소.
 세지 않는 것 = 수동(workflow_dispatch) 배포 전부 / 뒤에 온 배포로 자동 교체되어 취소됐고, 그 배포에 들어 있던 사이트가 뒤 배포에서 실제로 올라간 것(성공 job)이 확인된 취소.
- 뒤 배포가 아직 돌고 있거나 대기 중이라 확인을 못 한 취소는 '확인 대기'로 두고 이번에는 세지 않는다. 취소된 지 30분이 지나도 확인이 안 되면 실패로 센다.
+ 뒤 배포가 아직 돌고 있거나 대기 중이라 확인을 못 한 취소는 '확인 대기'로 두고 이번에는 세지 않는다. 취소된 지 90분(2026-12-18, 그 전 30분)이 지나도 확인이 안 되면 실패로 센다.
 실제 실패는 실패한 사이트가 뒤 배포에서 다시 올라갔는지도 함께 확인해 적는다(올라갔어도 실패 건수에서는 빼지 않는다).
 --asof 는 그 시각 기준으로 다시 계산해 보는 시험용이다(파일을 고치지 않는다. 조건 ④는 그때의 대기 상태를 알 수 없어 실행 시작 여부로만 본다)."""
 import json, subprocess, sys, datetime
@@ -26,6 +26,7 @@ REPO = 'adon-sites/websites-01'
 KST = datetime.timezone(datetime.timedelta(hours=9)); UTC = datetime.timezone.utc
 PAUSE_MIN = 60; MAX_PAUSES = 2          # 하루에 두 번까지는 1시간 쉬고, 세 번째에 그날 멈춤
 MIN_DONE = 20; MIN_FAILS = 3; RATE = 0.10
+CONFIRM_SEC = 90 * 60; WAIT_SEC = 90 * 60   # 2026-12-18 사용자 "고쳐서 진행해줘": 배포 한 번이 23~59분 걸려 30분 기준이 매일 오판(12-10~12-17 실제 실패 1건인데 날마다 세 번 걸려 낮에 멈춤) → 90분
 asof = None
 if '--asof' in sys.argv: asof = datetime.datetime.fromisoformat(sys.argv[sys.argv.index('--asof') + 1])
 now = asof or datetime.datetime.now(KST); today = now.astimezone(KST).strftime('%Y-%m-%d')
@@ -63,10 +64,10 @@ def analyse(start):
     for r in [x for x in done if x[2] == 'cancelled']:
         sites = sorted({p.split('/')[1] for (p,) in gh(f'repos/{REPO}/commits/{r[5]}', '.files[]|[.filename]|@tsv') if p.startswith('sites/')})
         own = run_jobs(r[0]); left, pending = later_ok(r, [s for s in sites if own.get(s) != 'success'])
-        fresh = (now - Z(r[3])).total_seconds() <= 1800   # 확인 대기는 취소된 지 30분 안일 때만. 그 뒤에도 확인이 안 되면 실패로 센다
+        fresh = (now - Z(r[3])).total_seconds() <= CONFIRM_SEC   # 확인 대기는 취소된 지 90분 안일 때만(2026-12-18, 그 전 30분). 그 뒤에도 확인이 안 되면 실패로 센다
         (replaced if not left else waiting_confirm if (pending and fresh) else unconfirmed).append((r[0], r[3], sites, left))
     waiting = [r for r in rows if r[1] in ('queued', 'pending', 'waiting', 'requested')]
-    old = [r for r in waiting if (now - Z(r[3])).total_seconds() > 1800]
+    old = [r for r in waiting if (now - Z(r[3])).total_seconds() > WAIT_SEC]
     return dict(runs=len(rows), manual=len(rows) - len(push), done=len(done), fails=fails, replaced=replaced, unconfirmed=unconfirmed, waiting_confirm=waiting_confirm, waiting=waiting, old=old)
 
 def verdict(a):
@@ -77,7 +78,7 @@ def verdict(a):
             f' · 자동 교체 취소 {len(a["replaced"])}(뒤 배포에서 올라간 것 확인) · 확인 안 된 취소 {len(a["unconfirmed"])} · 확인 대기 {len(a["waiting_confirm"])} · 수동 배포 {a["manual"]}(세지 않음) · 대기 {len(a["waiting"])}')
     if a['done'] >= MIN_DONE and base > 0 and bad / base > RATE: return True, f'세는 실패 {bad}/{base} = {bad * 100 // base}% (10% 초과)', stat
     if a['done'] < MIN_DONE and len(a['fails']) >= MIN_FAILS: return True, f'자동 배포 {MIN_DONE}건이 끝나기 전에 실제 실패 {len(a["fails"])}건', stat
-    if a['old']: return True, f'배포 대기 30분 초과 {len(a["old"])}건 (가장 오래된 것 {min(r[3] for r in a["old"])} 생성)', stat
+    if a['old']: return True, f'배포 대기 90분 초과 {len(a["old"])}건 (가장 오래된 것 {min(r[3] for r in a["old"])} 생성)', stat
     return False, '', stat
 
 def main():
