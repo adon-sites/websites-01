@@ -91,3 +91,23 @@ for sch in cfg.get('schedules', []):
         for slug in new_slugs: cn[put(slug, sch['keyword'], sch['url'])] += 1
         print(f'[{dom}] 예약 백링크({sch["keyword"]}) 새 글 바로 넣기 {len(new_slugs)}편: 넣음 {cn["added"]} · 이미 있음 {cn["kept"]} · 글 없음 {cn["missing"]} · 목록 없음 {cn["nosec"]}')
     print(f'[{dom}] 예약 백링크({sch["keyword"]}, 하루 {sch["per_day"]}편, {today} 까지 전체 {min(n, sum(L))}편 중 이 사이트 {mine}편): 넣음 {c["added"]} · 이미 있음 {c["kept"]} · 글 없음 {c["missing"]} · 목록 없음 {c["nosec"]}')
+
+# 새 글 제외(2026-12-19 16:51 사용자 "광주안과, 양천구치과, 해운대피부과는 마케팅 새 글 발행할 때 백링크 안 들어가게 멈춰줘"):
+# extra_backlinks.json 의 exclude_new[{url, from}] — 글의 date 가 from 이후인 글에서만 그 주소의 링크 줄을 뺀다. 그 전에 나간 글의 링크는 그대로 둔다.
+ex_new = cfg.get('exclude_new') or []
+if ex_new and (site / 'content' / 'posts').is_dir():
+    cut = {}
+    for md in (site / 'content' / 'posts').glob('*.md'):
+        m = re.search(r'^date:\s*["\']?([0-9T:+\-]+)', md.read_text(encoding='utf-8')[:800], re.M)
+        if m: cut[md.stem] = m.group(1)
+    removed = pages = 0
+    for slug, d in cut.items():
+        urls = [e['url'] for e in ex_new if d >= e['from']]
+        if not urls: continue
+        p = out / 'blog' / slug / 'index.html'
+        if not p.is_file(): continue
+        t = p.read_text(encoding='utf-8'); n0 = removed
+        for u in urls:
+            t, k = re.subn(r'<li><a href="' + re.escape(html.escape(u.rstrip('/'), quote=True)) + r'/?"[^>]*>[^<]*</a></li>', '', t); removed += k
+        if removed > n0: p.write_text(t, encoding='utf-8'); pages += 1
+    print(f'[{dom}] 새 글 제외: {pages}편에서 링크 {removed}개 뺌 (대상 {", ".join(e["url"] for e in ex_new)})')
