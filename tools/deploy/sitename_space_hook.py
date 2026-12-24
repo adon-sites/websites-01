@@ -12,10 +12,12 @@ try:
     for js in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', ht, re.S):
         if '"ItemList"' in js: urls += [u.split('/', 3)[3] for u in re.findall(r'"url"\s*:\s*"(https?://[^"/]+/[^"]*)"', js)]
     eo = re.escape(old); n = 0
+    sn = (cfg.get('site_names') or {}).get(dom)   # "키워드 | 병원명" 전체 값이 정해진 곳은 병원명 부분까지 그 값으로(2026-12-25 사용자: 신세계안과는 전부 신세계안과의원)
+    def val(m_rest): return sn if (sn and m_rest) else new + m_rest
     def fix(t):
         for key in ('og:site_name', 'application-name', 'apple-mobile-web-app-title'):
-            t = re.sub(r'((?:property|name)="' + key + r'"\s+content=")' + eo + r'(?=[" |ㅣ])', lambda m: m.group(1) + new, t)
-        t = re.sub(r'("@type"\s*:\s*"WebSite"(?:(?!\}).)*?"name"\s*:\s*")' + eo + r'(?=[" |ㅣ])', lambda m: m.group(1) + new, t, flags=re.S)
+            t = re.sub(r'((?:property|name)="' + key + r'"\s+content=")(?:' + eo + '|' + re.escape(new) + r')((?: \| |ㅣ)[^"]*)?(?=")', lambda m: m.group(1) + val(m.group(2) or ''), t)
+        t = re.sub(r'("@type"\s*:\s*"WebSite"(?:(?!\}).)*?"name"\s*:\s*")(?:' + eo + '|' + re.escape(new) + r')((?: \| |ㅣ)[^"]*)?(?=")', lambda m: m.group(1) + val(m.group(2) or ''), t, flags=re.S)
         return t
     hp.write_text(fix(ht), encoding='utf-8')
     for pg in dict.fromkeys(u for u in urls if u and not u.endswith(('.jpg', '.png', '.webp'))):
