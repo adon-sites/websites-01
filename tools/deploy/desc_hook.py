@@ -21,7 +21,9 @@ def main():
         n += k
     if not n: print(f'[{domain}] desc: 설명 태그를 못 찾음 → 건너뜀'); return
     # 사이트 이름: 검색 결과 윗줄에 병원명 없이 키워드만 보이게(제목·og:site_name·WebSite 이름) — 사용자 지시 2026-11-24 22:43
-    kw = desc.split(' | ')[0].strip(); kv = html.escape(kw, quote=True); t = 0
+    kw = desc.split(' | ')[0].strip()
+    # 제목 키워드를 따로 정한 사이트(home_descriptions.json title_kw — 사용자 지시 2026-12-25 '양천구 치과' 띄어쓰기): 설명 문구는 그대로 두고 제목 값만
+    kw = (cfg.get('title_kw') or {}).get(domain) or kw; kv = html.escape(kw, quote=True); t = 0
     s, k = re.subn(r'(<title[^>]*>).*?(</title>)', lambda m: m.group(1) + kv + m.group(2), s, count=1, flags=re.S); t += k
     # 사이트 이름을 "키워드 | 병원명" 처럼 따로 정한 사이트(home_descriptions.json site_names — 사용자 지시 2026-11-29): 제목은 키워드 그대로, 사이트 이름 값만 그 문구로
     sn = (cfg.get('site_names') or {}).get(domain); snv = html.escape(sn, quote=True) if sn else kv
