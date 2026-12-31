@@ -239,6 +239,31 @@ def build_home(h):
     h2 = h[:start] + new + h[end:]
     return h2.replace('</head>', f'<style id="lp-home">{CSS}</style>\n</head>', 1)
 
+FAQ_MAX = int(cfg.get('faq_max', 10))      # 사용자 2026-12-31 20:13 "자주 묻는 질문 10개 정도로 줄이자" — 앞에서부터 10개만 남긴다(구조화 데이터도 같게)
+def trim_faq(h):
+    n0 = [0]
+    def cut_pairs(m):
+        pairs = re.findall(r'<h3\b.*?</h3>\s*(?:<p\b.*?</p>\s*)+', m.group(2), re.S); n0[0] = max(n0[0], len(pairs))
+        if len(pairs) <= FAQ_MAX: return m.group(0)
+        head = m.group(2)[:m.group(2).index(pairs[0])]
+        return m.group(1) + head + ''.join(pairs[:FAQ_MAX]) + m.group(3)
+    h = re.sub(r'(<section class="lp-sec lp-faq"[^>]*>)(.*?)(</section>)', cut_pairs, h, flags=re.S)
+    gd = list(re.finditer(r'<div class="gd-fq">.*?</div>', h, re.S))
+    if len(gd) > FAQ_MAX:
+        n0[0] = max(n0[0], len(gd))
+        for m in reversed(gd[FAQ_MAX:]): h = h[:m.start()] + h[m.end():]
+    def ld(m):
+        try: j = json.loads(m.group(2))
+        except Exception: return m.group(0)
+        ch = False
+        for node in (j.get('@graph') if isinstance(j, dict) and '@graph' in j else [j]):
+            if isinstance(node, dict) and node.get('@type') == 'FAQPage' and len(node.get('mainEntity', [])) > FAQ_MAX:
+                node['mainEntity'] = node['mainEntity'][:FAQ_MAX]; ch = True
+        return m.group(1) + json.dumps(j, ensure_ascii=False) + '</script>' if ch else m.group(0)
+    h = re.sub(r'(<script\b[^>]*application/ld\+json[^>]*>)(.*?)</script>', ld, h, flags=re.S)
+    log['faq'] = (n0[0], min(n0[0], FAQ_MAX)) if n0[0] else None
+    return h
+
 def strip_only(h):
     """이미 구역형으로 짜인 홈(mode: strip): 통이미지와 본문 그림만 뺀다. 지도·해시태그·글은 그대로."""
     if MARK in h: return None
@@ -252,6 +277,7 @@ new = strip_only(h) if cfg.get('mode') == 'strip' else build_home(h)
 if new is None:
     print(f'[{D}] home_lp: 홈 본문(home-article)을 찾지 못했거나 이미 적용됨 — 그대로 둠');
 else:
+    new = trim_faq(new)
     if not DRY: home.write_text(new, encoding='utf-8')
 # 카드 쪽: 통이미지(intro-*)가 있는 쪽에서만 그 그림을 뺀다
 for u in set(re.findall(r'"url":\s*"https?://[^/"]+(/[^"]*)"', re.search(r'"@type":\s*"ItemList".*?\]', h, re.S).group(0))) if re.search(r'"@type":\s*"ItemList"', h) else []:
@@ -263,4 +289,4 @@ for u in set(re.findall(r'"url":\s*"https?://[^/"]+(/[^"]*)"', re.search(r'"@typ
     if k:
         log['cards_intro'] += k
         if not DRY: p.write_text(t2, encoding='utf-8')
-print(f'[{D}] home_lp: 구역 {log["sections"]}(보충 {log["extra"]}, 짙은 띠 {log["dark"]}) · 홈 통이미지 {log["intro"]}장·본문 그림 {log["figures"]}장 뺌 · 카드 쪽 통이미지 {log["cards_intro"]}장 뺌' + (' (dry)' if DRY else ''))
+print(f'[{D}] home_lp: 구역 {log["sections"]}(보충 {log["extra"]}, 짙은 띠 {log["dark"]}) · 홈 통이미지 {log["intro"]}장·본문 그림 {log["figures"]}장 뺌 · 카드 쪽 통이미지 {log["cards_intro"]}장 뺌' + (f' · 질문 {log["faq"][0]} → {log["faq"][1]}개' if log.get('faq') else '') + (' (dry)' if DRY else ''))
