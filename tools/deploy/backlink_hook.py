@@ -65,6 +65,7 @@ for sch in cfg.get('schedules', []):
     today = date.fromisoformat(os.environ['BACKLINK_TODAY']) if os.environ.get('BACKLINK_TODAY') else datetime.now(timezone(timedelta(hours=9))).date()
     if sch.get('until') and today > date.fromisoformat(sch['until']): today = date.fromisoformat(sch['until'])
     n = max(0, (today - date.fromisoformat(sch['start'])).days + 1) * int(sch['per_day'])
+    n += int(sch.get('base', 0))   # base: 멈췄다가 다시 시작할 때, 멈추기 전까지 이미 넣은 편수(start 를 다시 시작한 날로 옮기고 그 위에 쌓는다, 2026-12-31)
     if sch.get('include_new'):   # 2026-12-02 14:56 사용자 "새글까지도 포함": 대기 목록을 만든 뒤 발행된 글도 이 사이트 줄 맨 뒤(발행순)에 붙인다
         mylist = list(q['posts'].get(dom, []))
         have = set(mylist) | {s for l in cfg.get('links', []) for s in l.get('posts', {}).get(dom, [])}
@@ -102,7 +103,7 @@ if ex_new and (site / 'content' / 'posts').is_dir():
         if m: cut[md.stem] = m.group(1)
     removed = pages = 0
     for slug, d in cut.items():
-        urls = [e['url'] for e in ex_new if d >= e['from']]
+        urls = [e['url'] for e in ex_new if d >= e['from'] and not (e.get('to') and d >= e['to'])]   # to: 그 시각 뒤 글에는 다시 넣는다(2026-12-31)
         if not urls: continue
         p = out / 'blog' / slug / 'index.html'
         if not p.is_file(): continue
