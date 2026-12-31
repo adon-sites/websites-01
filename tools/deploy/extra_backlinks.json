@@ -433,12 +433,13 @@
       "keyword": "강서구치과",
       "url": "https://k-dentalinfo.co.kr/",
       "start": "2026-12-31",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
+      "per_day": 300,
+      "queue_file": "backlink_queue_gangseodental.json",
       "enabled": true,
       "include_new": true,
       "new_now": true,
-      "note": "2026-12-31 신규 사이트(강서구 치과 | 서울큰치과, 버전3) 실제 주소 확인 뒤 — 12-18 규칙: 새 병원 사이트는 열리면 묻지 않고 새 마케팅 글에 발행 때 바로 넣는다(기존 글 0, 기간 제한 없음). 예전 글 3,000편(하루 300 x 10일)은 사용자에게 물은 뒤."
+      "note": "2026-12-31 13:16 사용자 \"통보하고 예전글 백링크 넣어줘 새글발행때도 백링크 들어가게 설정해주고\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 울산리프팅 목록 사본.",
+      "until": "2027-01-09"
     }
   ],
   "exclude_new": [
