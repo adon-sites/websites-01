@@ -78,6 +78,9 @@ if builder in ('python-generator', 'wpstatic', 'static'):
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'card_override_hook.py'), str(site)])
     # 사이트 이름 키워드 띄어쓰기 — 카드 쪽(홈은 desc_hook)(home_descriptions.json title_kw, 2026-12-25 사용자)
     subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'sitename_space_hook.py'), str(site)])
+# 병원 홈을 글만으로 짠 구역형 틀로(통이미지·본문 그림 뺌, home_lp.json 등록 도메인만, 맨 끝에서 — 2026-12-31 사용자)
+if (Path(__file__).resolve().parent / 'home_lp_hook.py').is_file():
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'home_lp_hook.py'), str(site)])
 (site / '.post_kw.json').unlink(missing_ok=True)
 for p in site.rglob('__pycache__'): shutil.rmtree(p, ignore_errors=True)
 print(f'OUT={out}')
