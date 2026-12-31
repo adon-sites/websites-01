@@ -11,7 +11,7 @@ usage: python3 -I tools/publish/mkt_guard.py <site-ops 경로> [--detail] [--aso
 
 조건(사용자 2026-11-27 02:18 개정):
  ① registry/mkt_publish.json 의 enabled 가 false ② skip_date 가 오늘(KST) ②' 오늘 기록된 쉼(pauses)의 until 이 아직 안 지남
- ③ 오늘(KST, count_from 이후) 끝난 자동(push) 배포가 20건 이상이면 "세는 실패" 비율이 10% 초과일 때, 20건 미만이면 실제 실패가 3건 이상일 때
+ ③ 오늘(KST, count_from 이후) 끝난 자동(push) 배포가 20건 이상이면 "세는 실패"가 3건 이상이면서 비율이 10% 초과일 때(3건 조건은 2027-01-01 추가), 20건 미만이면 실제 실패가 3건 이상일 때
  ④ 줄 서 있는(queued·pending) 배포가 90분 넘게 대기(2026-12-18 사용자 승인으로 30분 → 90분)
  ③④에 걸리면 그날 전체를 건너뛰지 않고 1시간만 쉰다. 쉬는 시간이 지나 다시 검사해 통과하면 자동으로 재개한다(GO, 재개 시각 기록).
  같은 날 세 번째로 걸리면 skip_date 를 오늘로 적어 그날 남은 발행을 멈춘다.
@@ -26,6 +26,7 @@ REPO = 'adon-sites/websites-01'
 KST = datetime.timezone(datetime.timedelta(hours=9)); UTC = datetime.timezone.utc
 PAUSE_MIN = 60; MAX_PAUSES = 2          # 하루에 두 번까지는 1시간 쉬고, 세 번째에 그날 멈춤
 MIN_DONE = 20; MIN_FAILS = 3; RATE = 0.10
+MIN_BAD = 3      # 2027-01-01 사용자 "마케팅 발행글은 30편 진행해": 세는 실패가 3건 이상일 때만 비율(10%)을 본다. 자동 교체 취소·확인 대기를 빼면 분모가 한 자리로 줄어 '확인 안 된 취소 1건 = 11%'로 날마다 걸리던 것(12-18~12-31 실제 실패 0인데 하루 평균 8편)을 막는다
 CONFIRM_SEC = 90 * 60; WAIT_SEC = 90 * 60   # 2026-12-18 사용자 "고쳐서 진행해줘": 배포 한 번이 23~59분 걸려 30분 기준이 매일 오판(12-10~12-17 실제 실패 1건인데 날마다 세 번 걸려 낮에 멈춤) → 90분
 asof = None
 if '--asof' in sys.argv: asof = datetime.datetime.fromisoformat(sys.argv[sys.argv.index('--asof') + 1])
@@ -50,11 +51,13 @@ def analyse(start):
         return jobs[rid]
     def later_ok(r, left):
         """left 의 사이트가 r 뒤의 push 실행에서 올라갔는지 → (아직 안 올라간 곳, 확인 못 한 뒤 실행이 남았는지)"""
-        pending = False
+        pending = False; seen = 0
         for x in [x for x in push if x[3] > r[3]]:
             if not left: break
             if x[1] != 'completed': pending = True; continue
+            if x[2] == 'success': seen += 1
             j = run_jobs(x[0]); left = [s for s in left if j.get(s) != 'success']
+        later_ok.seen = seen      # r 뒤에 성공으로 끝난 자동 배포 수(0 이면 확인할 기회가 아직 없었던 것)
         return left, pending
     done = [r for r in push if r[1] == 'completed']; fails = []
     for r in [x for x in done if x[2] in ('failure', 'timed_out')]:
@@ -65,7 +68,9 @@ def analyse(start):
         sites = sorted({p.split('/')[1] for (p,) in gh(f'repos/{REPO}/commits/{r[5]}', '.files[]|[.filename]|@tsv') if p.startswith('sites/')})
         own = run_jobs(r[0]); left, pending = later_ok(r, [s for s in sites if own.get(s) != 'success'])
         fresh = (now - Z(r[3])).total_seconds() <= CONFIRM_SEC   # 확인 대기는 취소된 지 90분 안일 때만(2026-12-18, 그 전 30분). 그 뒤에도 확인이 안 되면 실패로 센다
-        (replaced if not left else waiting_confirm if (pending and fresh) else unconfirmed).append((r[0], r[3], sites, left))
+        # 2027-01-01: 뒤에 성공한 자동 배포가 하나도 없으면(쉬는 동안에는 새 배포가 없다) 확인할 기회가 없었던 것이므로 실패로 세지 않고 확인 대기로 둔다.
+        #   다만 취소된 지 3시간이 넘도록 성공한 배포가 없으면 실패로 센다. 쉬는 1시간 동안 앞선 취소들이 '확인 안 된 취소'로 넘어가 두 번째·세 번째로 다시 걸리던 일을 막는다.
+        (replaced if not left else waiting_confirm if ((pending and fresh) or (later_ok.seen == 0 and (now - Z(r[3])).total_seconds() <= 3 * 3600)) else unconfirmed).append((r[0], r[3], sites, left))
     waiting = [r for r in rows if r[1] in ('queued', 'pending', 'waiting', 'requested')]
     old = [r for r in waiting if (now - Z(r[3])).total_seconds() > WAIT_SEC]
     return dict(runs=len(rows), manual=len(rows) - len(push), done=len(done), fails=fails, replaced=replaced, unconfirmed=unconfirmed, waiting_confirm=waiting_confirm, waiting=waiting, old=old)
@@ -76,7 +81,7 @@ def verdict(a):
     back = sum(1 for f in a['fails'] if f[2] and not f[3])
     stat = (f'자동 배포 {a["done"]}건 끝남 · 실제 실패 {len(a["fails"])}' + (f'(그중 {back}건은 뒤 배포에서 다시 올라감)' if a['fails'] else '') +
             f' · 자동 교체 취소 {len(a["replaced"])}(뒤 배포에서 올라간 것 확인) · 확인 안 된 취소 {len(a["unconfirmed"])} · 확인 대기 {len(a["waiting_confirm"])} · 수동 배포 {a["manual"]}(세지 않음) · 대기 {len(a["waiting"])}')
-    if a['done'] >= MIN_DONE and base > 0 and bad / base > RATE: return True, f'세는 실패 {bad}/{base} = {bad * 100 // base}% (10% 초과)', stat
+    if a['done'] >= MIN_DONE and base > 0 and bad >= MIN_BAD and bad / base > RATE: return True, f'세는 실패 {bad}/{base} = {bad * 100 // base}% (10% 초과)', stat
     if a['done'] < MIN_DONE and len(a['fails']) >= MIN_FAILS: return True, f'자동 배포 {MIN_DONE}건이 끝나기 전에 실제 실패 {len(a["fails"])}건', stat
     if a['old']: return True, f'배포 대기 90분 초과 {len(a["old"])}건 (가장 오래된 것 {min(r[3] for r in a["old"])} 생성)', stat
     return False, '', stat
