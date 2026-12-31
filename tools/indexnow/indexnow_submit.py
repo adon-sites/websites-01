@@ -98,6 +98,12 @@ def main():
         frozen = set(_j.load(open(_o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), "deploy", "frozen.json"), encoding="utf-8")).get("frozen") or [])
     except Exception:
         frozen = set()
+    # 사용자가 동결 사이트 통보를 직접 지시한 때에만: tools/indexnow/allow_frozen_once.txt 에 적힌 도메인은 이번 한 번 보낸다(보낸 뒤 파일을 비운다)
+    try:
+        once = {x.strip() for x in open(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)), "allow_frozen_once.txt"), encoding="utf-8") if x.strip() and not x.startswith("#")}
+    except Exception:
+        once = set()
+    frozen -= once
     for domain in domains:
         if domain in frozen:
             print(f"[{domain}] 배포 동결 사이트 → 통보 안 함(frozen.json)")
