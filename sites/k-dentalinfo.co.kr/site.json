@@ -1,0 +1,30 @@
+{
+  "domain": "k-dentalinfo.co.kr",
+  "group": "hospital",
+  "repo_old": "",
+  "mode": "static",
+  "builder": "static",
+  "url": "https://k-dentalinfo.co.kr",
+  "shard": 2,
+  "worker": "static-host-01",
+  "sources": "sources-01/k-dentalinfo.co.kr",
+  "build": null,
+  "dist": "public",
+  "static_dir": null,
+  "name": "서울큰치과",
+  "post_url": "/<slug>/",
+  "prefixes": [],
+  "backlink_html": "<p class=\"backlink\" style=\"margin:18px 0 0;font-size:.95rem\">서울큰치과 안내: <a href=\"https://k-dentalinfo.co.kr/\">강서구치과</a></p>",
+  "posts_per_day": 0,
+  "posts_per_run": 0,
+  "posts_per_run_rule": "발행 0편 고정 — 버전3: 개별 글은 D+6일 100편, D+21일 50편을 사용자에게 묻고 한 번에 올린다(예약 발행 없음).",
+  "check_tool": "tools/check_post.py",
+  "pick_tool": "tools/pick_source.py",
+  "content_posts": "public/<slug>/index.html",
+  "protected_paths": [
+    "404.html"
+  ],
+  "created_at": "2026-12-31",
+  "home_v3_question": true,
+  "notes": "버전3 질문형 홈(runbooks/NEW_SITE_V3_QUESTION_HOME.md) 첫 사이트. 서울큰치과 두 번째 사이트(첫 번째 keundental-info.co.kr = 양천구치과, 동결 중 — 건드리지 않는다). 홈 주제 A '치과가 무서워 미뤄 온 치료, 어떻게 시작할까'. 카드 6쪽은 루트 주소(/implant/ 등), 본문 글 없음. 생성기 site-ops/generators/k-dentalinfo.co.kr/build.py. 배포 뒤 사용자가 말하기 전까지 홈·카드 재배포 금지."
+}
