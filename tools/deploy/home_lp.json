@@ -272,7 +272,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "css": "@media(min-width:1101px){#qm-side{transform:translateY(-50%) scale(.74)!important;transform-origin:right center}.contact-rail{display:none!important}}"
   },
   "saeronidentalinfo.co.kr": {
    "extra": [

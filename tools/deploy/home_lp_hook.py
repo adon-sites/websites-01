@@ -48,6 +48,12 @@ class Top(HTMLParser):
 def blocks(src): return Top(src).out
 def inner(raw): return raw[raw.index('>') + 1: raw.rindex('<')]
 
+# 2027-01-01 16:02 사용자 "왼쪽 목차쪽 퀵메뉴가 스크롤하면 아래가 잘린다": 왼쪽 안내를 촘촘하게 줄이고, 그래도 화면보다 길면 그 안에서 스크롤되게 한다.
+SIDE_FIT = '''.lp-toc{list-style:decimal outside}.lp-side .lp-toc{padding-left:24px}.lp-toc li{display:list-item}
+@media(min-width:981px){.lp-side{top:84px;gap:8px;font-size:.84rem;max-height:calc(100vh - 100px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.lp-side .lp-box{padding:14px 16px 13px}.lp-side .lp-label{margin-bottom:8px;font-size:.66rem}.lp-side .lp-box b.t{font-size:.94rem;margin-bottom:6px}.lp-side .lp-box p{margin-bottom:6px;line-height:1.55}
+.lp-side .lp-btn{padding:8px 8px;margin-top:6px}.lp-side .lp-btn.p small{display:none}.lp-side .lp-box dl{gap:3px 10px}.lp-side .lp-toc{line-height:1.45;font-size:.8rem}.lp-side .lp-toc li{margin:2px 0}}
+'''
 CSS = '''.lp{max-width:1200px;margin:0 auto;padding:44px 20px 10px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:0 34px;align-items:start}
 .lp-side{position:sticky;top:96px;display:grid;gap:12px;font-size:.93rem}.lp-box{background:var(--paper,#fff);border:1px solid var(--line,#e5e5e5);padding:22px 22px 20px}
 .lp-label{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:.72rem;font-weight:800;letter-spacing:.2em;color:var(--brand,#333)}.lp-label:before{content:"";width:22px;height:2px;background:var(--brand,#333);flex:none}
@@ -247,7 +253,7 @@ def build_home(h):
     new = (f'{MARK}\n<article class="lp" id="guide">\n<aside class="lp-side">\n' + '\n'.join(side) + '\n</aside>\n<div class="lp-main">\n' + hero + '\n' + '\n'.join(out_secs) + '\n'
            + faq_html + '\n' + refs_html + '\n' + way + '\n' + (f'<p class="lp-fine">{disc.group(1)}</p>\n' if disc else '') + '</div>\n</article>\n')
     h2 = h[:start] + new + h[end:]
-    return h2.replace('</head>', f'<style id="lp-home">{CSS}</style>\n</head>', 1)
+    return h2.replace('</head>', f'<style id="lp-home">{CSS}{SIDE_FIT}{cfg.get("css", "")}</style>\n</head>', 1)
 
 FAQ_MAX = int(cfg.get('faq_max', 10))      # 사용자 2026-12-31 20:13 "자주 묻는 질문 10개 정도로 줄이자" — 앞에서부터 10개만 남긴다(구조화 데이터도 같게)
 def trim_faq(h):
