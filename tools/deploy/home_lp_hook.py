@@ -2,7 +2,7 @@
 """home_lp_hook.py — 병원 사이트 홈을 '글만으로 짠 구역형' 틀로 다시 그린다(빌드 출력에만, 멱등). 설정 tools/deploy/home_lp.json 의 도메인만.
 2026-12-31 19:26 사용자: "통이미지 있는 건 다 없애고 홈 메인에서 텍스트로만 가이드(doctorphill-clinic.com)처럼 체계적으로 구성".
   홈   : 카드 6장은 그대로 → [왼쪽 상담·진료시간·오시는 길·목차 상자 | 오른쪽 머리(H1·소개·한 줄 요약·버튼·진료시간 칸) → 번호 구역(문단·번호 카드·단계·표·묶음 카드) → 자주 묻는 질문 → 관련 자료 → 오시는 길(구글 지도)]
-         통이미지와 본문 사이 그림(안내 그림·사진)은 뺀다. 문장은 그 사이트에 있던 것을 그대로 쓰고, home_lp.json 의 extra 로 구역을 보충할 수 있다.
+         통이미지와 본문 사이 안내 그림은 빼고, 실사진(figure class 에 photo·real·real-photo)은 제자리에 둔다(2027-01-01 12:51 사용자). 문장은 그 사이트에 있던 것을 그대로 쓰고, home_lp.json 의 extra 로 구역을 보충할 수 있다.
   카드 쪽: 통이미지(intro-*)가 있는 쪽에서만 그 그림을 뺀다. 글은 그대로.
 build_site.py 맨 끝에서 부른다(다른 후처리가 끝난 홈을 읽는다). usage: home_lp_hook.py <sites/<도메인>> [--dry]"""
 import html, json, re, sys
@@ -75,6 +75,7 @@ CSS = '''.lp{max-width:1200px;margin:0 auto;padding:44px 20px 10px;display:grid;
 .lp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 20px}.lp-card{border:1px solid var(--line,#e5e5e5);padding:22px 22px 12px;background:var(--paper,#fff)}.lp-card h3{margin:0 0 8px}.lp-card p,.lp-card li{color:var(--ink-2,#555)}.lp-card ul{padding-left:18px;margin:0 0 12px}
 .lp-sec.dark .lp-card{background:transparent;border-color:rgba(255,255,255,.3)}.lp-sec.dark .lp-card p{color:#f1ecf2}
 .lp-note{border-left:4px solid var(--brand,#333);background:var(--tint,#f5f5f5);padding:16px 20px;margin:18px 0 20px;line-height:1.8}.lp-sec.dark .lp-note{background:rgba(255,255,255,.1);border-color:#f3d98b}
+.lp-photo{margin:20px 0 22px}.lp-photo img{display:block;width:100%;height:auto}.lp-photo.sm{max-width:560px}
 .lp-ul{margin:10px 0 18px;padding-left:20px;line-height:1.8}.lp-ul li{margin:4px 0}
 .lp-tbl{overflow-x:auto;margin:18px 0 20px;border:1px solid var(--line,#e5e5e5)}.lp-tbl table{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px;margin:0}.lp-tbl caption{text-align:left;font-weight:800;padding:12px 16px;color:var(--ink,#222);background:var(--tint,#f5f5f5)}
 .lp-tbl thead th{background:var(--brand-deep,#222);color:#fff;text-align:left;padding:12px 16px;border:0}.lp-tbl td,.lp-tbl tbody th{padding:12px 16px;border-top:1px solid var(--line,#e5e5e5);text-align:left;vertical-align:top;line-height:1.7}.lp-tbl tbody th{background:var(--tint,#f5f5f5);color:var(--ink,#222);min-width:112px;max-width:260px}
@@ -95,21 +96,31 @@ def split_title(li):
 
 def lis(raw): return [inner(r) for t, c, r in blocks(inner(raw)) if t == 'li']
 
+def is_photo(cls): return bool({'photo', 'real', 'real-photo'} & set(cls.split()))
+def photo_html(cls, raw):
+    m = re.search(r'<img[^>]+>', raw)
+    return f'<figure class="lp-photo{" sm" if "sm" in cls.split() else ""}">{m.group(0)}</figure>' if m else ''
+
 def render_blocks(bl, first_lead=True):
     out = []; lead_done = not first_lead; i = 0
     n_h3 = sum(1 for t, c, r in bl if t == 'h3')
     while i < len(bl):
         t, c, r = bl[i]
-        if t == 'figure' or (t == 'img') or (t == 'p' and '<img' in r and not text(r)): i += 1; continue
+        if t == 'figure' and is_photo(c):      # 실사진은 그대로 둔다(사용자 2027-01-01 12:51 "실사진 원래 사용하던 거 그대로 텍스트 중간중간")
+            out.append(photo_html(c, r)); log['photos'] = log.get('photos', 0) + 1; i += 1; continue
+        if t == 'figure' or (t == 'img') or (t == 'p' and '<img' in r and not text(r)): log['figures'] += 1; i += 1; continue
         if t == 'h3' and n_h3 >= 2:
-            cards = []
+            cards = []; held = []
             while i < len(bl) and bl[i][0] == 'h3':
                 card = [bl[i][2]]; i += 1
                 while i < len(bl) and bl[i][0] in ('p', 'ul') and 'ex' not in bl[i][1].split():
                     card.append(re.sub(r'^<ul[^>]*>', '<ul>', bl[i][2]) if bl[i][0] == 'ul' else bl[i][2]); i += 1
-                while i < len(bl) and bl[i][0] == 'figure': i += 1
+                while i < len(bl) and bl[i][0] == 'figure':
+                    if is_photo(bl[i][1]): held.append(photo_html(bl[i][1], bl[i][2])); log['photos'] = log.get('photos', 0) + 1
+                    else: log['figures'] += 1
+                    i += 1
                 cards.append('<div class="lp-card">' + ''.join(card) + '</div>')
-            out.append('<div class="lp-grid">' + ''.join(cards) + '</div>'); continue
+            out.append('<div class="lp-grid">' + ''.join(cards) + '</div>'); out += held; continue
         if t == 'p':
             cl = c.split()
             if 'ex' in cl or 'note' in cl: out.append(f'<p class="lp-note">{inner(r)}</p>')
@@ -176,7 +187,7 @@ def build_home(h):
     body = b2.group(1) if b2 else ''
     faq = re.search(r'<section class="faq2"[^>]*>(.*?)</section>', seg, re.S); refs = re.search(r'<section class="refs"[^>]*>(.*?)</section>', seg, re.S)
     more = re.search(r'<p class="more-line">.*?</p>', seg, re.S); disc = re.search(r'<p class="disclaimer">(.*?)</p>', seg, re.S)
-    log['figures'] = len(re.findall(r'<figure', body))
+    log['figures'] = 0
     tel = re.search(r'href="tel:([0-9+\-]+)"[^>]*>(?:(?!</a>).)*?(\d{2,4}-\d{3,4}-\d{4}|1\d{3}-\d{4})', h, re.S)
     telh, teln = (tel.group(1), tel.group(2)) if tel else ('', '')
     if not teln:
@@ -204,7 +215,7 @@ def build_home(h):
     out_secs = []; toc = []; last_dark = -9; darks = 0
     for n, s in enumerate(secs, 1):
         bl = blocks(s['html']); kinds = [t for t, c, r in bl if t not in ('figure',)]
-        plain = all(t == 'p' for t in kinds) and 1 <= len(kinds) <= 3
+        plain = all(t == 'p' for t in kinds) and 1 <= len(kinds) <= 3 and not any(t == 'figure' and is_photo(c) for t, c, r in bl)
         dark = plain and n > 1 and n - last_dark > 2 and darks < 2
         if dark: last_dark = n; darks += 1
         out_secs.append(f'<section class="lp-sec{" dark" if dark else ""}" id="{s["id"]}">\n<p class="lp-label">{n:02d}</p>\n<h2>{s["h2"]}</h2>\n{render_blocks(bl)}\n</section>')
@@ -268,7 +279,7 @@ def strip_only(h):
     if MARK in h: return None
     h2, a = re.subn(r'<img[^>]+/images/intro-[^>]+>', '', h); m = re.search(r'<main[^>]*>.*</main>', h2, re.S)
     if not m: return None
-    seg, b = re.subn(r'<figure class="cv2-fig[^"]*">.*?</figure>', '', m.group(0), flags=re.S)
+    seg, b = re.subn(r'<figure class="cv2-fig(?![^"]*\b(?:photo|real)\b)[^"]*">.*?</figure>', '', m.group(0), flags=re.S)      # 안내 그림만 빼고 실사진은 둔다
     log['intro'] = a; log['figures'] = b; log['sections'] = len(re.findall(r'<h2', seg))
     return h2[:m.start()] + MARK + seg + h2[m.end():]
 
@@ -288,4 +299,4 @@ for u in set(re.findall(r'"url":\s*"https?://[^/"]+(/[^"]*)"', re.search(r'"@typ
     if k:
         log['cards_intro'] += k
         if not DRY: p.write_text(t2, encoding='utf-8')
-print(f'[{D}] home_lp: 구역 {log["sections"]}(보충 {log["extra"]}, 짙은 띠 {log["dark"]}) · 홈 통이미지 {log["intro"]}장·본문 그림 {log["figures"]}장 뺌 · 카드 쪽 통이미지 {log["cards_intro"]}장 뺌' + (f' · 질문 {log["faq"][0]} → {log["faq"][1]}개' if log.get('faq') else '') + (' (dry)' if DRY else ''))
+print(f'[{D}] home_lp: 구역 {log["sections"]}(보충 {log["extra"]}, 짙은 띠 {log["dark"]}) · 홈 통이미지 {log["intro"]}장·안내 그림 {log["figures"]}장 뺌·실사진 {log.get("photos", 0)}장 둠 · 카드 쪽 통이미지 {log["cards_intro"]}장 뺌' + (f' · 질문 {log["faq"][0]} → {log["faq"][1]}개' if log.get('faq') else '') + (' (dry)' if DRY else ''))
