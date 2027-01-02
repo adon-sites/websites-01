@@ -15,6 +15,58 @@ def load_v5():
 
 def nchars(t): return len(re.sub(r'\s+', '', t))
 
+# ── 글 품질 검사(2027-01-02 사용자 "마케팅 새 글 발행할때 컨텐츠 퀄리티좀 더 올리자": AI 티 줄이기 · 구체적인 사례·숫자 · 주제 겹침 줄이기) ──
+BAN = ['결론적으로', '정리하자면', '요약하자면', '알아보겠습니다', '살펴보겠습니다', '게임 체인저', '패러다임', '시너지', '한 단계 도약',
+       '무엇보다 중요한', '도움이 되길', '경우에 따라 다를 수', '에 있어서', '뿐만 아니라', '의 시대', '단순히']
+CONCRETE = re.compile(r'\d|["“”‘’\']|예를 들어|가령|라고 적|라고 쓰|라고 묻|라고 말|해 봅시다|떠올려')
+STOP = set('어떻게 무엇 무엇을 무엇부터 하나요 나요 할까요 있나요 되나요 이유 방법 기준 순서 확인 점검 안내 정보 경우 때 어떤 어디 왜 먼저 해야 써야 봐야'.split())
+def _core(t): return {w for w in re.findall(r'[가-힣A-Za-z]{2,}', t) if w not in STOP}
+def _ending(sent):
+    t = re.sub(r'[.?!"”’\')\]]+$', '', sent.strip())
+    return t[-3:]
+def quality(site, slug, meta, doc, F, W):
+    paras = [b[1] for s in doc['sections'] for b in s['blocks'] if b[0] == 'p']
+    text = '\n'.join(paras) + '\n' + '\n'.join(' '.join(a) for _, a in doc['faq'])
+    for b in BAN:
+        if b in text: F.append(f'상투적인 표현 "{b}" — 그 문장을 지우거나 구체적인 말로 바꾸세요')
+    # 같은 어미가 이어지는 구간(문단 안에서)
+    worst = 0
+    for p in paras:
+        ends = [_ending(x) for x in re.split(r'(?<=[.?!])\s+', p) if len(x.strip()) > 6]; run = 1
+        for x, y in zip(ends, ends[1:]):
+            run = run + 1 if x == y else 1; worst = max(worst, run)
+    if worst >= 4: F.append(f'같은 어미로 끝나는 문장이 {worst}개 이어짐 — 3개를 넘지 않게 문장 길이와 끝맺음을 바꾸세요')
+    elif worst == 3: W.append('같은 어미로 끝나는 문장이 3개 이어지는 곳이 있음')
+    n_can = text.count('수 있습니다')
+    if n_can > 5: F.append(f'"~수 있습니다"가 {n_can}번 — 단정할 수 있는 문장은 단정하고 3번 이하로 줄이세요')
+    elif n_can > 3: W.append(f'"~수 있습니다"가 {n_can}번(3번 이하 권장)')
+    n_cl = sum(text.count(k) for k in ('중요합니다', '필요합니다', '도움이 됩니다'))
+    if n_cl > 4: F.append(f'"중요합니다·필요합니다·도움이 됩니다"로 끝나는 문장이 {n_cl}개 — 무엇이 왜 그런지 적는 문장으로 바꿔 2개 이하로')
+    elif n_cl > 2: W.append(f'"중요합니다·필요합니다·도움이 됩니다" {n_cl}개(2개 이하 권장)')
+    # 구체성: 절마다 숫자·따옴표로 든 예시 문장·"예를 들어" 가운데 하나는 있어야 한다(표 안의 것도 셈)
+    lack = []
+    for i, s in enumerate(doc['sections'], 1):
+        t = ' '.join(b[1] for b in s['blocks'] if b[0] == 'p') + ' ' + ' '.join(' '.join(map(str, r)) for b in s['blocks'] if b[0] == 'table' for r in b[3])
+        if not CONCRETE.search(t): lack.append(i)
+    if len(lack) >= 3: F.append(f'소제목 {", ".join(map(str, lack))} 절에 구체적인 예가 없음 — 절마다 따옴표로 든 예시 문장, 원문에 있는 숫자, "예를 들어 …" 장면 가운데 하나를 넣으세요')
+    elif lack: W.append(f'소제목 {lack[0]} 절에 구체적인 예(예시 문장·숫자·장면)가 없음')
+    # 주제 겹침: 같은 사이트의 다른 글과 제목 핵심어가 겹치는 정도
+    mine = _core(meta.get('title', '')); best = (0, '')
+    if len(mine) >= 3:
+        for md in (site / 'content' / 'posts').glob('*.md'):
+            if md.stem == slug: continue
+            try: head = md.open(encoding='utf-8').read(400)
+            except OSError: continue
+            m = re.search(r'^title:\s*(.+)$', head, re.M)
+            if not m: continue
+            other = _core(m.group(1))
+            if len(other) < 3: continue
+            r = len(mine & other) / min(len(mine), len(other))
+            if r > best[0]: best = (r, m.group(1).strip())
+        if best[0] >= 0.75: F.append(f'이 사이트에 제목이 거의 같은 글이 이미 있음({int(best[0]*100)}% 겹침): "{best[1]}" — 독자·상황·질문을 바꿔 다른 각도로 쓰세요')
+        elif best[0] >= 0.6: W.append(f'제목 핵심어가 {int(best[0]*100)}% 겹치는 글이 있음: "{best[1]}"')
+
+
 def main():
     a = sys.argv[1:]; kw = None
     if '--keyword' in a: i = a.index('--keyword'); kw = a[i + 1]; del a[i:i + 2]
@@ -66,6 +118,7 @@ def main():
         if d.tzinfo is None: F.append('date 에 +09:00 없음')
         elif d > datetime.datetime.now(datetime.timezone.utc): F.append('date 가 미래 시각 — 공개되지 않음')
     except ValueError: F.append('date 형식 오류(YYYY-MM-DDTHH:MM:SS+09:00)')
+    quality(site, slug, meta, doc, F, W)
     for w in W: print('WARN', w)
     for f in F: print('FAIL', f)
     print(f'[{"FAIL" if F else "PASS"}] {site.name}/{slug} — v5 구조: 소제목 {len(doc["sections"])} · 표 {sum(1 for s in doc["sections"] for b in s["blocks"] if b[0]=="table")} · FAQ {len(doc["faq"])} · 태그 {len(doc["tags"])} · 본문 {body}자')
