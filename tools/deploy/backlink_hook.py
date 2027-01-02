@@ -112,3 +112,60 @@ if ex_new and (site / 'content' / 'posts').is_dir():
             t, k = re.subn(r'<li><a href="' + re.escape(html.escape(u.rstrip('/'), quote=True)) + r'/?"[^>]*>[^<]*</a></li>', '', t); removed += k
         if removed > n0: p.write_text(t, encoding='utf-8'); pages += 1
     print(f'[{dom}] 새 글 제외: {pages}편에서 링크 {removed}개 뺌 (대상 {", ".join(e["url"] for e in ex_new)})')
+
+# 하루 정해진 개수만(2027-01-02 18:16 사용자 "병원페이지 하루 백링크 60~80개 사이 랜덤으로 들어가게끔 설정해줘. 매일 들어가야해", 목록 밖 병원은 "하루 10~20건"):
+# extra_backlinks.json 의 daily_quota {from, start_day, sites[27], slots, groups[{min,max,urls}]}.
+#  - from 이후에 발행된 글에만 적용한다. 그 전 글의 링크는 건드리지 않는다.
+#  - 날짜 D·주소 U 마다 N = min + h(U,D) % (max-min+1) 개. N 을 마케팅 27곳에 나눈다(몫은 모두에게, 나머지는 h 순서로 앞선 곳에 1개씩).
+#  - 이 사이트 몫 q 는 그날 이 사이트 글의 발행 순번(0~slots-1) 가운데 h 로 고른 q 자리의 글에 둔다. 나머지 글에서는 그 링크 줄을 뺀다.
+#  - 그날 글이 덜 나가 고른 자리가 비면, 날짜가 지난 뒤(다음 빌드) 그날 나간 다른 글로 옮겨 채운다 → 글이 q 편 이상 나간 날은 개수가 맞는다.
+#  - start_day 전 날짜(from 은 지났지만 아직 시작 전)는 0개 — 2027-01-02 는 이미 72개가 들어가 있어 더 넣지 않는다.
+# 빌드 때마다 같은 결과가 나온다(날짜·주소·사이트·순번의 해시만 쓴다).
+dq = cfg.get('daily_quota') or {}
+if dq.get('groups') and dom in (dq.get('sites') or []) and (site / 'content' / 'posts').is_dir():
+    import hashlib
+    def _h(*a): return int(hashlib.sha1('|'.join(map(str, a)).encode()).hexdigest()[:12], 16)
+    def dq_quota(u, day, lo, hi, sites, me):
+        n = lo + _h('n', u, day) % (hi - lo + 1)
+        base, rem = divmod(n, len(sites))
+        order = sorted(sites, key=lambda s: _h('s', u, day, s))
+        return base + (1 if me in order[:rem] else 0)
+    def dq_pick(u, day, me, q, slots, n_posts, done):
+        """이 사이트에서 링크를 둘 글의 순번 집합. done=True(지난 날짜)면 빈 자리를 그날 나간 글로 옮긴다."""
+        want = sorted(range(slots), key=lambda k: _h('k', u, day, me, k))[:q]
+        got = set(k for k in want if k < n_posts)
+        if done and n_posts:
+            for k in sorted(k for k in want if k >= n_posts):
+                j = k % n_posts
+                for _ in range(n_posts):
+                    if j not in got: got.add(j); break
+                    j = (j + 1) % n_posts
+        return got
+    kst_today = datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d')
+    days = {}
+    for md in (site / 'content' / 'posts').glob('*.md'):
+        m = re.search(r'^date:\s*["\']?([0-9T:+\-]+)', md.read_text(encoding='utf-8')[:800], re.M)
+        if m: days.setdefault(m.group(1)[:10], []).append((m.group(1), md.stem))
+    slots = int(dq.get('slots', 30)); removed = pages = kept = 0
+    for day, posts in days.items():
+        if day < dq['from'][:10]: continue
+        posts.sort(); n_posts = len(posts); done = day < kst_today
+        keep = {}   # 주소 → 순번 집합
+        for g in dq['groups']:
+            for u in g['urls']:
+                q = 0 if day < dq.get('start_day', dq['from'][:10]) else dq_quota(u, day, g['min'], g['max'], dq['sites'], dom)
+                keep[u] = dq_pick(u, day, dom, q, slots, n_posts, done)
+        for k, (d, slug) in enumerate(posts):
+            if d < dq['from']: continue
+            p = out / 'blog' / slug / 'index.html'
+            if not p.is_file(): continue
+            t = p.read_text(encoding='utf-8'); n0 = removed
+            for u, ks in keep.items():
+                pat = r'<li><a href="' + re.escape(html.escape(u.rstrip('/'), quote=True)) + r'/?"[^>]*>[^<]*</a></li>'
+                if k in ks:      # 남기는 글: 같은 주소가 두 줄이면 한 줄만 둔다(하루 개수가 두 배로 세어지지 않게)
+                    kept += 1; hits = list(re.finditer(pat, t))
+                    for m in reversed(hits[1:]): t = t[:m.start()] + t[m.end():]; removed += 1
+                    continue
+                t, c = re.subn(pat, '', t); removed += c
+            if removed > n0: p.write_text(t, encoding='utf-8'); pages += 1
+    print(f'[{dom}] 하루 정해진 개수: {dq["from"]} 뒤 글 {pages}편에서 링크 {removed}개 뺌 · 남긴 자리 {kept}개')

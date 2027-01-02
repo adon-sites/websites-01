@@ -1,468 +1,557 @@
 {
-  "_doc": "지정한 기존 글에만 링크 1개를 더한다(backlink_hook.py). 지금 형식 글은 '관련 사이트 안내' 목록 끝, 예전 형식 글은 '병원 홈페이지 안내' 목록 끝. 새 글·목록 밖 글에는 넣지 않는다. links = 고정 목록. schedules = 대기 목록(queue_file)에서 하루 per_day 편씩 순서대로 늘려 가는 예약분(2026-12-02 추가).",
-  "links": [
-    {
-      "keyword": "청담동피부과",
-      "url": "https://cheongdamskin-info.com/",
-      "added": "2026-11-28",
-      "note": "2026-11-28 20:49 사용자 지시: 네이버 site: 검색 결과에 보인 글 130편에만(23곳, 사이트당 5~6편; 지금 형식 85 + 예전 형식 45). 0편 4곳: ad-oncommunication02.com·06.co.kr·07co.kr, jhcommunication03.co.kr. 다른 병원 추가 금지. 새 글 제외. 처음 뽑았던 500편 목록은 쓰지 않음(브랜치 backlink-cheongdamskin 에만 남음).",
-      "posts": {
-        "ad-oncommunication01.co.kr": [
-          "hospital-info-match-check-before-search-promotion",
-          "health-4452-0109",
-          "symptom-and-treatment-name-reader-split",
-          "consult-flow-from-symptom-post-to-booking",
-          "adon-guide-598"
-        ],
-        "ad-oncommunication03.co.kr": [
-          "health-info-1002",
-          "blog-report-beyond-search-ranking",
-          "health-info-1352",
-          "clinic-blog-topic-and-keyword-planning-sheet",
-          "health-info-2477",
-          "question-style-blog-titles-answer-first-paragraph"
-        ],
-        "ad-oncommunication04.co.kr": [
-          "health-info-1003",
-          "health-info-0853",
-          "hospital-blog-topic-keyword-question-sheet",
-          "hospital-blog-homepage-fact-mismatch-checklist",
-          "health-info-4403",
-          "specialty-category-blog-post-role-split"
-        ],
-        "ad-oncommunication05.co.kr": [
-          "health-info-0304",
-          "online-ad-agency-scope-selection-guide",
-          "health-info-4629",
-          "health-info-3579",
-          "health-info-0604",
-          "health-info-0154"
-        ],
-        "ad-oncommunication08.co.kr": [
-          "health-info-0332",
-          "health-info-4282",
-          "health-4452-3005",
-          "health-info-3457",
-          "place-visitor-next-question-repeated-calls",
-          "health-info-1482"
-        ],
-        "ad-oncommunication09.com": [
-          "orthopedic-symptom-vs-disease-page-split",
-          "orthopedic-keyword-competition-reading",
-          "joint-spine-content-split-criteria",
-          "orthopedic-search-questions-symptom-part-test-visit",
-          "orthopedic-homepage-symptom-care-visit-structure",
-          "orthopedic-symptom-vs-exam-article-roles"
-        ],
-        "ad-oncompany01.co.kr": [
-          "dermatology-search-question-content-layout",
-          "skin-concern-types-visit-questions",
-          "skin-procedure-side-effect-questions-by-type",
-          "health-4452-1360",
-          "skin-clinic-visit-info-before-region-name",
-          "health-4452-5606"
-        ],
-        "ad-oncompany02.co.kr": [
-          "health-4452-0146",
-          "dental-visit-info-by-living-area",
-          "health-4452-1361",
-          "small-team-dental-metrics-monthly-sheet",
-          "dental-agency-contract-scope-review"
-        ],
-        "ad-oncompany03.com": [
-          "vision-correction-search-question-stages-page-split",
-          "eye-test-guide-before-visit-and-results",
-          "eye-clinic-blog-to-site-landing-choice",
-          "eye-pain-wording-no-guarantee",
-          "health-4452-1578"
-        ],
-        "ad-oncompany04.com": [
-          "regional-homepage-prerank-site-state-check",
-          "clinic-site-and-place-fact-alignment",
-          "online-consultation-info-order-checks",
-          "health-info-3836",
-          "topic-expansion-new-post-criteria"
-        ],
-        "ad-oncompany05co.kr": [
-          "health-info-1062",
-          "health-info-3887",
-          "ad-agency-search-topic-scope-guide",
-          "health-4452-1148",
-          "ad-agency-scope-assets-contract-check",
-          "shoulder-pain-ad-copy-agency-alignment-points"
-        ],
-        "ad-oncompany06.com": [
-          "health-info-3838",
-          "health-info-0613",
-          "ad-agency-work-scope-before-quote",
-          "agency-quote-error-fix-owner-deadline-check",
-          "agency-monthly-report-vs-live-page-check",
-          "health-info-4063"
-        ],
-        "ad-oncompany07.com": [
-          "care-hospital-guardian-inquiry-info-flow",
-          "care-hospital-notice-guardian-question-order",
-          "visiting-hours-notice-checked-date-label",
-          "nursing-hospital-guardian-first-questions",
-          "rehab-hospital-family-info-scope"
-        ],
-        "ad-oncompany08.com": [
-          "health-info-3890",
-          "health-info-0390",
-          "ad-proposal-landing-page-channel-connection-review",
-          "ad-agency-contract-scope-check",
-          "health-info-0665",
-          "hospital-ad-production-owner-check"
-        ],
-        "ad-oncompany09.co.kr": [
-          "ad-agency-online-exposure-contract-checklist",
-          "multi-channel-ad-media-official-info-first",
-          "agency-quote-comparison-tasks-and-access-rights",
-          "agency-report-questions-over-post-count",
-          "ad-agency-comparison-work-scope-sheet",
-          "health-info-4191"
-        ],
-        "jhcommunication01.co.kr": [
-          "health-info-0617",
-          "agency-contract-scope-itemized-reading",
-          "post-publish-error-fix-deadline-owner-contract",
-          "collaboration-scope-comparing-ad-agencies",
-          "agency-monthly-report-items-beyond-rank",
-          "proposal-review-question-order-basics"
-        ],
-        "jhcommunication02.co.kr": [
-          "dental-outsourcing-contract-scope-review",
-          "health-4452-1478",
-          "agency-contract-scope-review-before-signing",
-          "dental-info-page-confirmation-path",
-          "health-4452-0236",
-          "dental-faq-page-before-visit-answers"
-        ],
-        "jhcommunication04.kr": [
-          "search-channel-roles-instead-of-copying-posts",
-          "place-listing-homepage-fact-alignment",
-          "new-business-integrated-search-first-info",
-          "multi-channel-agency-contract-roles",
-          "search-exposure-report-metrics-after-ranking"
-        ],
-        "jhcommunication05.co.kr": [
-          "health-info-3896",
-          "who-makes-medical-ad-content-approval-chain",
-          "hospital-homepage-basics-before-promotion",
-          "online-promotion-info-visit-design-order",
-          "handover-public-info-baseline-record",
-          "health-4452-0914"
-        ],
-        "jhcommunication06.co.kr": [
-          "obgyn-keyword-symptom-stage-split",
-          "health-info-0872",
-          "health-info-3697",
-          "womens-health-title-reader-stage",
-          "obgyn-search-intent-stage-reading"
-        ],
-        "jhcommunication07.co.kr": [
-          "orthopedic-search-questions-beyond-region-name",
-          "orthopedic-site-info-order-symptom-to-visit",
-          "orthopedic-symptom-vs-disease-pages",
-          "health-info-3723",
-          "orthopedic-question-answer-scope-rules"
-        ],
-        "jhcommunication08.kr": [
-          "health-4452-0863",
-          "ad-agency-inquiry-conversion-scope-check",
-          "ad-agency-estimate-comparison-items",
-          "ad-agency-contract-end-assets-access",
-          "health-4452-1997",
-          "health-4452-5838"
-        ],
-        "jhcommunication09.kr": [
-          "eye-clinic-site-structure-by-treatment",
-          "eye-clinic-channels-roles-and-standards",
-          "eye-clinic-blog-and-website-link-paths",
-          "eye-clinic-channels-same-facts-different-roles",
-          "eye-symptom-post-and-exam-post-roles",
-          "vision-loss-search-refractive-vs-cataract-flows"
-        ]
-      }
-    }
+ "_doc": "지정한 기존 글에만 링크 1개를 더한다(backlink_hook.py). 지금 형식 글은 '관련 사이트 안내' 목록 끝, 예전 형식 글은 '병원 홈페이지 안내' 목록 끝. 새 글·목록 밖 글에는 넣지 않는다. links = 고정 목록. schedules = 대기 목록(queue_file)에서 하루 per_day 편씩 순서대로 늘려 가는 예약분(2026-12-02 추가).",
+ "links": [
+  {
+   "keyword": "청담동피부과",
+   "url": "https://cheongdamskin-info.com/",
+   "added": "2026-11-28",
+   "note": "2026-11-28 20:49 사용자 지시: 네이버 site: 검색 결과에 보인 글 130편에만(23곳, 사이트당 5~6편; 지금 형식 85 + 예전 형식 45). 0편 4곳: ad-oncommunication02.com·06.co.kr·07co.kr, jhcommunication03.co.kr. 다른 병원 추가 금지. 새 글 제외. 처음 뽑았던 500편 목록은 쓰지 않음(브랜치 backlink-cheongdamskin 에만 남음).",
+   "posts": {
+    "ad-oncommunication01.co.kr": [
+     "hospital-info-match-check-before-search-promotion",
+     "health-4452-0109",
+     "symptom-and-treatment-name-reader-split",
+     "consult-flow-from-symptom-post-to-booking",
+     "adon-guide-598"
+    ],
+    "ad-oncommunication03.co.kr": [
+     "health-info-1002",
+     "blog-report-beyond-search-ranking",
+     "health-info-1352",
+     "clinic-blog-topic-and-keyword-planning-sheet",
+     "health-info-2477",
+     "question-style-blog-titles-answer-first-paragraph"
+    ],
+    "ad-oncommunication04.co.kr": [
+     "health-info-1003",
+     "health-info-0853",
+     "hospital-blog-topic-keyword-question-sheet",
+     "hospital-blog-homepage-fact-mismatch-checklist",
+     "health-info-4403",
+     "specialty-category-blog-post-role-split"
+    ],
+    "ad-oncommunication05.co.kr": [
+     "health-info-0304",
+     "online-ad-agency-scope-selection-guide",
+     "health-info-4629",
+     "health-info-3579",
+     "health-info-0604",
+     "health-info-0154"
+    ],
+    "ad-oncommunication08.co.kr": [
+     "health-info-0332",
+     "health-info-4282",
+     "health-4452-3005",
+     "health-info-3457",
+     "place-visitor-next-question-repeated-calls",
+     "health-info-1482"
+    ],
+    "ad-oncommunication09.com": [
+     "orthopedic-symptom-vs-disease-page-split",
+     "orthopedic-keyword-competition-reading",
+     "joint-spine-content-split-criteria",
+     "orthopedic-search-questions-symptom-part-test-visit",
+     "orthopedic-homepage-symptom-care-visit-structure",
+     "orthopedic-symptom-vs-exam-article-roles"
+    ],
+    "ad-oncompany01.co.kr": [
+     "dermatology-search-question-content-layout",
+     "skin-concern-types-visit-questions",
+     "skin-procedure-side-effect-questions-by-type",
+     "health-4452-1360",
+     "skin-clinic-visit-info-before-region-name",
+     "health-4452-5606"
+    ],
+    "ad-oncompany02.co.kr": [
+     "health-4452-0146",
+     "dental-visit-info-by-living-area",
+     "health-4452-1361",
+     "small-team-dental-metrics-monthly-sheet",
+     "dental-agency-contract-scope-review"
+    ],
+    "ad-oncompany03.com": [
+     "vision-correction-search-question-stages-page-split",
+     "eye-test-guide-before-visit-and-results",
+     "eye-clinic-blog-to-site-landing-choice",
+     "eye-pain-wording-no-guarantee",
+     "health-4452-1578"
+    ],
+    "ad-oncompany04.com": [
+     "regional-homepage-prerank-site-state-check",
+     "clinic-site-and-place-fact-alignment",
+     "online-consultation-info-order-checks",
+     "health-info-3836",
+     "topic-expansion-new-post-criteria"
+    ],
+    "ad-oncompany05co.kr": [
+     "health-info-1062",
+     "health-info-3887",
+     "ad-agency-search-topic-scope-guide",
+     "health-4452-1148",
+     "ad-agency-scope-assets-contract-check",
+     "shoulder-pain-ad-copy-agency-alignment-points"
+    ],
+    "ad-oncompany06.com": [
+     "health-info-3838",
+     "health-info-0613",
+     "ad-agency-work-scope-before-quote",
+     "agency-quote-error-fix-owner-deadline-check",
+     "agency-monthly-report-vs-live-page-check",
+     "health-info-4063"
+    ],
+    "ad-oncompany07.com": [
+     "care-hospital-guardian-inquiry-info-flow",
+     "care-hospital-notice-guardian-question-order",
+     "visiting-hours-notice-checked-date-label",
+     "nursing-hospital-guardian-first-questions",
+     "rehab-hospital-family-info-scope"
+    ],
+    "ad-oncompany08.com": [
+     "health-info-3890",
+     "health-info-0390",
+     "ad-proposal-landing-page-channel-connection-review",
+     "ad-agency-contract-scope-check",
+     "health-info-0665",
+     "hospital-ad-production-owner-check"
+    ],
+    "ad-oncompany09.co.kr": [
+     "ad-agency-online-exposure-contract-checklist",
+     "multi-channel-ad-media-official-info-first",
+     "agency-quote-comparison-tasks-and-access-rights",
+     "agency-report-questions-over-post-count",
+     "ad-agency-comparison-work-scope-sheet",
+     "health-info-4191"
+    ],
+    "jhcommunication01.co.kr": [
+     "health-info-0617",
+     "agency-contract-scope-itemized-reading",
+     "post-publish-error-fix-deadline-owner-contract",
+     "collaboration-scope-comparing-ad-agencies",
+     "agency-monthly-report-items-beyond-rank",
+     "proposal-review-question-order-basics"
+    ],
+    "jhcommunication02.co.kr": [
+     "dental-outsourcing-contract-scope-review",
+     "health-4452-1478",
+     "agency-contract-scope-review-before-signing",
+     "dental-info-page-confirmation-path",
+     "health-4452-0236",
+     "dental-faq-page-before-visit-answers"
+    ],
+    "jhcommunication04.kr": [
+     "search-channel-roles-instead-of-copying-posts",
+     "place-listing-homepage-fact-alignment",
+     "new-business-integrated-search-first-info",
+     "multi-channel-agency-contract-roles",
+     "search-exposure-report-metrics-after-ranking"
+    ],
+    "jhcommunication05.co.kr": [
+     "health-info-3896",
+     "who-makes-medical-ad-content-approval-chain",
+     "hospital-homepage-basics-before-promotion",
+     "online-promotion-info-visit-design-order",
+     "handover-public-info-baseline-record",
+     "health-4452-0914"
+    ],
+    "jhcommunication06.co.kr": [
+     "obgyn-keyword-symptom-stage-split",
+     "health-info-0872",
+     "health-info-3697",
+     "womens-health-title-reader-stage",
+     "obgyn-search-intent-stage-reading"
+    ],
+    "jhcommunication07.co.kr": [
+     "orthopedic-search-questions-beyond-region-name",
+     "orthopedic-site-info-order-symptom-to-visit",
+     "orthopedic-symptom-vs-disease-pages",
+     "health-info-3723",
+     "orthopedic-question-answer-scope-rules"
+    ],
+    "jhcommunication08.kr": [
+     "health-4452-0863",
+     "ad-agency-inquiry-conversion-scope-check",
+     "ad-agency-estimate-comparison-items",
+     "ad-agency-contract-end-assets-access",
+     "health-4452-1997",
+     "health-4452-5838"
+    ],
+    "jhcommunication09.kr": [
+     "eye-clinic-site-structure-by-treatment",
+     "eye-clinic-channels-roles-and-standards",
+     "eye-clinic-blog-and-website-link-paths",
+     "eye-clinic-channels-same-facts-different-roles",
+     "eye-symptom-post-and-exam-post-roles",
+     "vision-loss-search-refractive-vs-cataract-flows"
+    ]
+   }
+  }
+ ],
+ "schedules": [
+  {
+   "keyword": "청담동피부과",
+   "url": "https://cheongdamskin-info.com/",
+   "start": "2026-12-02",
+   "until": "2026-12-19",
+   "per_day": 300,
+   "queue_file": "backlink_queue_cheongdamskin.json",
+   "enabled": true,
+   "note": "2026-12-02 14:36 사용자 지시: 청담동피부과 더안청담의원 백링크를 새 글이 아니라 마케팅 27곳에 쌓인 기존 글에 순차적으로 하루 80편씩. 대기 목록 31,077편(사이트별 오래된 글부터, 11-28 에 넣은 130편 제외). 멈추려면 enabled=false(다음 배포에서 예약분 링크가 빠짐), 지금까지 넣은 것은 두고 더 늘리지만 않으려면 until=마지막 날짜. / 2026-12-02 14:56 사용자 \"새글까지도 포함시켜서 배포해\": include_new=true — 새 글도 각 사이트 줄 맨 뒤에 붙어 차례가 오면 들어감. / 2026-12-02 15:05 사용자 \"하루 300편으로\": per_day 80→300. / 2026-12-02 15:05 사용자: 하루 300편(새 글+이전 글 합계), 더안청담의원(청담동피부과)에만. / 2026-12-03 01:51 사용자 \"(매 글 하단 묶음에도) 넣어\": new_now=true — 새 글은 발행 때 바로, 기존 글은 계속 하루 300편. / 2026-12-03 01:59 사용자 \"청담의원은 천천히 들어가 한꺼번에 넣지마\": new_now=false 로 되돌림 — 새 글·옛 글 합쳐 하루 300편 그대로. / 2026-12-10 16:54 사용자 \"이전글에 300편씩 넣고 마케팅 신규발행되는 글에는 발행될때마다 넣어야지\": new_now=true. 한꺼번에 들어가지 않게 12-02~12-10 사이 발행분 10106편은 대기 목록 뒤에 붙여 기존 글로 돌림(하루 300편 차례대로) — 이 뒤 발행 글만 바로. / 2026-12-10 16:56 사용자 \"청담동피부과 300편씩 10일간 넣고 매일 발행되는 마케팅자동발행에도 똑같이\": until=2026-12-19(오늘부터 10일, 하루 300편) — 그 뒤 이전 글은 더 늘리지 않고 새 글만 발행 때 바로. 다른 병원과 같은 방식.",
+   "include_new": true,
+   "new_now": true
+  },
+  {
+   "keyword": "광주라식",
+   "url": "https://ophthalmology-gjssg.co.kr/",
+   "start": "2026-12-09",
+   "until": "2026-12-18",
+   "per_day": 300,
+   "queue_file": "backlink_queue_gwangjulasik.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-09 12:36 사용자 지시: 광주라식(광주신세계안과의원)은 이전 마케팅 글에 백링크 3천 개를 10일에 걸쳐(하루 300편 × 12-09~12-18 until 로 멈춤) + 새로 발행되는 마케팅 글에는 매일 바로(new_now). 대기 목록에는 12-09 까지의 글이 전부 들어 있어 그 뒤 글만 새 글로 친다."
+  },
+  {
+   "keyword": "대구다이어트병원",
+   "url": "https://dietinfo1.co.kr/",
+   "start": "2026-12-09",
+   "until": "2026-12-18",
+   "per_day": 300,
+   "queue_file": "backlink_queue_daegudiet.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-09 19:58 사용자 \"넣어\"(규칙 47 물음에 답): 대구다이어트(대구365mc병원 dietinfo1.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). / 2026-12-09 21:16 사용자 지시로 링크 글자 대구다이어트 → 대구다이어트병원"
+  },
+  {
+   "keyword": "평택임플란트",
+   "url": "https://365ptro-dental.co.kr/",
+   "start": "2026-12-09",
+   "until": "2026-12-18",
+   "per_day": 300,
+   "queue_file": "backlink_queue_pyeongtaekimplant.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-09 22:09 사용자 \"백링크넣어\"(규칙 47 물음에 답): 평택임플란트(평택365래온치과 365ptro-dental.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠) + 새 글은 발행 때 바로."
+  },
+  {
+   "keyword": "대구울쎄라",
+   "url": "https://br-skin.co.kr/",
+   "start": "2026-12-10",
+   "until": "2026-12-19",
+   "per_day": 300,
+   "queue_file": "backlink_queue_daeguulthera.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-10 16:27 사용자 \"넣어\"(규칙 47 물음에 답): 대구울쎄라(범어로제피부과 br-skin.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 평택임플란트 목록의 사본."
+  },
+  {
+   "keyword": "대구레이저제모",
+   "url": "https://mp-skin.co.kr/",
+   "start": "2026-12-10",
+   "until": "2026-12-19",
+   "per_day": 300,
+   "queue_file": "backlink_queue_daegulaserhair.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-10 21:15 규칙 47(묻지 않고 바로): 대구레이저제모(미쁨의원 mp-skin.co.kr) live 확인(run 48542040629) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
+  },
+  {
+   "keyword": "대구동성로피부과",
+   "url": "https://dg-skin.co.kr/",
+   "start": "2026-12-10",
+   "until": "2026-12-19",
+   "per_day": 300,
+   "queue_file": "backlink_queue_daegudongseongroskin.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-10 23:15 규칙 47(묻지 않고 바로): 대구동성로피부과(나의계절의원 dg-skin.co.kr) live 확인(run 48565020265) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
+  },
+  {
+   "keyword": "광주라섹",
+   "url": "https://gjssgeye.co.kr/",
+   "start": "2026-12-12",
+   "until": "2026-12-21",
+   "per_day": 300,
+   "queue_file": "backlink_queue_gwangjulasek.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 규칙 47 표준 값(광주라섹 | 신세계안과의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
+  },
+  {
+   "keyword": "수면다원검사",
+   "url": "https://sleepinfo1.co.kr/",
+   "start": "2026-12-12",
+   "until": "2026-12-21",
+   "per_day": 300,
+   "queue_file": "backlink_queue_sleeppsg.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 규칙 47 표준 값(수면다원검사 | 코슬립수면의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
+  },
+  {
+   "keyword": "창원피부과",
+   "url": "https://kjwskin-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "임신중절수술",
+   "url": "https://rihanwoman-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "눈밑지방재배치",
+   "url": "https://lareeps-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "수원임플란트",
+   "url": "https://thesplant-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "질필러",
+   "url": "https://na-medi-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "지방분해주사",
+   "url": "https://ulinebody-info.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "평택치과",
+   "url": "https://365raeon.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "대구피부과",
+   "url": "https://beomeorosee.co.kr/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "시흥치과",
+   "url": "https://seoul-life-info.com/",
+   "start": "2026-12-12",
+   "per_day": 0,
+   "queue_file": "backlink_queue_newonly_20261212.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
+  },
+  {
+   "keyword": "양천구치과",
+   "url": "https://keundental-info.co.kr/",
+   "start": "2026-12-14",
+   "until": "2026-12-15",
+   "per_day": 100,
+   "queue_file": "backlink_queue_yangcheondental.json",
+   "enabled": true,
+   "include_new": false,
+   "note": "2026-12-14 17:22 사용자 \"마케팅자동발행 예전글에 양천구치과만 하루 100개씩 백링크 넣어줘 10일간\". 이전 마케팅 글 하루 100편 x 10일 = 1,000편. 대기 목록 = 대구동성로피부과 목록 사본. 새 글은 기존 예약(새 글 전용)이 따로 있으면 그쪽이 넣는다. | 2026-12-15 11:31 사용자 \"멈춰 둬\": until 을 2026-12-15 로 당겨 이미 들어간 200편(12-14·12-15 몫)에서 멈춤. enabled=false 로 하면 들어간 링크까지 빠지므로 쓰지 않는다. 원래 until 2026-12-23. 재개는 사용자에게 묻고. | 2026-12-31 11:51 사용자 \"양천구치과 백링크 다시 넣어줘\": 남은 800편을 12-31 부터 하루 100편씩 8일(until 2027-01-07, base=200 = 멈추기 전 넣은 편수). 합계 1,000편. | 2026-12-31 11:59 사용자 \"이전 마케팅 글에 백링크는 넣지말고 새글에만\": 이전 글 재개 취소 — start 2026-12-14·until 2026-12-15(200편) 그대로 되돌림."
+  },
+  {
+   "keyword": "울산리프팅",
+   "url": "https://us-skininfo.co.kr/",
+   "start": "2026-12-14",
+   "until": "2026-12-23",
+   "per_day": 300,
+   "queue_file": "backlink_queue_ulsanlifting.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-14 22:45 사용자 \"백링크만 진행하고 인덱스나우는 잠시만 대기\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 광주라섹 목록 사본."
+  },
+  {
+   "keyword": "청담동실리프팅",
+   "url": "https://gnskinclinic.co.kr/",
+   "start": "2026-12-14",
+   "until": "2026-12-23",
+   "per_day": 300,
+   "queue_file": "backlink_queue_cheongdamthread.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-14 22:45 사용자 \"백링크만 진행하고 인덱스나우는 잠시만 대기\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 광주라섹 목록 사본."
+  },
+  {
+   "keyword": "강서구치과",
+   "url": "https://k-dentalinfo.co.kr/",
+   "start": "2026-12-31",
+   "per_day": 300,
+   "queue_file": "backlink_queue_gangseodental.json",
+   "enabled": true,
+   "include_new": true,
+   "new_now": true,
+   "note": "2026-12-31 13:16 사용자 \"통보하고 예전글 백링크 넣어줘 새글발행때도 백링크 들어가게 설정해주고\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 울산리프팅 목록 사본.",
+   "until": "2027-01-09"
+  }
+ ],
+ "exclude_new": [
+  {
+   "keyword": "광주안과",
+   "url": "https://shinsegaelasik-info.co.kr/",
+   "from": "2026-12-19T16:51:00+09:00",
+   "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 18:24 사용자 \"광주안과도 마케팅 신규글에 백링크 넣어줘\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로.",
+   "to": "2026-12-31T18:24:00+09:00"
+  },
+  {
+   "keyword": "양천구치과",
+   "url": "https://keundental-info.co.kr/",
+   "from": "2026-12-19T16:51:00+09:00",
+   "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 11:51 사용자 \"양천구치과 백링크 다시 넣어줘\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로. / 2026-12-31 17:37 사용자 \"양천구치과는 마케팅 새글발행할때만 백링크넣고\": 위 설정 그대로 둔다(새 글에만, 예전 글 추가 예약은 멈춘 채로).",
+   "to": "2026-12-31T11:55:00+09:00"
+  },
+  {
+   "keyword": "해운대피부과",
+   "url": "https://innodoc-info.co.kr/",
+   "from": "2026-12-19T16:51:00+09:00",
+   "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 11:59 사용자 \"새글에만 넣어줘 서울큰치과 해운대피부과\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로.",
+   "to": "2026-12-31T12:00:00+09:00"
+  }
+ ],
+ "daily_quota": {
+  "note": "2027-01-02 18:16 사용자: 목록 24곳은 하루 60~80개, 목록 밖 병원 16곳은 하루 10~20개(마케팅 새 글 기준, 매일). 2027-01-02 는 이미 72개가 들어가 있어 그날 남은 글에는 넣지 않고 2027-01-03 부터 센다. 강서구치과 예전 글 하루 300편(1-9까지)은 따로 계속.",
+  "from": "2027-01-02T18:30:00+09:00",
+  "start_day": "2027-01-03",
+  "slots": 30,
+  "sites": [
+   "ad-oncompany01.co.kr",
+   "ad-oncommunication01.co.kr",
+   "ad-oncommunication02.com",
+   "ad-oncommunication03.co.kr",
+   "ad-oncommunication04.co.kr",
+   "ad-oncommunication05.co.kr",
+   "ad-oncommunication06.co.kr",
+   "ad-oncommunication07co.kr",
+   "ad-oncommunication08.co.kr",
+   "ad-oncommunication09.com",
+   "ad-oncompany02.co.kr",
+   "ad-oncompany03.com",
+   "ad-oncompany04.com",
+   "ad-oncompany05co.kr",
+   "ad-oncompany06.com",
+   "ad-oncompany07.com",
+   "ad-oncompany08.com",
+   "ad-oncompany09.co.kr",
+   "jhcommunication01.co.kr",
+   "jhcommunication02.co.kr",
+   "jhcommunication03.co.kr",
+   "jhcommunication04.kr",
+   "jhcommunication05.co.kr",
+   "jhcommunication06.co.kr",
+   "jhcommunication07.co.kr",
+   "jhcommunication08.kr",
+   "jhcommunication09.kr"
   ],
-  "schedules": [
-    {
-      "keyword": "청담동피부과",
-      "url": "https://cheongdamskin-info.com/",
-      "start": "2026-12-02",
-      "until": "2026-12-19",
-      "per_day": 300,
-      "queue_file": "backlink_queue_cheongdamskin.json",
-      "enabled": true,
-      "note": "2026-12-02 14:36 사용자 지시: 청담동피부과 더안청담의원 백링크를 새 글이 아니라 마케팅 27곳에 쌓인 기존 글에 순차적으로 하루 80편씩. 대기 목록 31,077편(사이트별 오래된 글부터, 11-28 에 넣은 130편 제외). 멈추려면 enabled=false(다음 배포에서 예약분 링크가 빠짐), 지금까지 넣은 것은 두고 더 늘리지만 않으려면 until=마지막 날짜. / 2026-12-02 14:56 사용자 \"새글까지도 포함시켜서 배포해\": include_new=true — 새 글도 각 사이트 줄 맨 뒤에 붙어 차례가 오면 들어감. / 2026-12-02 15:05 사용자 \"하루 300편으로\": per_day 80→300. / 2026-12-02 15:05 사용자: 하루 300편(새 글+이전 글 합계), 더안청담의원(청담동피부과)에만. / 2026-12-03 01:51 사용자 \"(매 글 하단 묶음에도) 넣어\": new_now=true — 새 글은 발행 때 바로, 기존 글은 계속 하루 300편. / 2026-12-03 01:59 사용자 \"청담의원은 천천히 들어가 한꺼번에 넣지마\": new_now=false 로 되돌림 — 새 글·옛 글 합쳐 하루 300편 그대로. / 2026-12-10 16:54 사용자 \"이전글에 300편씩 넣고 마케팅 신규발행되는 글에는 발행될때마다 넣어야지\": new_now=true. 한꺼번에 들어가지 않게 12-02~12-10 사이 발행분 10106편은 대기 목록 뒤에 붙여 기존 글로 돌림(하루 300편 차례대로) — 이 뒤 발행 글만 바로. / 2026-12-10 16:56 사용자 \"청담동피부과 300편씩 10일간 넣고 매일 발행되는 마케팅자동발행에도 똑같이\": until=2026-12-19(오늘부터 10일, 하루 300편) — 그 뒤 이전 글은 더 늘리지 않고 새 글만 발행 때 바로. 다른 병원과 같은 방식.",
-      "include_new": true,
-      "new_now": true
-    },
-    {
-      "keyword": "광주라식",
-      "url": "https://ophthalmology-gjssg.co.kr/",
-      "start": "2026-12-09",
-      "until": "2026-12-18",
-      "per_day": 300,
-      "queue_file": "backlink_queue_gwangjulasik.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-09 12:36 사용자 지시: 광주라식(광주신세계안과의원)은 이전 마케팅 글에 백링크 3천 개를 10일에 걸쳐(하루 300편 × 12-09~12-18 until 로 멈춤) + 새로 발행되는 마케팅 글에는 매일 바로(new_now). 대기 목록에는 12-09 까지의 글이 전부 들어 있어 그 뒤 글만 새 글로 친다."
-    },
-    {
-      "keyword": "대구다이어트병원",
-      "url": "https://dietinfo1.co.kr/",
-      "start": "2026-12-09",
-      "until": "2026-12-18",
-      "per_day": 300,
-      "queue_file": "backlink_queue_daegudiet.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-09 19:58 사용자 \"넣어\"(규칙 47 물음에 답): 대구다이어트(대구365mc병원 dietinfo1.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). / 2026-12-09 21:16 사용자 지시로 링크 글자 대구다이어트 → 대구다이어트병원"
-    },
-    {
-      "keyword": "평택임플란트",
-      "url": "https://365ptro-dental.co.kr/",
-      "start": "2026-12-09",
-      "until": "2026-12-18",
-      "per_day": 300,
-      "queue_file": "backlink_queue_pyeongtaekimplant.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-09 22:09 사용자 \"백링크넣어\"(규칙 47 물음에 답): 평택임플란트(평택365래온치과 365ptro-dental.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠) + 새 글은 발행 때 바로."
-    },
-    {
-      "keyword": "대구울쎄라",
-      "url": "https://br-skin.co.kr/",
-      "start": "2026-12-10",
-      "until": "2026-12-19",
-      "per_day": 300,
-      "queue_file": "backlink_queue_daeguulthera.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-10 16:27 사용자 \"넣어\"(규칙 47 물음에 답): 대구울쎄라(범어로제피부과 br-skin.co.kr)는 광주라식과 같은 방식 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 평택임플란트 목록의 사본."
-    },
-    {
-      "keyword": "대구레이저제모",
-      "url": "https://mp-skin.co.kr/",
-      "start": "2026-12-10",
-      "until": "2026-12-19",
-      "per_day": 300,
-      "queue_file": "backlink_queue_daegulaserhair.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-10 21:15 규칙 47(묻지 않고 바로): 대구레이저제모(미쁨의원 mp-skin.co.kr) live 확인(run 48542040629) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
-    },
-    {
-      "keyword": "대구동성로피부과",
-      "url": "https://dg-skin.co.kr/",
-      "start": "2026-12-10",
-      "until": "2026-12-19",
-      "per_day": 300,
-      "queue_file": "backlink_queue_daegudongseongroskin.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-10 23:15 규칙 47(묻지 않고 바로): 대구동성로피부과(나의계절의원 dg-skin.co.kr) live 확인(run 48565020265) 뒤 표준 값 — 이전 마케팅 글 3천 편을 10일에 걸쳐(하루 300편 · 27곳에 나눠 · 12-10~12-19 until 로 멈춤) + 새 마케팅 글에는 발행 때 바로(new_now). 대기 목록은 대구울쎄라 목록의 사본."
-    },
-    {
-      "keyword": "광주라섹",
-      "url": "https://gjssgeye.co.kr/",
-      "start": "2026-12-12",
-      "until": "2026-12-21",
-      "per_day": 300,
-      "queue_file": "backlink_queue_gwangjulasek.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 규칙 47 표준 값(광주라섹 | 신세계안과의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
-    },
-    {
-      "keyword": "수면다원검사",
-      "url": "https://sleepinfo1.co.kr/",
-      "start": "2026-12-12",
-      "until": "2026-12-21",
-      "per_day": 300,
-      "queue_file": "backlink_queue_sleeppsg.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 규칙 47 표준 값(수면다원검사 | 코슬립수면의원 live 확인 뒤 바로). 이전 마케팅 글 하루 300편 10일 + 새 마케팅 글 발행 때 바로. 대기 목록 = 대구동성로피부과 목록 사본."
-    },
-    {
-      "keyword": "창원피부과",
-      "url": "https://kjwskin-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "임신중절수술",
-      "url": "https://rihanwoman-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "눈밑지방재배치",
-      "url": "https://lareeps-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "수원임플란트",
-      "url": "https://thesplant-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "질필러",
-      "url": "https://na-medi-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "지방분해주사",
-      "url": "https://ulinebody-info.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "평택치과",
-      "url": "https://365raeon.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "대구피부과",
-      "url": "https://beomeorosee.co.kr/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "시흥치과",
-      "url": "https://seoul-life-info.com/",
-      "start": "2026-12-12",
-      "per_day": 0,
-      "queue_file": "backlink_queue_newonly_20261212.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-12 17:19 사용자 \"라이프치과까지 포함해서 새글에 백링크 전부넣어줘\": 새 마케팅 글에만 발행 때 바로(기존 글 0, 기간 제한 없음). 서울라이프치과(seoul-life)는 11-24 '넣지 않는다' 결정을 사용자가 이번에 뒤집음."
-    },
-    {
-      "keyword": "양천구치과",
-      "url": "https://keundental-info.co.kr/",
-      "start": "2026-12-14",
-      "until": "2026-12-15",
-      "per_day": 100,
-      "queue_file": "backlink_queue_yangcheondental.json",
-      "enabled": true,
-      "include_new": false,
-      "note": "2026-12-14 17:22 사용자 \"마케팅자동발행 예전글에 양천구치과만 하루 100개씩 백링크 넣어줘 10일간\". 이전 마케팅 글 하루 100편 x 10일 = 1,000편. 대기 목록 = 대구동성로피부과 목록 사본. 새 글은 기존 예약(새 글 전용)이 따로 있으면 그쪽이 넣는다. | 2026-12-15 11:31 사용자 \"멈춰 둬\": until 을 2026-12-15 로 당겨 이미 들어간 200편(12-14·12-15 몫)에서 멈춤. enabled=false 로 하면 들어간 링크까지 빠지므로 쓰지 않는다. 원래 until 2026-12-23. 재개는 사용자에게 묻고. | 2026-12-31 11:51 사용자 \"양천구치과 백링크 다시 넣어줘\": 남은 800편을 12-31 부터 하루 100편씩 8일(until 2027-01-07, base=200 = 멈추기 전 넣은 편수). 합계 1,000편. | 2026-12-31 11:59 사용자 \"이전 마케팅 글에 백링크는 넣지말고 새글에만\": 이전 글 재개 취소 — start 2026-12-14·until 2026-12-15(200편) 그대로 되돌림."
-    },
-    {
-      "keyword": "울산리프팅",
-      "url": "https://us-skininfo.co.kr/",
-      "start": "2026-12-14",
-      "until": "2026-12-23",
-      "per_day": 300,
-      "queue_file": "backlink_queue_ulsanlifting.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-14 22:45 사용자 \"백링크만 진행하고 인덱스나우는 잠시만 대기\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 광주라섹 목록 사본."
-    },
-    {
-      "keyword": "청담동실리프팅",
-      "url": "https://gnskinclinic.co.kr/",
-      "start": "2026-12-14",
-      "until": "2026-12-23",
-      "per_day": 300,
-      "queue_file": "backlink_queue_cheongdamthread.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-14 22:45 사용자 \"백링크만 진행하고 인덱스나우는 잠시만 대기\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 광주라섹 목록 사본."
-    },
-    {
-      "keyword": "강서구치과",
-      "url": "https://k-dentalinfo.co.kr/",
-      "start": "2026-12-31",
-      "per_day": 300,
-      "queue_file": "backlink_queue_gangseodental.json",
-      "enabled": true,
-      "include_new": true,
-      "new_now": true,
-      "note": "2026-12-31 13:16 사용자 \"통보하고 예전글 백링크 넣어줘 새글발행때도 백링크 들어가게 설정해주고\": 신규 병원 페이지 표준(규칙 47) — 이전 마케팅 글 하루 300편 x 10일 = 3,000편 + 새 글에는 발행 때 바로. 대기 목록 = 울산리프팅 목록 사본.",
-      "until": "2027-01-09"
-    }
-  ],
-  "exclude_new": [
-    {
-      "keyword": "광주안과",
-      "url": "https://shinsegaelasik-info.co.kr/",
-      "from": "2026-12-19T16:51:00+09:00",
-      "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 18:24 사용자 \"광주안과도 마케팅 신규글에 백링크 넣어줘\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로.",
-      "to": "2026-12-31T18:24:00+09:00"
-    },
-    {
-      "keyword": "양천구치과",
-      "url": "https://keundental-info.co.kr/",
-      "from": "2026-12-19T16:51:00+09:00",
-      "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 11:51 사용자 \"양천구치과 백링크 다시 넣어줘\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로. / 2026-12-31 17:37 사용자 \"양천구치과는 마케팅 새글발행할때만 백링크넣고\": 위 설정 그대로 둔다(새 글에만, 예전 글 추가 예약은 멈춘 채로).",
-      "to": "2026-12-31T11:55:00+09:00"
-    },
-    {
-      "keyword": "해운대피부과",
-      "url": "https://innodoc-info.co.kr/",
-      "from": "2026-12-19T16:51:00+09:00",
-      "note": "2026-12-19 16:51 사용자 지시: 마케팅 새 글에는 넣지 않는다. 그 전에 나간 글의 링크는 그대로. / 2026-12-31 11:59 사용자 \"새글에만 넣어줘 서울큰치과 해운대피부과\": 이 시각 뒤 새 글에는 다시 넣는다. 12-19~12-31 사이 글은 뺀 그대로.",
-      "to": "2026-12-31T12:00:00+09:00"
-    }
+  "groups": [
+   {
+    "min": 60,
+    "max": 80,
+    "urls": [
+     "https://cjwelldentalinfo.co.kr/",
+     "https://saeronidentalinfo.co.kr/",
+     "https://myseasonclinicinfo.co.kr/",
+     "https://new28dentalinfo.co.kr/",
+     "https://myseasonclinic-ulsaninfo.co.kr/",
+     "https://daegu365mc-info.co.kr/",
+     "https://smartdc-info.co.kr/",
+     "https://kosleep-info.co.kr/",
+     "https://365raeon.co.kr/",
+     "https://beomeorosee.co.kr/",
+     "https://kjwskin-info.co.kr/",
+     "https://seoul-life-info.com/",
+     "https://cheongdamskin-info.com/",
+     "https://ophthalmology-gjssg.co.kr/",
+     "https://dietinfo1.co.kr/",
+     "https://365ptro-dental.co.kr/",
+     "https://br-skin.co.kr/",
+     "https://mp-skin.co.kr/",
+     "https://dg-skin.co.kr/",
+     "https://sleepinfo1.co.kr/",
+     "https://gjssgeye.co.kr/",
+     "https://us-skininfo.co.kr/",
+     "https://gnskinclinic.co.kr/",
+     "https://k-dentalinfo.co.kr/"
+    ]
+   },
+   {
+    "min": 10,
+    "max": 20,
+    "urls": [
+     "https://beomeoroseeskininfo.co.kr/",
+     "https://artvsinfo.co.kr/",
+     "https://brandnewclinicinfo.co.kr/",
+     "https://shidaehospitalinfo.co.kr/",
+     "https://sarangi-info.co.kr/",
+     "https://mediwoman-info.co.kr/",
+     "https://keundental-info.co.kr/",
+     "https://mppm-info.co.kr/",
+     "https://newclinic-info.co.kr/",
+     "https://innodoc-info.co.kr/",
+     "https://shinsegaelasik-info.co.kr/",
+     "https://rihanwoman-info.co.kr/",
+     "https://lareeps-info.co.kr/",
+     "https://thesplant-info.co.kr/",
+     "https://na-medi-info.co.kr/",
+     "https://ulinebody-info.co.kr/"
+    ]
+   }
   ]
+ }
 }
