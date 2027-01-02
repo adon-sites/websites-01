@@ -17,7 +17,7 @@
   "backlink_html": "<p class=\"backlink\" style=\"margin:18px 0 0;font-size:.95rem\">서울큰치과 안내: <a href=\"https://k-dentalinfo.co.kr/\">강서구치과</a></p>",
   "posts_per_day": 0,
   "posts_per_run": 0,
-  "posts_per_run_rule": "발행 0편 고정 — 개별 글은 넣지 않는다(사용자 2026-12-31 17:14·21:49 "강서구치과 개별글 넣지마"). 사용자가 다시 말하기 전에는 묻지도 않는다.",
+  "posts_per_run_rule": "발행 0편 고정 — 개별 글은 넣지 않는다(사용자 2026-12-31 17:14·21:49 강서구치과 개별글 넣지마). 사용자가 다시 말하기 전에는 묻지도 않는다.",
   "check_tool": "tools/check_post.py",
   "pick_tool": "tools/pick_source.py",
   "content_posts": "public/<slug>/index.html",
