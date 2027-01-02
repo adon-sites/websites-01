@@ -25,6 +25,15 @@ def _ending(sent):
     t = re.sub(r'[.?!"”’\')\]]+$', '', sent.strip())
     return t[-3:]
 def quality(site, slug, meta, doc, F, W):
+    # 보이지 않는 문자(폭 없는 공백·방향 표시·특수 공백 등): 글에 섞여 있으면 지우고 다시 쓴다(2027-01-02 19:09 사용자 지시)
+    import unicodedata
+    raw_all = (site / 'content' / 'posts' / f'{slug}.md').read_text(encoding='utf-8')
+    odd = sorted({f'U+{ord(c):04X}' for c in raw_all if unicodedata.category(c) in ('Cf', 'Co', 'Cn') or c in '\u00a0\u00ad\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u202f\u205f\u3000'})
+    if odd: F.append(f'보이지 않는 문자·특수 공백이 있음({", ".join(odd[:6])}) — 지우고 보통 공백으로 바꾸세요')
+    # human-voice-writing 스킬의 금지 표현 가운데 위 BAN 에 없는 것
+    for b in ('를 통해', '을 통해', '핵심은', '여정'):
+        c = sum(1 for p_ in [b_[1] for s_ in doc['sections'] for b_ in s_['blocks'] if b_[0] == 'p'] if b in p_)
+        if c: W.append(f'"{b}" 가 {c}개 문단에 있음 — 대부분 지워도 뜻이 그대로입니다')
     paras = [b[1] for s in doc['sections'] for b in s['blocks'] if b[0] == 'p']
     text = '\n'.join(paras) + '\n' + '\n'.join(' '.join(a) for _, a in doc['faq'])
     for b in BAN:
